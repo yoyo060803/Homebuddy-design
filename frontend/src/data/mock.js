@@ -47,6 +47,8 @@ export const mockData = {
       description: "Stress-free moving services with professional packing. We handle your belongings with care from start to finish.",
       price: "From $120",
       duration: "4-8 hours", 
+      minDuration: 4,
+      maxDuration: 12,
       features: [
         "Professional packing materials",
         "Careful item wrapping",
