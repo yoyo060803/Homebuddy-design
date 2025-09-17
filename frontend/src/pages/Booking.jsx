@@ -166,6 +166,75 @@ export default function Booking() {
                       </Select>
                     </div>
 
+                    {/* Area Selection for House Cleaning */}
+                    {selectedService === 'House Cleaning' && (
+                      <div className="space-y-4 p-4 bg-emerald-50 rounded-lg border border-emerald-200">
+                        <Label className="text-base font-medium text-emerald-800">Select Areas to Clean *</Label>
+                        <div className="grid md:grid-cols-2 gap-3">
+                          {getSelectedServiceData()?.areas?.map((area) => (
+                            <div key={area.id} className="flex items-center space-x-3 p-3 bg-white rounded-lg border">
+                              <Checkbox
+                                id={area.id}
+                                checked={selectedAreas.includes(area.id)}
+                                onCheckedChange={(checked) => handleAreaToggle(area.id, checked)}
+                              />
+                              <Label htmlFor={area.id} className="flex-1 cursor-pointer">
+                                <div className="flex justify-between items-center">
+                                  <span className="font-medium">{area.name}</span>
+                                  <div className="text-right">
+                                    <div className="text-emerald-600 font-semibold">${area.price}</div>
+                                    <div className="text-xs text-gray-500">{area.duration}h</div>
+                                  </div>
+                                </div>
+                              </Label>
+                            </div>
+                          ))}
+                        </div>
+                        {selectedAreas.length > 0 && (
+                          <div className="bg-emerald-100 p-3 rounded-lg">
+                            <p className="text-emerald-800 font-medium">
+                              Selected Areas: {selectedAreas.length} | Estimated Cost: ${calculatePrice()}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Duration Selection for Other Services */}
+                    {selectedService && selectedService !== 'House Cleaning' && (
+                      <div className="space-y-2">
+                        <Label htmlFor="duration" className="text-base font-medium">Service Duration *</Label>
+                        <Select value={selectedDuration.toString()} onValueChange={(value) => setSelectedDuration(parseInt(value))}>
+                          <SelectTrigger className="h-12">
+                            <SelectValue placeholder="Select duration" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {Array.from({ length: getSelectedServiceData()?.maxDuration - getSelectedServiceData()?.minDuration + 1 }, (_, i) => {
+                              const hours = getSelectedServiceData()?.minDuration + i;
+                              const price = calculatePrice();
+                              return (
+                                <SelectItem key={hours} value={hours.toString()}>
+                                  <div className="flex justify-between items-center w-full">
+                                    <span>{hours} hour{hours > 1 ? 's' : ''}</span>
+                                    <Badge variant="secondary" className="ml-2">
+                                      ${Math.round(price * hours / selectedDuration)}
+                                    </Badge>
+                                  </div>
+                                </SelectItem>
+                              );
+                            })}
+                          </SelectContent>
+                        </Select>
+                        {selectedDuration > 0 && (
+                          <div className="bg-blue-50 p-3 rounded-lg">
+                            <p className="text-blue-800 font-medium">
+                              Duration: {selectedDuration} hour{selectedDuration > 1 ? 's' : ''} | Estimated Cost: ${calculatePrice()}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    )}
+
                     {/* Personal Information */}
                     <div className="grid md:grid-cols-2 gap-4">
                       <div className="space-y-2">
