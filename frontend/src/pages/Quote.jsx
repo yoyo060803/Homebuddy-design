@@ -248,10 +248,10 @@ export default function Quote() {
                               <SelectValue placeholder="Select size" />
                             </SelectTrigger>
                             <SelectContent>
-                              <SelectItem value="small">Small (< 1,000 sq ft)</SelectItem>
+                              <SelectItem value="small">Small (&lt; 1,000 sq ft)</SelectItem>
                               <SelectItem value="medium">Medium (1,000-2,000 sq ft)</SelectItem>
                               <SelectItem value="large">Large (2,000-3,500 sq ft)</SelectItem>
-                              <SelectItem value="xl">Extra Large (> 3,500 sq ft)</SelectItem>
+                              <SelectItem value="xl">Extra Large (&gt; 3,500 sq ft)</SelectItem>
                             </SelectContent>
                           </Select>
                         </div>
