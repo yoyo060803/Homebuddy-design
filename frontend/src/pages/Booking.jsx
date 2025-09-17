@@ -76,10 +76,18 @@ export default function Booking() {
       return;
     }
 
+    if (selectedService === 'House Cleaning' && selectedAreas.length === 0) {
+      toast.error("Please select at least one area for house cleaning");
+      return;
+    }
+
     // Mock booking submission
     const bookingData = {
       id: Date.now(),
       service: selectedService,
+      areas: selectedAreas,
+      duration: selectedDuration,
+      estimatedPrice: calculatePrice(),
       date: selectedDate.toDateString(),
       time: selectedTime,
       customer: formData.name,
@@ -97,6 +105,8 @@ export default function Booking() {
     setSelectedService('');
     setSelectedDate(null);
     setSelectedTime('');
+    setSelectedAreas([]);
+    setSelectedDuration(1);
     setFormData({
       name: '',
       email: '',
