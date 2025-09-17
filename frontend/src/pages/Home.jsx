@@ -1,0 +1,311 @@
+import React from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Badge } from '../components/ui/badge';
+import { Star, CheckCircle, Users, Clock, Shield, ArrowRight, Sparkles, Scissors, Package } from 'lucide-react';
+import { mockData } from '../data/mock';
+
+export default function Home() {
+  const navigate = useNavigate();
+
+  return (
+    <div className="min-h-screen">
+      {/* Hero Section */}
+      <section className="relative bg-gradient-to-br from-emerald-50 via-white to-blue-50 py-20 lg:py-32">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div className="space-y-8">
+              <div className="space-y-4">
+                <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100">
+                  🏆 #1 Rated Home Services
+                </Badge>
+                <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                  Professional Home Services 
+                  <span className="text-emerald-600"> You Can Trust</span>
+                </h1>
+                <p className="text-xl text-gray-600 leading-relaxed">
+                  From spotless cleaning to perfect lawns and seamless moves. 
+                  We handle your home services so you can focus on what matters most.
+                </p>
+              </div>
+              
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Button 
+                  size="lg" 
+                  onClick={() => navigate('/booking')}
+                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 text-lg"
+                >
+                  Book Service Now
+                  <ArrowRight size={20} className="ml-2" />
+                </Button>
+                <Button 
+                  size="lg" 
+                  variant="outline"
+                  onClick={() => navigate('/quote')}
+                  className="border-emerald-600 text-emerald-600 hover:bg-emerald-50 px-8 py-4 text-lg"
+                >
+                  Get Free Quote
+                </Button>
+              </div>
+
+              <div className="flex items-center space-x-8 pt-4">
+                <div className="flex items-center space-x-2">
+                  <div className="flex -space-x-1">
+                    {[1,2,3,4].map((i) => (
+                      <div key={i} className="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center">
+                        <span className="text-xs font-medium text-emerald-700">👤</span>
+                      </div>
+                    ))}
+                  </div>
+                  <span className="text-sm text-gray-600">500+ Happy Customers</span>
+                </div>
+                <div className="flex items-center space-x-1">
+                  <div className="flex space-x-1">
+                    {[1,2,3,4,5].map((i) => (
+                      <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <span className="text-sm text-gray-600">4.9/5 Rating</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="bg-white p-8 rounded-2xl shadow-2xl border">
+                <h3 className="text-2xl font-bold text-gray-900 mb-6">Quick Service Request</h3>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-3 gap-3">
+                    {mockData.services.slice(0, 3).map((service) => (
+                      <button
+                        key={service.id}
+                        onClick={() => navigate('/booking')}
+                        className="p-4 border rounded-lg hover:border-emerald-500 hover:bg-emerald-50 transition-all group"
+                      >
+                        <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">
+                          {service.id === 1 ? <Sparkles className="w-6 h-6 text-emerald-600" /> : 
+                           service.id === 2 ? <Scissors className="w-6 h-6 text-emerald-600" /> : 
+                           <Package className="w-6 h-6 text-emerald-600" />}
+                        </div>
+                        <p className="text-sm font-medium text-gray-700">{service.name}</p>
+                      </button>
+                    ))}
+                  </div>
+                  <Button 
+                    className="w-full bg-emerald-600 hover:bg-emerald-700"
+                    onClick={() => navigate('/booking')}
+                  >
+                    Get Started
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust Indicators */}
+      <section className="py-12 bg-white border-y">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div className="space-y-2">
+              <div className="text-3xl font-bold text-emerald-600">500+</div>
+              <p className="text-gray-600">Happy Customers</p>
+            </div>
+            <div className="space-y-2">
+              <div className="text-3xl font-bold text-emerald-600">1000+</div>
+              <p className="text-gray-600">Services Completed</p>
+            </div>
+            <div className="space-y-2">
+              <div className="text-3xl font-bold text-emerald-600">4.9★</div>
+              <p className="text-gray-600">Average Rating</p>
+            </div>
+            <div className="space-y-2">
+              <div className="text-3xl font-bold text-emerald-600">24/7</div>
+              <p className="text-gray-600">Support Available</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Services Section */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              Our Professional Services
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              Comprehensive home services delivered by trained professionals with attention to detail you can trust.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {mockData.services.map((service) => (
+              <Card key={service.id} className="group hover:shadow-xl transition-all duration-300 border-0 shadow-lg">
+                <CardHeader className="text-center pb-4">
+                  <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-emerald-600 transition-colors">
+                    {service.id === 1 ? <Sparkles className="w-8 h-8 text-emerald-600 group-hover:text-white" /> : 
+                     service.id === 2 ? <Scissors className="w-8 h-8 text-emerald-600 group-hover:text-white" /> : 
+                     <Package className="w-8 h-8 text-emerald-600 group-hover:text-white" />}
+                  </div>
+                  <CardTitle className="text-xl">{service.name}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <CardDescription className="text-center text-gray-600">
+                    {service.description}
+                  </CardDescription>
+                  <div className="space-y-2">
+                    {service.features.map((feature, index) => (
+                      <div key={index} className="flex items-center space-x-2">
+                        <CheckCircle size={16} className="text-emerald-600 flex-shrink-0" />
+                        <span className="text-sm text-gray-700">{feature}</span>
+                      </div>
+                    ))}
+                  </div>
+                  <div className="pt-4">
+                    <div className="flex justify-between items-center mb-4">
+                      <span className="text-2xl font-bold text-emerald-600">{service.price}</span>
+                      <Badge variant="secondary">{service.duration}</Badge>
+                    </div>
+                    <Button 
+                      className="w-full bg-emerald-600 hover:bg-emerald-700"
+                      onClick={() => navigate('/booking')}
+                    >
+                      Book Now
+                    </Button>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Choose Us */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              Why Choose HomeServe Pro?
+            </h2>
+            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
+              We're committed to delivering exceptional service that exceeds your expectations every time.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
+                <Shield className="w-8 h-8 text-blue-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900">Fully Insured</h3>
+              <p className="text-gray-600">
+                Complete insurance coverage and bonded professionals for your peace of mind.
+              </p>
+            </div>
+
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto">
+                <Users className="w-8 h-8 text-purple-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900">Trained Professionals</h3>
+              <p className="text-gray-600">
+                Background-checked, trained, and experienced service professionals you can trust.
+              </p>
+            </div>
+
+            <div className="text-center space-y-4">
+              <div className="w-16 h-16 bg-orange-100 rounded-full flex items-center justify-center mx-auto">
+                <Clock className="w-8 h-8 text-orange-600" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900">On-Time Service</h3>
+              <p className="text-gray-600">
+                Punctual service delivery with real-time updates and flexible scheduling.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Reviews Preview */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+              What Our Customers Say
+            </h2>
+            <p className="text-xl text-gray-600">
+              Don't just take our word for it - hear from our satisfied customers.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {mockData.reviews.slice(0, 3).map((review) => (
+              <Card key={review.id} className="bg-white border-0 shadow-lg">
+                <CardContent className="p-6">
+                  <div className="flex items-center space-x-1 mb-4">
+                    {[...Array(5)].map((_, i) => (
+                      <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                    ))}
+                  </div>
+                  <p className="text-gray-700 mb-4 italic">"{review.comment}"</p>
+                  <div className="flex items-center space-x-3">
+                    <div className="w-10 h-10 bg-emerald-100 rounded-full flex items-center justify-center">
+                      <span className="text-emerald-700 font-medium">{review.customer.charAt(0)}</span>
+                    </div>
+                    <div>
+                      <p className="font-medium text-gray-900">{review.customer}</p>
+                      <p className="text-sm text-gray-600">{review.service}</p>
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+
+          <div className="text-center mt-8">
+            <Button 
+              variant="outline" 
+              onClick={() => navigate('/reviews')}
+              className="border-emerald-600 text-emerald-600 hover:bg-emerald-50"
+            >
+              View All Reviews
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="py-20 bg-emerald-600">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-3xl mx-auto space-y-6">
+            <h2 className="text-3xl lg:text-4xl font-bold text-white">
+              Ready to Experience Professional Home Services?
+            </h2>
+            <p className="text-xl text-emerald-100">
+              Book your service today and discover why thousands of homeowners trust HomeServe Pro.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button 
+                size="lg"
+                onClick={() => navigate('/booking')}
+                className="bg-white text-emerald-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+              >
+                Book Service Now
+              </Button>
+              <Button 
+                size="lg"
+                variant="outline"
+                onClick={() => navigate('/contact')}
+                className="border-white text-white hover:bg-white hover:text-emerald-600 px-8 py-4 text-lg font-semibold"
+              >
+                Contact Us
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}

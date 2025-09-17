@@ -1,0 +1,92 @@
+import React from 'react';
+import { Link } from 'react-router-dom';
+import { MapPin, Phone, Mail, Clock, Facebook, Twitter, Instagram } from 'lucide-react';
+
+export const Footer = () => {
+  return (
+    <footer className="bg-gray-900 text-white">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          {/* Company Info */}
+          <div className="space-y-4">
+            <div className="flex items-center space-x-2">
+              <div className="h-10 w-10 rounded-lg bg-emerald-600 flex items-center justify-center">
+                <span className="text-white font-bold text-lg">HS</span>
+              </div>
+              <span className="text-xl font-bold">HomeServe Pro</span>
+            </div>
+            <p className="text-gray-400 leading-relaxed">
+              Professional home services including cleaning, lawn care, and moving assistance. 
+              Your trusted partner for all household needs.
+            </p>
+            <div className="flex space-x-4">
+              <Facebook size={20} className="text-gray-400 hover:text-emerald-400 cursor-pointer transition-colors" />
+              <Twitter size={20} className="text-gray-400 hover:text-emerald-400 cursor-pointer transition-colors" />
+              <Instagram size={20} className="text-gray-400 hover:text-emerald-400 cursor-pointer transition-colors" />
+            </div>
+          </div>
+
+          {/* Services */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold">Our Services</h3>
+            <ul className="space-y-2">
+              <li><Link to="/services/cleaning" className="text-gray-400 hover:text-emerald-400 transition-colors">House Cleaning</Link></li>
+              <li><Link to="/services/lawn" className="text-gray-400 hover:text-emerald-400 transition-colors">Lawn Mowing</Link></li>
+              <li><Link to="/services/packing" className="text-gray-400 hover:text-emerald-400 transition-colors">Packing & Moving</Link></li>
+              <li><Link to="/services" className="text-gray-400 hover:text-emerald-400 transition-colors">All Services</Link></li>
+            </ul>
+          </div>
+
+          {/* Quick Links */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold">Quick Links</h3>
+            <ul className="space-y-2">
+              <li><Link to="/booking" className="text-gray-400 hover:text-emerald-400 transition-colors">Book Service</Link></li>
+              <li><Link to="/quote" className="text-gray-400 hover:text-emerald-400 transition-colors">Get Quote</Link></li>
+              <li><Link to="/reviews" className="text-gray-400 hover:text-emerald-400 transition-colors">Customer Reviews</Link></li>
+              <li><Link to="/contact" className="text-gray-400 hover:text-emerald-400 transition-colors">Contact Us</Link></li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div className="space-y-4">
+            <h3 className="text-lg font-semibold">Contact Info</h3>
+            <div className="space-y-3">
+              <div className="flex items-start space-x-3">
+                <MapPin size={18} className="text-emerald-400 mt-1 flex-shrink-0" />
+                <span className="text-gray-400">123 Service Street, City, State 12345</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Phone size={18} className="text-emerald-400 flex-shrink-0" />
+                <span className="text-gray-400">(555) 123-4567</span>
+              </div>
+              <div className="flex items-center space-x-3">
+                <Mail size={18} className="text-emerald-400 flex-shrink-0" />
+                <span className="text-gray-400">info@homeservepro.com</span>
+              </div>
+              <div className="flex items-start space-x-3">
+                <Clock size={18} className="text-emerald-400 mt-1 flex-shrink-0" />
+                <div className="text-gray-400">
+                  <div>Mon-Fri: 8AM-8PM</div>
+                  <div>Sat-Sun: 9AM-6PM</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="border-t border-gray-800 mt-12 pt-8">
+          <div className="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+            <p className="text-gray-400 text-sm">
+              © 2024 HomeServe Pro. All rights reserved.
+            </p>
+            <div className="flex space-x-6 text-sm">
+              <Link to="/privacy" className="text-gray-400 hover:text-emerald-400 transition-colors">Privacy Policy</Link>
+              <Link to="/terms" className="text-gray-400 hover:text-emerald-400 transition-colors">Terms of Service</Link>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};

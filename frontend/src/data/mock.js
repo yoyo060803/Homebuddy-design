@@ -1,0 +1,174 @@
+export const mockData = {
+  services: [
+    {
+      id: 1,
+      name: "House Cleaning",
+      description: "Professional deep cleaning services for your home. We handle everything from bathrooms to kitchens, ensuring every corner sparkles.",
+      price: "From $80",
+      duration: "2-4 hours",
+      features: [
+        "Deep cleaning of all rooms",
+        "Kitchen & bathroom sanitization", 
+        "Vacuum & mop all floors",
+        "Dust furniture & surfaces",
+        "Eco-friendly cleaning products"
+      ],
+      category: "cleaning"
+    },
+    {
+      id: 2,
+      name: "Lawn Mowing", 
+      description: "Keep your lawn looking pristine with our professional lawn care services. Regular maintenance to keep your outdoor space beautiful.",
+      price: "From $45",
+      duration: "1-2 hours",
+      features: [
+        "Grass cutting & edging",
+        "Leaf blowing & cleanup",
+        "Weed removal",
+        "Basic garden maintenance",
+        "Seasonal lawn care tips"
+      ],
+      category: "lawn"
+    },
+    {
+      id: 3,
+      name: "Packing & Moving",
+      description: "Stress-free moving services with professional packing. We handle your belongings with care from start to finish.",
+      price: "From $120",
+      duration: "4-8 hours", 
+      features: [
+        "Professional packing materials",
+        "Careful item wrapping",
+        "Loading & unloading",
+        "Furniture disassembly/assembly",
+        "Insurance coverage included"
+      ],
+      category: "packing"
+    }
+  ],
+
+  reviews: [
+    {
+      id: 1,
+      customer: "Sarah Johnson",
+      rating: 5,
+      comment: "Absolutely fantastic service! The cleaning team was thorough, professional, and left my house spotless. Highly recommend!",
+      service: "House Cleaning",
+      date: "2024-01-15"
+    },
+    {
+      id: 2,
+      customer: "Mike Chen", 
+      rating: 5,
+      comment: "Great lawn service! They transformed my overgrown yard into something beautiful. Very reliable and fair pricing too.",
+      service: "Lawn Mowing",
+      date: "2024-01-18"
+    },
+    {
+      id: 3,
+      customer: "Emily Rodriguez",
+      rating: 5,
+      comment: "The moving team was incredible. They packed everything carefully and made our move stress-free. Worth every penny!",
+      service: "Packing & Moving", 
+      date: "2024-01-20"
+    },
+    {
+      id: 4,
+      customer: "David Thompson",
+      rating: 5,
+      comment: "Professional, punctual, and thorough. The house cleaning service exceeded my expectations. Will definitely book again!",
+      service: "House Cleaning",
+      date: "2024-01-22"
+    },
+    {
+      id: 5,
+      customer: "Lisa Wang",
+      rating: 5,
+      comment: "Excellent lawn care service. My neighbors have been asking who takes care of my yard. Highly professional team!",
+      service: "Lawn Mowing",
+      date: "2024-01-25"
+    },
+    {
+      id: 6,
+      customer: "Robert Davis",
+      rating: 5,
+      comment: "Moving can be stressful, but this team made it seamless. Everything arrived safely and they were so careful with fragile items.",
+      service: "Packing & Moving",
+      date: "2024-01-28"
+    }
+  ],
+
+  bookings: [
+    {
+      id: 1,
+      service: "House Cleaning",
+      date: "2024-02-15",
+      time: "10:00 AM",
+      customer: "John Doe",
+      status: "confirmed",
+      address: "123 Main St, City, State"
+    },
+    {
+      id: 2, 
+      service: "Lawn Mowing",
+      date: "2024-02-16",
+      time: "2:00 PM", 
+      customer: "Jane Smith",
+      status: "pending",
+      address: "456 Oak Ave, City, State"
+    }
+  ],
+
+  quotes: [
+    {
+      id: 1,
+      name: "Alice Brown",
+      email: "alice@example.com",
+      phone: "(555) 123-4567",
+      service: "House Cleaning",
+      message: "Looking for weekly cleaning service for a 3-bedroom house",
+      status: "pending",
+      date: "2024-01-30"
+    },
+    {
+      id: 2,
+      name: "Tom Wilson", 
+      email: "tom@example.com",
+      phone: "(555) 987-6543",
+      service: "Packing & Moving",
+      message: "Need help moving a 2-bedroom apartment across town next month",
+      status: "responded",
+      date: "2024-01-29"
+    }
+  ],
+
+  availableSlots: {
+    "2024-02-01": ["9:00 AM", "11:00 AM", "2:00 PM", "4:00 PM"],
+    "2024-02-02": ["10:00 AM", "1:00 PM", "3:00 PM"],
+    "2024-02-03": ["9:00 AM", "12:00 PM", "2:00 PM", "5:00 PM"],
+    "2024-02-05": ["8:00 AM", "10:00 AM", "1:00 PM", "4:00 PM"],
+    "2024-02-06": ["9:00 AM", "11:00 AM", "3:00 PM"],
+    "2024-02-07": ["10:00 AM", "12:00 PM", "2:00 PM", "4:00 PM"],
+    "2024-02-08": ["9:00 AM", "1:00 PM", "3:00 PM", "5:00 PM"],
+    "2024-02-09": ["8:00 AM", "11:00 AM", "2:00 PM"],
+    "2024-02-12": ["9:00 AM", "10:00 AM", "1:00 PM", "4:00 PM"],
+    "2024-02-13": ["11:00 AM", "2:00 PM", "3:00 PM"],
+    "2024-02-14": ["9:00 AM", "12:00 PM", "4:00 PM", "5:00 PM"],
+    "2024-02-15": ["8:00 AM", "10:00 AM", "1:00 PM"],
+    "2024-02-16": ["9:00 AM", "11:00 AM", "3:00 PM", "4:00 PM"],
+    "2024-02-19": ["10:00 AM", "12:00 PM", "2:00 PM"],
+    "2024-02-20": ["9:00 AM", "1:00 PM", "3:00 PM", "5:00 PM"],
+    "2024-02-21": ["8:00 AM", "11:00 AM", "4:00 PM"],
+    "2024-02-22": ["9:00 AM", "10:00 AM", "2:00 PM", "3:00 PM"],
+    "2024-02-23": ["11:00 AM", "12:00 PM", "1:00 PM", "4:00 PM"]
+  },
+
+  chatMessages: [
+    {
+      id: 1,
+      text: "Hello! How can I help you today?",
+      sender: "support",
+      timestamp: new Date().toISOString()
+    }
+  ]
+};
