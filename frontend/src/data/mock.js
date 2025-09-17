@@ -30,6 +30,8 @@ export const mockData = {
       description: "Keep your lawn looking pristine with our professional lawn care services. Regular maintenance to keep your outdoor space beautiful.",
       price: "From $45",
       duration: "1-2 hours",
+      minDuration: 1,
+      maxDuration: 3,
       features: [
         "Grass cutting & edging",
         "Leaf blowing & cleanup",
