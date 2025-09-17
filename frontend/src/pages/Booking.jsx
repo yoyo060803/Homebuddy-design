@@ -1,0 +1,289 @@
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { Button } from '../components/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { Textarea } from '../components/ui/textarea';
+import { Calendar } from '../components/ui/calendar';
+import { Badge } from '../components/ui/badge';
+import { toast } from 'sonner';
+import { Calendar as CalendarIcon, Clock, MapPin, User } from 'lucide-react';
+import { mockData } from '../data/mock';
+
+export default function Booking() {
+  const navigate = useNavigate();
+  const [selectedService, setSelectedService] = useState('');
+  const [selectedDate, setSelectedDate] = useState(null);
+  const [selectedTime, setSelectedTime] = useState('');
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    address: '',
+    notes: ''
+  });
+
+  const handleInputChange = (field, value) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const getAvailableSlots = () => {
+    if (!selectedDate) return [];
+    const dateStr = selectedDate.toISOString().split('T')[0];
+    return mockData.availableSlots[dateStr] || [];
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    
+    if (!selectedService || !selectedDate || !selectedTime || !formData.name || !formData.email || !formData.phone || !formData.address) {
+      toast.error("Please fill in all required fields");
+      return;
+    }
+
+    // Mock booking submission
+    const bookingData = {
+      id: Date.now(),
+      service: selectedService,
+      date: selectedDate.toDateString(),
+      time: selectedTime,
+      customer: formData.name,
+      email: formData.email,
+      phone: formData.phone,
+      address: formData.address,
+      notes: formData.notes,
+      status: 'confirmed'
+    };
+
+    console.log('Booking submitted:', bookingData);
+    toast.success("Booking confirmed! We'll send you a confirmation email shortly.");
+    
+    // Reset form
+    setSelectedService('');
+    setSelectedDate(null);
+    setSelectedTime('');
+    setFormData({
+      name: '',
+      email: '',
+      phone: '',
+      address: '',
+      notes: ''
+    });
+  };
+
+  const isDisabled = (date) => {
+    const dateStr = date.toISOString().split('T')[0];
+    return !mockData.availableSlots[dateStr] || date < new Date(new Date().toDateString());
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-12">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-4xl mx-auto">
+          {/* Header */}
+          <div className="text-center mb-12">
+            <h1 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-4">
+              Book Your Service
+            </h1>
+            <p className="text-xl text-gray-600">
+              Schedule professional home services at your convenience
+            </p>
+          </div>
+
+          <div className="grid lg:grid-cols-3 gap-8">
+            {/* Booking Form */}
+            <div className="lg:col-span-2">
+              <Card className="shadow-lg border-0">
+                <CardHeader>
+                  <CardTitle className="text-2xl">Service Details</CardTitle>
+                  <CardDescription>Fill in your information to book a service</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <form onSubmit={handleSubmit} className="space-y-6">
+                    {/* Service Selection */}
+                    <div className="space-y-2">
+                      <Label htmlFor="service" className="text-base font-medium">Select Service *</Label>
+                      <Select value={selectedService} onValueChange={setSelectedService}>
+                        <SelectTrigger className="h-12">
+                          <SelectValue placeholder="Choose a service" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          {mockData.services.map((service) => (
+                            <SelectItem key={service.id} value={service.name}>
+                              <div className="flex justify-between items-center w-full">
+                                <span>{service.name}</span>
+                                <Badge variant="secondary" className="ml-2">{service.price}</Badge>
+                              </div>
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                    </div>
+
+                    {/* Personal Information */}
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="name" className="text-base font-medium">Full Name *</Label>
+                        <Input
+                          id="name"
+                          value={formData.name}
+                          onChange={(e) => handleInputChange('name', e.target.value)}
+                          placeholder="Enter your full name"
+                          className="h-12"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="email" className="text-base font-medium">Email Address *</Label>
+                        <Input
+                          id="email"
+                          type="email"
+                          value={formData.email}
+                          onChange={(e) => handleInputChange('email', e.target.value)}
+                          placeholder="Enter your email"
+                          className="h-12"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="phone" className="text-base font-medium">Phone Number *</Label>
+                        <Input
+                          id="phone"
+                          type="tel"
+                          value={formData.phone}
+                          onChange={(e) => handleInputChange('phone', e.target.value)}
+                          placeholder="(555) 123-4567"
+                          className="h-12"
+                        />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="address" className="text-base font-medium">Service Address *</Label>
+                        <Input
+                          id="address"
+                          value={formData.address}
+                          onChange={(e) => handleInputChange('address', e.target.value)}
+                          placeholder="Enter service address"
+                          className="h-12"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Additional Notes */}
+                    <div className="space-y-2">
+                      <Label htmlFor="notes" className="text-base font-medium">Special Instructions (Optional)</Label>
+                      <Textarea
+                        id="notes"
+                        value={formData.notes}
+                        onChange={(e) => handleInputChange('notes', e.target.value)}
+                        placeholder="Any special instructions or requests..."
+                        rows={3}
+                      />
+                    </div>
+
+                    <Button 
+                      type="submit" 
+                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-12 text-lg font-semibold"
+                    >
+                      Confirm Booking
+                    </Button>
+                  </form>
+                </CardContent>
+              </Card>
+            </div>
+
+            {/* Date & Time Selection */}
+            <div className="space-y-6">
+              {/* Calendar */}
+              <Card className="shadow-lg border-0">
+                <CardHeader>
+                  <CardTitle className="flex items-center space-x-2">
+                    <CalendarIcon size={20} />
+                    <span>Select Date</span>
+                  </CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <Calendar
+                    mode="single"
+                    selected={selectedDate}
+                    onSelect={setSelectedDate}
+                    disabled={isDisabled}
+                    className="rounded-md border-0"
+                  />
+                </CardContent>
+              </Card>
+
+              {/* Time Slots */}
+              {selectedDate && (
+                <Card className="shadow-lg border-0">
+                  <CardHeader>
+                    <CardTitle className="flex items-center space-x-2">
+                      <Clock size={20} />
+                      <span>Available Times</span>
+                    </CardTitle>
+                    <CardDescription>
+                      {selectedDate.toDateString()}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="grid grid-cols-2 gap-2">
+                      {getAvailableSlots().map((time) => (
+                        <Button
+                          key={time}
+                          variant={selectedTime === time ? "default" : "outline"}
+                          className={`h-10 ${selectedTime === time ? 'bg-emerald-600 hover:bg-emerald-700' : 'hover:bg-emerald-50 hover:border-emerald-600'}`}
+                          onClick={() => setSelectedTime(time)}
+                        >
+                          {time}
+                        </Button>
+                      ))}
+                    </div>
+                    {getAvailableSlots().length === 0 && (
+                      <p className="text-gray-500 text-center py-4">
+                        No available slots for this date
+                      </p>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Booking Summary */}
+              {selectedService && selectedDate && selectedTime && (
+                <Card className="shadow-lg border-0 bg-emerald-50">
+                  <CardHeader>
+                    <CardTitle className="text-emerald-800">Booking Summary</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="flex items-center space-x-2">
+                      <User size={16} className="text-emerald-600" />
+                      <span className="font-medium">{selectedService}</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <CalendarIcon size={16} className="text-emerald-600" />
+                      <span>{selectedDate.toDateString()}</span>
+                    </div>
+                    <div className="flex items-center space-x-2">
+                      <Clock size={16} className="text-emerald-600" />
+                      <span>{selectedTime}</span>
+                    </div>
+                    {formData.address && (
+                      <div className="flex items-start space-x-2">
+                        <MapPin size={16} className="text-emerald-600 mt-0.5" />
+                        <span className="text-sm">{formData.address}</span>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
