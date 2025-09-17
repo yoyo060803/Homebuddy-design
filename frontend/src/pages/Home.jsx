@@ -168,6 +168,11 @@ export default function Home() {
                       <span className="text-2xl font-bold text-emerald-600">{service.price}</span>
                       <Badge variant="secondary">{service.duration}</Badge>
                     </div>
+                    {service.areas && (
+                      <div className="text-xs text-gray-600 mb-2">
+                        Areas available: {service.areas.map(area => area.name).join(', ')}
+                      </div>
+                    )}
                     <Button 
                       className="w-full bg-emerald-600 hover:bg-emerald-700"
                       onClick={() => navigate('/booking')}
