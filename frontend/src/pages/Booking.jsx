@@ -34,6 +34,34 @@ export default function Booking() {
     }));
   };
 
+  const getSelectedServiceData = () => {
+    return mockData.services.find(service => service.name === selectedService);
+  };
+
+  const handleAreaToggle = (areaId, checked) => {
+    if (checked) {
+      setSelectedAreas(prev => [...prev, areaId]);
+    } else {
+      setSelectedAreas(prev => prev.filter(id => id !== areaId));
+    }
+  };
+
+  const calculatePrice = () => {
+    const serviceData = getSelectedServiceData();
+    if (!serviceData) return 0;
+
+    if (selectedService === 'House Cleaning' && selectedAreas.length > 0) {
+      return selectedAreas.reduce((total, areaId) => {
+        const area = serviceData.areas.find(a => a.id === areaId);
+        return total + (area ? area.price : 0);
+      }, 0);
+    }
+
+    // For other services, use base price multiplied by duration
+    const basePrice = parseInt(serviceData.price.replace(/[^0-9]/g, ''));
+    return basePrice * selectedDuration;
+  };
+
   const getAvailableSlots = () => {
     if (!selectedDate) return [];
     const dateStr = selectedDate.toISOString().split('T')[0];
