@@ -4,10 +4,19 @@ export const mockData = {
       id: 1,
       name: "House Cleaning",
       description: "Professional deep cleaning services for your home. We handle everything from bathrooms to kitchens, ensuring every corner sparkles.",
-      price: "From $80",
-      duration: "2-4 hours",
+      price: "From $40",
+      duration: "1-4 hours",
+      minDuration: 1,
+      maxDuration: 6,
+      areas: [
+        { id: "living-room", name: "Living Room", price: 40, duration: 1 },
+        { id: "bedroom", name: "Bedroom", price: 35, duration: 1 },
+        { id: "bathroom", name: "Bathroom", price: 45, duration: 1 },
+        { id: "kitchen", name: "Kitchen", price: 50, duration: 1.5 },
+        { id: "full-house", name: "Full House", price: 120, duration: 3 }
+      ],
       features: [
-        "Deep cleaning of all rooms",
+        "Deep cleaning of selected areas",
         "Kitchen & bathroom sanitization", 
         "Vacuum & mop all floors",
         "Dust furniture & surfaces",
