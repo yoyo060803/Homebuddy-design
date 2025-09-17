@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Textarea } from '../components/ui/textarea';
 import { Calendar } from '../components/ui/calendar';
 import { Badge } from '../components/ui/badge';
+import { Checkbox } from '../components/ui/checkbox';
 import { toast } from 'sonner';
 import { Calendar as CalendarIcon, Clock, MapPin, User } from 'lucide-react';
 import { mockData } from '../data/mock';
