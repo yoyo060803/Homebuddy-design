@@ -373,6 +373,32 @@ export default function Booking() {
                       <User size={16} className="text-emerald-600" />
                       <span className="font-medium">{selectedService}</span>
                     </div>
+                    
+                    {/* Show selected areas for house cleaning */}
+                    {selectedService === 'House Cleaning' && selectedAreas.length > 0 && (
+                      <div className="space-y-2">
+                        <p className="text-sm font-medium text-emerald-700">Selected Areas:</p>
+                        <div className="flex flex-wrap gap-1">
+                          {selectedAreas.map(areaId => {
+                            const area = getSelectedServiceData()?.areas?.find(a => a.id === areaId);
+                            return area ? (
+                              <Badge key={areaId} variant="secondary" className="text-xs">
+                                {area.name}
+                              </Badge>
+                            ) : null;
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Show duration for other services */}
+                    {selectedService && selectedService !== 'House Cleaning' && selectedDuration > 0 && (
+                      <div className="flex items-center space-x-2">
+                        <Clock size={16} className="text-emerald-600" />
+                        <span className="text-sm">Duration: {selectedDuration} hour{selectedDuration > 1 ? 's' : ''}</span>
+                      </div>
+                    )}
+
                     <div className="flex items-center space-x-2">
                       <CalendarIcon size={16} className="text-emerald-600" />
                       <span>{selectedDate.toDateString()}</span>
@@ -381,6 +407,17 @@ export default function Booking() {
                       <Clock size={16} className="text-emerald-600" />
                       <span>{selectedTime}</span>
                     </div>
+                    
+                    {/* Show estimated cost */}
+                    {calculatePrice() > 0 && (
+                      <div className="border-t pt-3 mt-3">
+                        <div className="flex justify-between items-center">
+                          <span className="font-medium text-emerald-800">Estimated Cost:</span>
+                          <span className="text-xl font-bold text-emerald-600">${calculatePrice()}</span>
+                        </div>
+                      </div>
+                    )}
+                    
                     {formData.address && (
                       <div className="flex items-start space-x-2">
                         <MapPin size={16} className="text-emerald-600 mt-0.5" />
