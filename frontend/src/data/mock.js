@@ -87,15 +87,15 @@ export const mockData = {
       name: "Packers",
       description: "Professional packing services to help you move. We provide packing materials and help with loading, unloading, and unpacking your belongings.",
       price: "From $120",
-      duration: "4-8 hours", 
-      minDuration: 4,
+      duration: "1-8 hours", 
+      minDuration: 1,
       maxDuration: 12,
       features: [
         "Professional packing materials",
         "Careful item wrapping",
         "Loading & unloading truck",
         "Unpacking services",
-        "Insurance coverage included"
+        "Experienced packing professionals"
       ],
       category: "packing"
     }
