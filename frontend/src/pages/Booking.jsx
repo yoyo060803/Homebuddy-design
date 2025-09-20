@@ -510,7 +510,7 @@ export default function Booking() {
                   </CardHeader>
                   <CardContent>
                     <div className="grid grid-cols-2 gap-2">
-                      {getAvailableSlots().map((time) => (
+                      {availableSlots.map((time) => (
                         <Button
                           key={time}
                           variant={selectedTime === time ? "default" : "outline"}
@@ -521,7 +521,7 @@ export default function Booking() {
                         </Button>
                       ))}
                     </div>
-                    {getAvailableSlots().length === 0 && (
+                    {availableSlots.length === 0 && (
                       <p className="text-gray-500 text-center py-4">
                         No available slots for this date
                       </p>
