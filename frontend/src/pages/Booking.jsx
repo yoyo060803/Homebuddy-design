@@ -112,6 +112,21 @@ export default function Booking() {
     return selectedDuration;
   };
 
+  useEffect(() => {
+    const fetchAvailableSlots = async () => {
+      if (selectedDate) {
+        const slots = await getAvailableSlots();
+        setAvailableSlots(slots);
+        // Reset selected time if it's no longer available
+        if (selectedTime && !slots.includes(selectedTime)) {
+          setSelectedTime('');
+        }
+      }
+    };
+    
+    fetchAvailableSlots();
+  }, [selectedDate]);
+
   const getAvailableSlots = async () => {
     if (!selectedDate) return [];
     
