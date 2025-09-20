@@ -4,16 +4,57 @@ export const mockData = {
       id: 1,
       name: "House Cleaning",
       description: "Professional deep cleaning services for your home. We handle everything from bathrooms to kitchens, ensuring every corner sparkles.",
-      price: "From $40",
-      duration: "1-4 hours",
-      minDuration: 1,
-      maxDuration: 6,
+      price: "From $60",
+      duration: "45min-6 hours",
+      minDuration: 0.75, // 45 minutes
+      maxDuration: 8,
+      basePrice: 60, // $60 per hour
       areas: [
-        { id: "living-room", name: "Living Room", price: 40, duration: 1 },
-        { id: "bedroom", name: "Bedroom", price: 35, duration: 1 },
-        { id: "bathroom", name: "Bathroom", price: 45, duration: 1 },
-        { id: "kitchen", name: "Kitchen", price: 50, duration: 1.5 },
-        { id: "full-house", name: "Full House", price: 120, duration: 3 }
+        { 
+          id: "living-room", 
+          name: "Living Room", 
+          sizes: {
+            small: { price: 45, duration: 0.75, sqft: "< 100 sq ft" },
+            medium: { price: 60, duration: 1, sqft: "< 200 sq ft" },
+            large: { price: 90, duration: 1.5, sqft: "200-300 sq ft" }
+          }
+        },
+        { 
+          id: "bedroom", 
+          name: "Bedroom", 
+          sizes: {
+            small: { price: 45, duration: 0.75, sqft: "< 100 sq ft" },
+            medium: { price: 60, duration: 1, sqft: "< 200 sq ft" },
+            large: { price: 90, duration: 1.5, sqft: "200-300 sq ft" }
+          }
+        },
+        { 
+          id: "bathroom", 
+          name: "Bathroom", 
+          sizes: {
+            small: { price: 45, duration: 0.75, sqft: "< 100 sq ft" },
+            medium: { price: 60, duration: 1, sqft: "< 200 sq ft" },
+            large: { price: 90, duration: 1.5, sqft: "200-300 sq ft" }
+          }
+        },
+        { 
+          id: "kitchen", 
+          name: "Kitchen", 
+          sizes: {
+            small: { price: 45, duration: 0.75, sqft: "< 100 sq ft" },
+            medium: { price: 60, duration: 1, sqft: "< 200 sq ft" },
+            large: { price: 90, duration: 1.5, sqft: "200-300 sq ft" }
+          }
+        },
+        { 
+          id: "full-house", 
+          name: "Full House", 
+          sizes: {
+            small: { price: 120, duration: 2, sqft: "< 500 sq ft" },
+            medium: { price: 240, duration: 4, sqft: "< 1000 sq ft" },
+            large: { price: 360, duration: 6, sqft: "1000-2000 sq ft" }
+          }
+        }
       ],
       features: [
         "Deep cleaning of selected areas",
