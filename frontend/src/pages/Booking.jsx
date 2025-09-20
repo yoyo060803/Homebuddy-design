@@ -69,13 +69,29 @@ export default function Booking() {
     if (selectedService === 'House Cleaning' && selectedAreas.length > 0) {
       return selectedAreas.reduce((total, areaId) => {
         const area = serviceData.areas.find(a => a.id === areaId);
-        return total + (area ? area.price : 0);
+        const size = selectedSizes[areaId] || 'small';
+        return total + (area ? area.sizes[size].price : 0);
       }, 0);
     }
 
     // For other services, use base price multiplied by duration
     const basePrice = parseInt(serviceData.price.replace(/[^0-9]/g, ''));
     return basePrice * selectedDuration;
+  };
+
+  const calculateDuration = () => {
+    const serviceData = getSelectedServiceData();
+    if (!serviceData) return 0;
+
+    if (selectedService === 'House Cleaning' && selectedAreas.length > 0) {
+      return selectedAreas.reduce((total, areaId) => {
+        const area = serviceData.areas.find(a => a.id === areaId);
+        const size = selectedSizes[areaId] || 'small';
+        return total + (area ? area.sizes[size].duration : 0);
+      }, 0);
+    }
+
+    return selectedDuration;
   };
 
   const getAvailableSlots = () => {
