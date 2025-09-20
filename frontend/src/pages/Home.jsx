@@ -4,6 +4,7 @@ import { Button } from '../components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Star, CheckCircle, Users, Clock, Shield, ArrowRight, Sparkles, Scissors, Package } from 'lucide-react';
+import { ScrollAnimation, StaggeredAnimation } from '../components/ScrollAnimation';
 import { mockData } from '../data/mock';
 
 export default function Home() {
