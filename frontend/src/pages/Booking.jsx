@@ -201,31 +201,70 @@ export default function Booking() {
                     {selectedService === 'House Cleaning' && (
                       <div className="space-y-4 p-4 bg-emerald-50 rounded-lg border border-emerald-200">
                         <Label className="text-base font-medium text-emerald-800">Select Areas to Clean *</Label>
-                        <div className="grid md:grid-cols-2 gap-3">
+                        <div className="space-y-4">
                           {getSelectedServiceData()?.areas?.map((area) => (
-                            <div key={area.id} className="flex items-center space-x-3 p-3 bg-white rounded-lg border">
-                              <Checkbox
-                                id={area.id}
-                                checked={selectedAreas.includes(area.id)}
-                                onCheckedChange={(checked) => handleAreaToggle(area.id, checked)}
-                              />
-                              <Label htmlFor={area.id} className="flex-1 cursor-pointer">
-                                <div className="flex justify-between items-center">
-                                  <span className="font-medium">{area.name}</span>
-                                  <div className="text-right">
-                                    <div className="text-emerald-600 font-semibold">${area.price}</div>
-                                    <div className="text-xs text-gray-500">{area.duration}h</div>
-                                  </div>
+                            <div key={area.id} className="border rounded-lg bg-white">
+                              <div className="p-3">
+                                <div className="flex items-center space-x-3 mb-3">
+                                  <Checkbox
+                                    id={area.id}
+                                    checked={selectedAreas.includes(area.id)}
+                                    onCheckedChange={(checked) => handleAreaToggle(area.id, checked)}
+                                  />
+                                  <Label htmlFor={area.id} className="font-medium text-lg cursor-pointer">
+                                    {area.name}
+                                  </Label>
                                 </div>
-                              </Label>
+                                
+                                {selectedAreas.includes(area.id) && (
+                                  <div className="ml-6 space-y-3">
+                                    <Label className="text-sm font-medium text-gray-700">Select Size:</Label>
+                                    <div className="grid grid-cols-3 gap-2">
+                                      {Object.entries(area.sizes).map(([sizeKey, sizeData]) => (
+                                        <button
+                                          key={sizeKey}
+                                          type="button"
+                                          onClick={() => handleSizeChange(area.id, sizeKey)}
+                                          className={`p-3 text-center border rounded-lg transition-all ${
+                                            selectedSizes[area.id] === sizeKey
+                                              ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
+                                              : 'border-gray-200 hover:border-emerald-300 hover:bg-emerald-25'
+                                          }`}
+                                        >
+                                          <div className="font-medium capitalize">{sizeKey}</div>
+                                          <div className="text-xs text-gray-600 mt-1">{sizeData.sqft}</div>
+                                          <div className="text-sm font-semibold text-emerald-600 mt-1">
+                                            ${sizeData.price}
+                                          </div>
+                                          <div className="text-xs text-gray-500">
+                                            {sizeData.duration === 0.75 ? '45min' : `${sizeData.duration}h`}
+                                          </div>
+                                        </button>
+                                      ))}
+                                    </div>
+                                  </div>
+                                )}
+                              </div>
                             </div>
                           ))}
                         </div>
                         {selectedAreas.length > 0 && (
-                          <div className="bg-emerald-100 p-3 rounded-lg">
-                            <p className="text-emerald-800 font-medium">
-                              Selected Areas: {selectedAreas.length} | Estimated Cost: ${calculatePrice()}
-                            </p>
+                          <div className="bg-emerald-100 p-4 rounded-lg">
+                            <div className="flex justify-between items-center">
+                              <div>
+                                <p className="text-emerald-800 font-medium">
+                                  Selected Areas: {selectedAreas.length}
+                                </p>
+                                <p className="text-emerald-700 text-sm">
+                                  Total Duration: {calculateDuration() === 0.75 ? '45min' : `${calculateDuration()}h`}
+                                </p>
+                              </div>
+                              <div className="text-right">
+                                <p className="text-2xl font-bold text-emerald-600">
+                                  ${calculatePrice()}
+                                </p>
+                              </div>
+                            </div>
                           </div>
                         )}
                       </div>
