@@ -19,6 +19,7 @@ export default function Booking() {
   const [selectedDate, setSelectedDate] = useState(null);
   const [selectedTime, setSelectedTime] = useState('');
   const [selectedAreas, setSelectedAreas] = useState([]);
+  const [selectedSizes, setSelectedSizes] = useState({});
   const [selectedDuration, setSelectedDuration] = useState(1);
   const [formData, setFormData] = useState({
     name: '',
