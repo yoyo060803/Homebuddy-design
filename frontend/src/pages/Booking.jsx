@@ -201,7 +201,7 @@ export default function Booking() {
                     {/* Service Selection */}
                     <div className="space-y-2">
                       <Label htmlFor="service" className="text-base font-medium">Select Service *</Label>
-                      <Select value={selectedService} onValueChange={setSelectedService}>
+                      <Select value={selectedService} onValueChange={handleServiceChange}>
                         <SelectTrigger className="h-12">
                           <SelectValue placeholder="Choose a service" />
                         </SelectTrigger>
