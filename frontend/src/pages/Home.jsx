@@ -16,91 +16,108 @@ export default function Home() {
       <section className="relative bg-gradient-to-br from-emerald-50 via-white to-blue-50 py-20 lg:py-32">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div className="space-y-8">
-              <div className="space-y-4">
-                <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100">
-                  🏆 #1 Rated Home Services
-                </Badge>
-                <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight">
-                  Professional Home Services 
-                  <span className="text-emerald-600"> You Can Trust</span>
-                </h1>
-                <p className="text-xl text-gray-600 leading-relaxed">
-                  From spotless cleaning to perfect lawns and seamless moves. 
-                  We handle your home services so you can focus on what matters most.
-                </p>
-              </div>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button 
-                  size="lg" 
-                  onClick={() => navigate('/booking')}
-                  className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 text-lg"
-                >
-                  Book Service Now
-                  <ArrowRight size={20} className="ml-2" />
-                </Button>
-                <Button 
-                  size="lg" 
-                  variant="outline"
-                  onClick={() => navigate('/quote')}
-                  className="border-emerald-600 text-emerald-600 hover:bg-emerald-50 px-8 py-4 text-lg"
-                >
-                  Get Free Quote
-                </Button>
-              </div>
-
-              <div className="flex items-center space-x-8 pt-4">
-                <div className="flex items-center space-x-2">
-                  <div className="flex -space-x-1">
-                    {[1,2,3,4].map((i) => (
-                      <div key={i} className="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center">
-                        <span className="text-xs font-medium text-emerald-700">👤</span>
-                      </div>
-                    ))}
-                  </div>
-                  <span className="text-sm text-gray-600">500+ Happy Customers</span>
-                </div>
-                <div className="flex items-center space-x-1">
-                  <div className="flex space-x-1">
-                    {[1,2,3,4,5].map((i) => (
-                      <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
-                    ))}
-                  </div>
-                  <span className="text-sm text-gray-600">4.9/5 Rating</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="bg-white p-8 rounded-2xl shadow-2xl border">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">Quick Service Request</h3>
+            <ScrollAnimation animationType="fadeInLeft" duration={800}>
+              <div className="space-y-8">
                 <div className="space-y-4">
-                  <div className="grid grid-cols-3 gap-3">
-                    {mockData.services.slice(0, 3).map((service) => (
-                      <button
-                        key={service.id}
-                        onClick={() => navigate('/booking')}
-                        className="p-4 border rounded-lg hover:border-emerald-500 hover:bg-emerald-50 transition-all group"
-                      >
-                        <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">
-                          {service.id === 1 ? <Sparkles className="w-6 h-6 text-emerald-600" /> : 
-                           service.id === 2 ? <Scissors className="w-6 h-6 text-emerald-600" /> : 
-                           <Package className="w-6 h-6 text-emerald-600" />}
-                        </div>
-                        <p className="text-sm font-medium text-gray-700">{service.name}</p>
-                      </button>
-                    ))}
+                  <ScrollAnimation animationType="scaleIn" delay={200}>
+                    <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100">
+                      🏆 #1 Rated Home Services
+                    </Badge>
+                  </ScrollAnimation>
+                  <ScrollAnimation animationType="fadeInUp" delay={400}>
+                    <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight">
+                      Professional Home Services 
+                      <span className="text-emerald-600"> You Can Trust</span>
+                    </h1>
+                  </ScrollAnimation>
+                  <ScrollAnimation animationType="fadeInUp" delay={600}>
+                    <p className="text-xl text-gray-600 leading-relaxed">
+                      From spotless cleaning to perfect lawns and seamless moves. 
+                      We handle your home services so you can focus on what matters most.
+                    </p>
+                  </ScrollAnimation>
+                </div>
+                
+                <ScrollAnimation animationType="fadeInUp" delay={800}>
+                  <div className="flex flex-col sm:flex-row gap-4">
+                    <Button 
+                      size="lg" 
+                      onClick={() => navigate('/booking')}
+                      className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 text-lg hover:scale-105 transition-transform duration-200"
+                    >
+                      Book Service Now
+                      <ArrowRight size={20} className="ml-2" />
+                    </Button>
+                    <Button 
+                      size="lg" 
+                      variant="outline"
+                      onClick={() => navigate('/quote')}
+                      className="border-emerald-600 text-emerald-600 hover:bg-emerald-50 px-8 py-4 text-lg hover:scale-105 transition-transform duration-200"
+                    >
+                      Get Free Quote
+                    </Button>
                   </div>
-                  <Button 
-                    className="w-full bg-emerald-600 hover:bg-emerald-700"
-                    onClick={() => navigate('/booking')}
-                  >
-                    Get Started
-                  </Button>
+                </ScrollAnimation>
+
+                <ScrollAnimation animationType="fadeInUp" delay={1000}>
+                  <div className="flex items-center space-x-8 pt-4">
+                    <div className="flex items-center space-x-2">
+                      <div className="flex -space-x-1">
+                        {[1,2,3,4].map((i) => (
+                          <div key={i} className="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center">
+                            <span className="text-xs font-medium text-emerald-700">👤</span>
+                          </div>
+                        ))}
+                      </div>
+                      <span className="text-sm text-gray-600">500+ Happy Customers</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                      <div className="flex space-x-1">
+                        {[1,2,3,4,5].map((i) => (
+                          <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
+                        ))}
+                      </div>
+                      <span className="text-sm text-gray-600">4.9/5 Rating</span>
+                    </div>
+                  </div>
+                </ScrollAnimation>
+              </div>
+            </ScrollAnimation>
+
+            <ScrollAnimation animationType="fadeInRight" delay={300}>
+              <div className="relative">
+                <div className="bg-white p-8 rounded-2xl shadow-2xl border hover:shadow-3xl transition-shadow duration-300">
+                  <h3 className="text-2xl font-bold text-gray-900 mb-6">Quick Service Request</h3>
+                  <div className="space-y-4">
+                    <div className="grid grid-cols-3 gap-3">
+                      {mockData.services.slice(0, 3).map((service, index) => (
+                        <ScrollAnimation key={service.id} animationType="scaleIn" delay={600 + (index * 100)}>
+                          <button
+                            onClick={() => navigate('/booking')}
+                            className="p-4 border rounded-lg hover:border-emerald-500 hover:bg-emerald-50 transition-all group transform hover:scale-105"
+                          >
+                            <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">
+                              {service.id === 1 ? <Sparkles className="w-6 h-6 text-emerald-600" /> : 
+                               service.id === 2 ? <Scissors className="w-6 h-6 text-emerald-600" /> : 
+                               <Package className="w-6 h-6 text-emerald-600" />}
+                            </div>
+                            <p className="text-sm font-medium text-gray-700">{service.name}</p>
+                          </button>
+                        </ScrollAnimation>
+                      ))}
+                    </div>
+                    <ScrollAnimation animationType="fadeInUp" delay={1000}>
+                      <Button 
+                        className="w-full bg-emerald-600 hover:bg-emerald-700 hover:scale-105 transition-transform duration-200"
+                        onClick={() => navigate('/booking')}
+                      >
+                        Get Started
+                      </Button>
+                    </ScrollAnimation>
+                  </div>
                 </div>
               </div>
-            </div>
+            </ScrollAnimation>
           </div>
         </div>
       </section>
