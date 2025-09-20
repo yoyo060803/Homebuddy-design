@@ -117,7 +117,7 @@ export default function Booking() {
     return mockData.availableSlots[dateStr] || [];
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!selectedService || !selectedDate || !selectedTime || !formData.name || !formData.email || !formData.phone || !formData.address) {
@@ -130,40 +130,79 @@ export default function Booking() {
       return;
     }
 
-    // Mock booking submission
-    const bookingData = {
-      id: Date.now(),
-      service: selectedService,
-      areas: selectedAreas,
-      duration: selectedDuration,
-      estimatedPrice: calculatePrice(),
-      date: selectedDate.toDateString(),
-      time: selectedTime,
-      customer: formData.name,
-      email: formData.email,
-      phone: formData.phone,
-      address: formData.address,
-      notes: formData.notes,
-      status: 'confirmed'
-    };
+    try {
+      // Prepare booking data
+      const bookingData = {
+        service: selectedService,
+        customer_name: formData.name,
+        customer_email: formData.email,
+        customer_phone: formData.phone,
+        service_address: formData.address,
+        service_date: selectedDate.toISOString().split('T')[0],
+        service_time: selectedTime,
+        selected_areas: selectedAreas,
+        selected_sizes: selectedSizes,
+        duration: calculateDuration(),
+        estimated_cost: calculatePrice(),
+        notes: formData.notes || ""
+      };
 
-    console.log('Booking submitted:', bookingData);
-    toast.success("Booking confirmed! We'll send you a confirmation email shortly.");
-    
-    // Reset form
-    setSelectedService('');
-    setSelectedDate(null);
-    setSelectedTime('');
-    setSelectedAreas([]);
-    setSelectedSizes({});
-    setSelectedDuration(1);
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      address: '',
-      notes: ''
-    });
+      console.log('Submitting booking data:', bookingData);
+
+      // For now, we'll use mock functionality until backend is ready
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      
+      if (BACKEND_URL) {
+        // Try to send to backend
+        const response = await fetch(`${BACKEND_URL}/api/bookings`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(bookingData),
+        });
+
+        if (response.ok) {
+          const result = await response.json();
+          toast.success(`Booking confirmed! Booking ID: ${result.booking_id}. Confirmation emails have been sent.`);
+        } else {
+          throw new Error('Backend booking failed');
+        }
+      } else {
+        // Mock submission for development
+        console.log('Mock booking submission:', bookingData);
+        
+        // Simulate blocking the time slot
+        const dateStr = selectedDate.toISOString().split('T')[0];
+        if (mockData.availableSlots[dateStr]) {
+          const slotIndex = mockData.availableSlots[dateStr].indexOf(selectedTime);
+          if (slotIndex > -1) {
+            mockData.availableSlots[dateStr].splice(slotIndex, 1);
+          }
+        }
+        
+        toast.success("Booking confirmed! We'll send you a confirmation email shortly. (Mock mode - no actual emails sent)");
+      }
+      
+      // Reset form
+      setSelectedService('');
+      setSelectedDate(null);
+      setSelectedTime('');
+      setSelectedAreas([]);
+      setSelectedSizes({});
+      setSelectedDuration(1);
+      setFormData({
+        name: '',
+        email: '',
+        phone: '',
+        address: '',
+        notes: ''
+      });
+      
+    } catch (error) {
+      console.error('Booking submission error:', error);
+      toast.error("Failed to submit booking. Please try again or contact support.");
+    }
   };
 
   const isDisabled = (date) => {
