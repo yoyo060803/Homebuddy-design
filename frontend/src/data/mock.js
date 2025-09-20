@@ -84,8 +84,8 @@ export const mockData = {
     },
     {
       id: 3,
-      name: "Packing & Moving",
-      description: "Stress-free moving services with professional packing. We handle your belongings with care from start to finish.",
+      name: "Packers",
+      description: "Professional packing services to help you move. We provide packing materials and help with loading, unloading, and unpacking your belongings.",
       price: "From $120",
       duration: "4-8 hours", 
       minDuration: 4,
@@ -93,8 +93,8 @@ export const mockData = {
       features: [
         "Professional packing materials",
         "Careful item wrapping",
-        "Loading & unloading",
-        "Furniture disassembly/assembly",
+        "Loading & unloading truck",
+        "Unpacking services",
         "Insurance coverage included"
       ],
       category: "packing"
