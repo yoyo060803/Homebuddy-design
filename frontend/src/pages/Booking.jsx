@@ -17,6 +17,7 @@ export default function Booking() {
   const navigate = useNavigate();
   const [selectedService, setSelectedService] = useState('');
   const [selectedDate, setSelectedDate] = useState(null);
+  const [availableSlots, setAvailableSlots] = useState([]);
   const [selectedTime, setSelectedTime] = useState('');
   const [selectedAreas, setSelectedAreas] = useState([]);
   const [selectedSizes, setSelectedSizes] = useState({});
