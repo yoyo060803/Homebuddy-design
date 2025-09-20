@@ -43,9 +43,23 @@ export default function Booking() {
   const handleAreaToggle = (areaId, checked) => {
     if (checked) {
       setSelectedAreas(prev => [...prev, areaId]);
+      // Set default size to small when area is selected
+      if (!selectedSizes[areaId]) {
+        setSelectedSizes(prev => ({ ...prev, [areaId]: 'small' }));
+      }
     } else {
       setSelectedAreas(prev => prev.filter(id => id !== areaId));
+      // Remove size selection when area is deselected
+      setSelectedSizes(prev => {
+        const newSizes = { ...prev };
+        delete newSizes[areaId];
+        return newSizes;
+      });
     }
+  };
+
+  const handleSizeChange = (areaId, size) => {
+    setSelectedSizes(prev => ({ ...prev, [areaId]: size }));
   };
 
   const calculatePrice = () => {
