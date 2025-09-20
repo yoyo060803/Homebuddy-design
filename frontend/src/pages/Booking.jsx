@@ -150,8 +150,15 @@ export default function Booking() {
   };
 
   const isDisabled = (date) => {
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Set to start of today
+    
+    // Disable past dates
+    if (date < today) return true;
+    
+    // Check if date has available slots
     const dateStr = date.toISOString().split('T')[0];
-    return !mockData.availableSlots[dateStr] || date < new Date(new Date().toDateString());
+    return !mockData.availableSlots[dateStr];
   };
 
   return (
