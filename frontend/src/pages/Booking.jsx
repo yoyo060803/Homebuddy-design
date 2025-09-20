@@ -138,6 +138,7 @@ export default function Booking() {
     setSelectedDate(null);
     setSelectedTime('');
     setSelectedAreas([]);
+    setSelectedSizes({});
     setSelectedDuration(1);
     setFormData({
       name: '',
