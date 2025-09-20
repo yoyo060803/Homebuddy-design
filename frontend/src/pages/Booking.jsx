@@ -40,6 +40,19 @@ export default function Booking() {
     return mockData.services.find(service => service.name === selectedService);
   };
 
+  const handleServiceChange = (serviceName) => {
+    setSelectedService(serviceName);
+    // Reset area and size selections when changing service
+    setSelectedAreas([]);
+    setSelectedSizes({});
+    
+    // Set appropriate default duration for the service
+    const serviceData = mockData.services.find(service => service.name === serviceName);
+    if (serviceData && serviceName !== 'House Cleaning') {
+      setSelectedDuration(serviceData.minDuration);
+    }
+  };
+
   const handleAreaToggle = (areaId, checked) => {
     if (checked) {
       setSelectedAreas(prev => [...prev, areaId]);
