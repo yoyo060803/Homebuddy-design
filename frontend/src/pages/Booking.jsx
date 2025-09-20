@@ -111,10 +111,28 @@ export default function Booking() {
     return selectedDuration;
   };
 
-  const getAvailableSlots = () => {
+  const getAvailableSlots = async () => {
     if (!selectedDate) return [];
-    const dateStr = selectedDate.toISOString().split('T')[0];
-    return mockData.availableSlots[dateStr] || [];
+    
+    try {
+      const dateStr = selectedDate.toISOString().split('T')[0];
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      
+      if (BACKEND_URL) {
+        const response = await fetch(`${BACKEND_URL}/api/available-slots/${dateStr}`);
+        if (response.ok) {
+          const data = await response.json();
+          return data.available_slots || [];
+        }
+      }
+      
+      // Fallback to mock data
+      return mockData.availableSlots[dateStr] || [];
+    } catch (error) {
+      console.error('Error fetching available slots:', error);
+      const dateStr = selectedDate.toISOString().split('T')[0];
+      return mockData.availableSlots[dateStr] || [];
+    }
   };
 
   const handleSubmit = async (e) => {
