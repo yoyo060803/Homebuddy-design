@@ -21,11 +21,16 @@ export const Navigation = () => {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
-          <Link to="/" className="flex items-center space-x-2">
-            <div className="h-10 w-10 rounded-lg bg-emerald-600 flex items-center justify-center">
-              <span className="text-white font-bold text-lg">HS</span>
+          <Link to="/" className="flex items-center space-x-3">
+            <img 
+              src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/neokcwa5_ChatGPT%20Image%20Sep%2022%2C%202025%2C%2003_09_43%20PM.png" 
+              alt="HomeBuddy Services Logo" 
+              className="h-10 w-auto"
+            />
+            <div className="flex flex-col">
+              <span className="text-xl font-bold text-gray-900">HomeBuddy Services</span>
+              <span className="text-xs text-gray-600 -mt-1">Your Home's Buddy</span>
             </div>
-            <span className="text-xl font-bold text-gray-900">HomeServe Pro</span>
           </Link>
 
           {/* Desktop Navigation */}
