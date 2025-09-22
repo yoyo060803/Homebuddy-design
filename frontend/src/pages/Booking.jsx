@@ -347,18 +347,18 @@ export default function Booking() {
                           ))}
                         </div>
                         {selectedAreas.length > 0 && (
-                          <div className="bg-emerald-100 p-4 rounded-lg">
+                          <div className="bg-amber-100 p-4 rounded-lg">
                             <div className="flex justify-between items-center">
                               <div>
-                                <p className="text-emerald-800 font-medium">
+                                <p className="text-amber-800 font-medium">
                                   Selected Areas: {selectedAreas.length}
                                 </p>
-                                <p className="text-emerald-700 text-sm">
+                                <p className="text-amber-700 text-sm">
                                   Total Duration: {calculateDuration() === 0.75 ? '45min' : `${calculateDuration()}h`}
                                 </p>
                               </div>
                               <div className="text-right">
-                                <p className="text-2xl font-bold text-emerald-600">
+                                <p className="text-2xl font-bold text-amber-600">
                                   ${calculatePrice()}
                                 </p>
                               </div>
