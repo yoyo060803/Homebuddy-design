@@ -25,9 +25,9 @@ export const Footer = () => {
               Your trusted buddy for all household needs.
             </p>
             <div className="flex space-x-4">
-              <Facebook size={20} className="text-gray-400 hover:text-emerald-400 cursor-pointer transition-colors" />
-              <Twitter size={20} className="text-gray-400 hover:text-emerald-400 cursor-pointer transition-colors" />
-              <Instagram size={20} className="text-gray-400 hover:text-emerald-400 cursor-pointer transition-colors" />
+              <Facebook size={20} className="text-gray-400 hover:text-amber-400 cursor-pointer transition-colors" />
+              <Twitter size={20} className="text-gray-400 hover:text-amber-400 cursor-pointer transition-colors" />
+              <Instagram size={20} className="text-gray-400 hover:text-amber-400 cursor-pointer transition-colors" />
             </div>
           </div>
 
