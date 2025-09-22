@@ -23,13 +23,13 @@ export const Navigation = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3">
             <div className="flex items-center space-x-3">
-              {/* Lawn mower person icon */}
-              <div className="flex items-center justify-center w-10 h-10 bg-gray-800 rounded-full">
-                <div className="text-white">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 2C12.55 2 13 2.45 13 3C13 3.55 12.55 4 12 4C11.45 4 11 3.55 11 3C11 2.45 11.45 2 12 2ZM10 6H14C14.55 6 15 6.45 15 7V8H16V10H15V11H14L13 13V16H15V18H9V16H11V13L10 11H9V10H8V8H9V7C9 6.45 9.45 6 10 6ZM6 14C4.9 14 4 14.9 4 16S4.9 18 6 18 8 17.1 8 16 7.1 14 6 14ZM18 14C16.9 14 16 14.9 16 16S16.9 18 18 18 20 17.1 20 16 19.1 14 18 14ZM9 16H15C15 17.1 14.1 18 13 18H11C9.9 18 9 17.1 9 16Z"/>
-                  </svg>
-                </div>
+              {/* Professional lawn mower icon */}
+              <div className="flex items-center justify-center w-12 h-12 bg-white rounded-full shadow-sm">
+                <img 
+                  src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/3oerqujt_upscalemedia-transformed%20copy.png" 
+                  alt="Lawn Mower Service" 
+                  className="w-8 h-8 object-contain"
+                />
               </div>
               
               {/* Text branding */}
