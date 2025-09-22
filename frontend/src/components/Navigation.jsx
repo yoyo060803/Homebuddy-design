@@ -82,11 +82,17 @@ export const Navigation = () => {
               <div className="flex flex-col space-y-6 mt-6">
                 {/* Mobile Logo */}
                 <div className="flex justify-center pb-4 border-b border-amber-200">
-                  <img 
-                    src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/qug7z6yg_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM.jpg" 
-                    alt="HomeBuddy Services Logo" 
-                    className="h-14 w-auto"
-                  />
+                  <div className="flex flex-col items-center space-y-1">
+                    <div className="flex items-center justify-center w-12 h-12 bg-gray-800 rounded-full">
+                      <svg width="28" height="28" viewBox="0 0 24 24" fill="white">
+                        <path d="M12 2C10.9 2 10 2.9 10 4C10 5.1 10.9 6 12 6C13.1 6 14 5.1 14 4C14 2.9 13.1 2 12 2ZM21 9V7L19 5L17 7V9C17 9.55 16.45 10 15.9 10H14.1C13.54 10 13 9.45 13 8.9V7.9C13 7.4 12.6 7 12.1 7H11.9C11.4 7 11 7.4 11 7.9V8.9C11 9.45 10.46 10 9.9 10H8.1C7.55 10 7 9.55 7 9V7L5 5L3 7V9C3 10.1 3.9 11 5 11H8V13H7C6.45 13 6 13.45 6 14V16C6 16.55 6.45 17 7 17H8V19H16V17H17C17.55 17 18 16.55 18 16V14C18 13.45 17.55 13 17 13H16V11H19C20.1 11 21 10.1 21 9Z"/>
+                      </svg>
+                    </div>
+                    <div className="text-center">
+                      <div className="text-xl font-bold text-gray-900">HomeBuddy Services</div>
+                      <div className="text-xs text-gray-700 uppercase tracking-wider">Your Home's Buddy</div>
+                    </div>
+                  </div>
                 </div>
                 
                 {navItems.map((item) => (
