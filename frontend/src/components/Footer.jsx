@@ -46,11 +46,11 @@ export const Footer = () => {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Quick Links</h3>
             <ul className="space-y-2">
-              <li><Link to="/booking" className="text-gray-400 hover:text-emerald-400 transition-colors">Book Service</Link></li>
-              <li><Link to="/quote" className="text-gray-400 hover:text-emerald-400 transition-colors">Get Quote</Link></li>
-              <li><Link to="/reviews" className="text-gray-400 hover:text-emerald-400 transition-colors">Customer Reviews</Link></li>
-              <li><Link to="/contact" className="text-gray-400 hover:text-emerald-400 transition-colors">Contact Us</Link></li>
-              <li><Link to="/about" className="text-gray-400 hover:text-emerald-400 transition-colors">About HomeBuddy</Link></li>
+              <li><Link to="/booking" className="text-gray-400 hover:text-amber-400 transition-colors">Book Service</Link></li>
+              <li><Link to="/quote" className="text-gray-400 hover:text-amber-400 transition-colors">Get Quote</Link></li>
+              <li><Link to="/reviews" className="text-gray-400 hover:text-amber-400 transition-colors">Customer Reviews</Link></li>
+              <li><Link to="/contact" className="text-gray-400 hover:text-amber-400 transition-colors">Contact Us</Link></li>
+              <li><Link to="/about" className="text-gray-400 hover:text-amber-400 transition-colors">About HomeBuddy</Link></li>
             </ul>
           </div>
 
