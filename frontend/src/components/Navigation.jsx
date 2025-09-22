@@ -68,9 +68,9 @@ export const Navigation = () => {
                 {/* Mobile Logo */}
                 <div className="flex justify-center pb-4 border-b border-amber-200">
                   <img 
-                    src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/vwpi6iy1_ChatGPT%20Image%20Sep%2022%2C%202025%2C%2003_09_43%20PM.png" 
+                    src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/qug7z6yg_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM.jpg" 
                     alt="HomeBuddy Services Logo" 
-                    className="h-12 w-auto rounded-lg shadow-sm"
+                    className="h-12 w-auto"
                   />
                 </div>
                 
