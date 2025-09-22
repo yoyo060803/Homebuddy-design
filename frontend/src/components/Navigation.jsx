@@ -63,20 +63,20 @@ export const Navigation = () => {
                 <Menu size={24} />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="w-[300px]">
+            <SheetContent side="right" className="w-[300px] bg-yellow-50">
               <div className="flex flex-col space-y-6 mt-6">
                 {navItems.map((item) => (
                   <Link
                     key={item.name}
                     to={item.path}
                     onClick={() => setIsOpen(false)}
-                    className="text-lg font-medium text-gray-700 hover:text-emerald-600 transition-colors"
+                    className="text-lg font-medium text-gray-800 hover:text-amber-700 transition-colors"
                   >
                     {item.name}
                   </Link>
                 ))}
-                <div className="pt-4 border-t">
-                  <div className="flex items-center space-x-2 text-gray-600 mb-4">
+                <div className="pt-4 border-t border-amber-200">
+                  <div className="flex items-center space-x-2 text-gray-700 mb-4 bg-white/50 px-3 py-2 rounded-lg">
                     <Phone size={16} />
                     <span>(555) 123-4567</span>
                   </div>
@@ -85,7 +85,7 @@ export const Navigation = () => {
                       setIsOpen(false);
                       navigate('/quote');
                     }}
-                    className="w-full bg-emerald-600 hover:bg-emerald-700 text-white"
+                    className="w-full bg-amber-600 hover:bg-amber-700 text-white"
                   >
                     Get Quote
                   </Button>
