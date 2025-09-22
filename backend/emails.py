@@ -75,7 +75,7 @@ def send_booking_confirmation_email(booking_data: Dict[str, Any]):
                     </div>
                     
                     <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; text-align: center; color: #6b7280;">
-                        <p>Sent from HomeServe Pro Booking System</p>
+                        <p>Sent from HomeBuddy Services Booking System</p>
                     </div>
                 </div>
             </body>
