@@ -148,7 +148,7 @@ export default function Home() {
       </section>
 
       {/* Services Section */}
-      <section className="py-20 bg-gray-50">
+      <section className="py-20 bg-gradient-to-br from-gray-50 to-yellow-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <ScrollAnimation animationType="fadeInUp" className="text-center mb-12">
             <h2 className="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
@@ -167,14 +167,14 @@ export default function Home() {
                 delay={index * 200}
                 className="h-full"
               >
-                <Card className="group hover:shadow-xl transition-all duration-500 border-0 shadow-lg h-full hover:-translate-y-2 transform">
+                <Card className="group hover:shadow-xl transition-all duration-500 border-0 shadow-lg h-full hover:-translate-y-2 transform bg-white/80 backdrop-blur-sm">
                   <CardHeader className="text-center pb-4">
-                    <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-emerald-600 transition-all duration-300 group-hover:scale-110">
-                      {service.id === 1 ? <Sparkles className="w-8 h-8 text-emerald-600 group-hover:text-white transition-colors duration-300" /> : 
-                       service.id === 2 ? <Scissors className="w-8 h-8 text-emerald-600 group-hover:text-white transition-colors duration-300" /> : 
-                       <Package className="w-8 h-8 text-emerald-600 group-hover:text-white transition-colors duration-300" />}
+                    <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:bg-amber-600 transition-all duration-300 group-hover:scale-110">
+                      {service.id === 1 ? <Sparkles className="w-8 h-8 text-amber-600 group-hover:text-white transition-colors duration-300" /> : 
+                       service.id === 2 ? <Scissors className="w-8 h-8 text-amber-600 group-hover:text-white transition-colors duration-300" /> : 
+                       <Package className="w-8 h-8 text-amber-600 group-hover:text-white transition-colors duration-300" />}
                     </div>
-                    <CardTitle className="text-xl group-hover:text-emerald-600 transition-colors duration-300">{service.name}</CardTitle>
+                    <CardTitle className="text-xl group-hover:text-amber-700 transition-colors duration-300">{service.name}</CardTitle>
                   </CardHeader>
                   <CardContent className="space-y-4 flex-1 flex flex-col">
                     <CardDescription className="text-center text-gray-600 flex-1">
@@ -183,15 +183,15 @@ export default function Home() {
                     <div className="space-y-2">
                       {service.features.map((feature, featureIndex) => (
                         <div key={featureIndex} className="flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{transitionDelay: `${featureIndex * 100}ms`}}>
-                          <CheckCircle size={16} className="text-emerald-600 flex-shrink-0" />
+                          <CheckCircle size={16} className="text-amber-600 flex-shrink-0" />
                           <span className="text-sm text-gray-700">{feature}</span>
                         </div>
                       ))}
                     </div>
                     <div className="pt-4 mt-auto">
                       <div className="flex justify-between items-center mb-4">
-                        <span className="text-2xl font-bold text-emerald-600 group-hover:scale-110 transition-transform duration-300">{service.price}</span>
-                        <Badge variant="secondary">{service.duration}</Badge>
+                        <span className="text-2xl font-bold text-amber-600 group-hover:scale-110 transition-transform duration-300">{service.price}</span>
+                        <Badge variant="secondary" className="bg-amber-100 text-amber-800">{service.duration}</Badge>
                       </div>
                       {service.areas && (
                         <div className="text-xs text-gray-600 mb-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
@@ -199,7 +199,7 @@ export default function Home() {
                         </div>
                       )}
                       <Button 
-                        className="w-full bg-emerald-600 hover:bg-emerald-700 transform hover:scale-105 transition-transform duration-200"
+                        className="w-full bg-amber-600 hover:bg-amber-700 transform hover:scale-105 transition-transform duration-200 shadow-md"
                         onClick={() => navigate('/booking')}
                       >
                         Book Now
