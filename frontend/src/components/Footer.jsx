@@ -11,14 +11,10 @@ export const Footer = () => {
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
               <img 
-                src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/neokcwa5_ChatGPT%20Image%20Sep%2022%2C%202025%2C%2003_09_43%20PM.png" 
+                src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/vwpi6iy1_ChatGPT%20Image%20Sep%2022%2C%202025%2C%2003_09_43%20PM.png" 
                 alt="HomeBuddy Services Logo" 
-                className="h-10 w-auto filter brightness-0 invert"
+                className="h-12 w-auto filter brightness-0 invert rounded-lg"
               />
-              <div className="flex flex-col">
-                <span className="text-xl font-bold">HomeBuddy Services</span>
-                <span className="text-sm text-gray-400">Your Home's Buddy</span>
-              </div>
             </div>
             <p className="text-gray-400 leading-relaxed">
               Professional home services including cleaning, lawn care, and packing assistance. 
