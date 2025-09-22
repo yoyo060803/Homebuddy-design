@@ -185,7 +185,7 @@ export default function Services() {
               Ready to Get Started?
             </h2>
             <p className="text-xl text-emerald-100">
-              Join thousands of satisfied customers who trust HomeServe Pro for their home service needs.
+              Join thousands of satisfied customers who trust HomeBuddy Services for their home service needs.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
