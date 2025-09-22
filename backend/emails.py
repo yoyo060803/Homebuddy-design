@@ -143,7 +143,7 @@ def send_customer_confirmation_email(customer_email: str, booking_data: Dict[str
                     
                     <p>Thank you for your business!</p>
                     
-                    <p>Best regards,<br>The HomeServe Pro Team</p>
+                    <p>Best regards,<br>The HomeBuddy Services Team</p>
                 </div>
             </body>
         </html>
