@@ -466,7 +466,7 @@ export default function Booking() {
 
                     <Button 
                       type="submit" 
-                      className="w-full bg-emerald-600 hover:bg-emerald-700 text-white h-12 text-lg font-semibold"
+                      className="w-full bg-amber-600 hover:bg-amber-700 text-white h-12 text-lg font-semibold"
                     >
                       Confirm Booking
                     </Button>
