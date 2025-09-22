@@ -59,12 +59,21 @@ export const Navigation = () => {
           {/* Mobile Menu */}
           <Sheet open={isOpen} onOpenChange={setIsOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
-                <Menu size={24} />
+              <Button variant="ghost" size="icon" className="h-10 w-10">
+                <Menu size={28} />
               </Button>
             </SheetTrigger>
             <SheetContent side="right" className="w-[300px] bg-yellow-50">
               <div className="flex flex-col space-y-6 mt-6">
+                {/* Mobile Logo */}
+                <div className="flex justify-center pb-4 border-b border-amber-200">
+                  <img 
+                    src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/vwpi6iy1_ChatGPT%20Image%20Sep%2022%2C%202025%2C%2003_09_43%20PM.png" 
+                    alt="HomeBuddy Services Logo" 
+                    className="h-12 w-auto rounded-lg shadow-sm"
+                  />
+                </div>
+                
                 {navItems.map((item) => (
                   <Link
                     key={item.name}
@@ -76,7 +85,7 @@ export const Navigation = () => {
                   </Link>
                 ))}
                 <div className="pt-4 border-t border-amber-200">
-                  <div className="flex items-center space-x-2 text-gray-700 mb-4 bg-white/50 px-3 py-2 rounded-lg">
+                  <div className="flex items-center space-x-2 text-gray-700 mb-4 bg-white/70 px-3 py-2 rounded-lg">
                     <Phone size={16} />
                     <span>(555) 123-4567</span>
                   </div>
