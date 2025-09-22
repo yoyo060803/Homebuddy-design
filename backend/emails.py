@@ -128,7 +128,7 @@ def send_customer_confirmation_email(customer_email: str, booking_data: Dict[str
                     
                     <p>Dear {booking_data.get('customer_name', 'Valued Customer')},</p>
                     
-                    <p>Thank you for choosing HomeServe Pro! Your booking has been confirmed.</p>
+                    <p>Thank you for choosing HomeBuddy Services! Your booking has been confirmed.</p>
                     
                     <div style="background-color: #f0fdf4; padding: 20px; border-radius: 8px; margin: 20px 0;">
                         <h3 style="color: #059669; margin-top: 0;">Your Booking Details:</h3>
