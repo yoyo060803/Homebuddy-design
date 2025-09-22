@@ -9,11 +9,11 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-3">
+            <div className="flex items-center">
               <img 
                 src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/qug7z6yg_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM.jpg" 
                 alt="HomeBuddy Services Logo" 
-                className="h-12 w-auto filter brightness-0 invert"
+                className="h-14 w-auto opacity-90"
               />
             </div>
             <p className="text-gray-400 leading-relaxed">
