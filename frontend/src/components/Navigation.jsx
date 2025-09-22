@@ -70,7 +70,7 @@ export const Navigation = () => {
                   <img 
                     src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/qug7z6yg_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM.jpg" 
                     alt="HomeBuddy Services Logo" 
-                    className="h-12 w-auto"
+                    className="h-14 w-auto"
                   />
                 </div>
                 
