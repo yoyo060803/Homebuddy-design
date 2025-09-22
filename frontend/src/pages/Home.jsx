@@ -13,25 +13,26 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative bg-gradient-to-br from-emerald-50 via-white to-blue-50 py-20 lg:py-32">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="relative bg-gradient-to-br from-yellow-100 via-amber-50 to-orange-100 py-20 lg:py-32">
+        <div className="absolute inset-0 bg-gradient-to-r from-yellow-200/20 to-amber-200/20"></div>
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <ScrollAnimation animationType="fadeInLeft" duration={800}>
               <div className="space-y-8">
                 <div className="space-y-4">
                   <ScrollAnimation animationType="scaleIn" delay={200}>
-                    <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100">
+                    <Badge className="bg-amber-200 text-amber-900 hover:bg-amber-200 border-amber-300">
                       🏆 #1 Rated Home Services
                     </Badge>
                   </ScrollAnimation>
                   <ScrollAnimation animationType="fadeInUp" delay={400}>
                     <h1 className="text-4xl lg:text-6xl font-bold text-gray-900 leading-tight">
                       Professional Home Services 
-                      <span className="text-emerald-600"> You Can Trust</span>
+                      <span className="text-amber-700"> You Can Trust</span>
                     </h1>
                   </ScrollAnimation>
                   <ScrollAnimation animationType="fadeInUp" delay={600}>
-                    <p className="text-xl text-gray-600 leading-relaxed">
+                    <p className="text-xl text-gray-700 leading-relaxed">
                       From spotless cleaning to perfect lawns and seamless moves. 
                       We handle your home services so you can focus on what matters most.
                     </p>
@@ -43,7 +44,7 @@ export default function Home() {
                     <Button 
                       size="lg" 
                       onClick={() => navigate('/booking')}
-                      className="bg-emerald-600 hover:bg-emerald-700 text-white px-8 py-4 text-lg hover:scale-105 transition-transform duration-200"
+                      className="bg-amber-600 hover:bg-amber-700 text-white px-8 py-4 text-lg hover:scale-105 transition-transform duration-200 shadow-lg"
                     >
                       Book Service Now
                       <ArrowRight size={20} className="ml-2" />
@@ -52,7 +53,7 @@ export default function Home() {
                       size="lg" 
                       variant="outline"
                       onClick={() => navigate('/quote')}
-                      className="border-emerald-600 text-emerald-600 hover:bg-emerald-50 px-8 py-4 text-lg hover:scale-105 transition-transform duration-200"
+                      className="border-amber-600 text-amber-700 hover:bg-amber-50 px-8 py-4 text-lg hover:scale-105 transition-transform duration-200"
                     >
                       Get Free Quote
                     </Button>
@@ -64,12 +65,12 @@ export default function Home() {
                     <div className="flex items-center space-x-2">
                       <div className="flex -space-x-1">
                         {[1,2,3,4].map((i) => (
-                          <div key={i} className="w-8 h-8 rounded-full bg-emerald-100 border-2 border-white flex items-center justify-center">
-                            <span className="text-xs font-medium text-emerald-700">👤</span>
+                          <div key={i} className="w-8 h-8 rounded-full bg-amber-200 border-2 border-white flex items-center justify-center">
+                            <span className="text-xs font-medium text-amber-800">👤</span>
                           </div>
                         ))}
                       </div>
-                      <span className="text-sm text-gray-600">500+ Happy Customers</span>
+                      <span className="text-sm text-gray-700">500+ Happy Customers</span>
                     </div>
                     <div className="flex items-center space-x-1">
                       <div className="flex space-x-1">
@@ -77,7 +78,7 @@ export default function Home() {
                           <Star key={i} size={16} className="fill-yellow-400 text-yellow-400" />
                         ))}
                       </div>
-                      <span className="text-sm text-gray-600">4.9/5 Rating</span>
+                      <span className="text-sm text-gray-700">4.9/5 Rating</span>
                     </div>
                   </div>
                 </ScrollAnimation>
@@ -86,7 +87,7 @@ export default function Home() {
 
             <ScrollAnimation animationType="fadeInRight" delay={300}>
               <div className="relative">
-                <div className="bg-white p-8 rounded-2xl shadow-2xl border hover:shadow-3xl transition-shadow duration-300">
+                <div className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-2xl border border-amber-200 hover:shadow-3xl transition-shadow duration-300">
                   <h3 className="text-2xl font-bold text-gray-900 mb-6">Quick Service Request</h3>
                   <div className="space-y-4">
                     <div className="grid grid-cols-3 gap-3">
@@ -94,12 +95,12 @@ export default function Home() {
                         <ScrollAnimation key={service.id} animationType="scaleIn" delay={600 + (index * 100)}>
                           <button
                             onClick={() => navigate('/booking')}
-                            className="p-4 border rounded-lg hover:border-emerald-500 hover:bg-emerald-50 transition-all group transform hover:scale-105"
+                            className="p-4 border border-amber-200 rounded-lg hover:border-amber-400 hover:bg-amber-50 transition-all group transform hover:scale-105"
                           >
                             <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">
-                              {service.id === 1 ? <Sparkles className="w-6 h-6 text-emerald-600" /> : 
-                               service.id === 2 ? <Scissors className="w-6 h-6 text-emerald-600" /> : 
-                               <Package className="w-6 h-6 text-emerald-600" />}
+                              {service.id === 1 ? <Sparkles className="w-6 h-6 text-amber-600" /> : 
+                               service.id === 2 ? <Scissors className="w-6 h-6 text-amber-600" /> : 
+                               <Package className="w-6 h-6 text-amber-600" />}
                             </div>
                             <p className="text-sm font-medium text-gray-700">{service.name}</p>
                           </button>
@@ -108,7 +109,7 @@ export default function Home() {
                     </div>
                     <ScrollAnimation animationType="fadeInUp" delay={1000}>
                       <Button 
-                        className="w-full bg-emerald-600 hover:bg-emerald-700 hover:scale-105 transition-transform duration-200"
+                        className="w-full bg-amber-600 hover:bg-amber-700 hover:scale-105 transition-transform duration-200"
                         onClick={() => navigate('/booking')}
                       >
                         Get Started
