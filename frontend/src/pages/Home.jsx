@@ -314,7 +314,7 @@ export default function Home() {
               Ready to Experience Professional Home Services?
             </h2>
             <p className="text-xl text-emerald-100">
-              Book your service today and discover why thousands of homeowners trust HomeServe Pro.
+              Book your service today and discover why thousands of homeowners trust HomeBuddy Services.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
