@@ -124,23 +124,23 @@ export default function Home() {
       </section>
 
       {/* Trust Indicators */}
-      <section className="py-12 bg-white border-y">
+      <section className="py-12 bg-white border-y border-amber-100">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-emerald-600">500+</div>
+              <div className="text-3xl font-bold text-amber-600">500+</div>
               <p className="text-gray-600">Happy Customers</p>
             </div>
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-emerald-600">1000+</div>
+              <div className="text-3xl font-bold text-amber-600">1000+</div>
               <p className="text-gray-600">Services Completed</p>
             </div>
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-emerald-600">4.9★</div>
+              <div className="text-3xl font-bold text-amber-600">4.9★</div>
               <p className="text-gray-600">Average Rating</p>
             </div>
             <div className="space-y-2">
-              <div className="text-3xl font-bold text-emerald-600">24/7</div>
+              <div className="text-3xl font-bold text-amber-600">24/7</div>
               <p className="text-gray-600">Support Available</p>
             </div>
           </div>
