@@ -83,11 +83,11 @@ export const Navigation = () => {
                 {/* Mobile Logo */}
                 <div className="flex justify-center pb-4 border-b border-amber-200">
                   <div className="flex flex-col items-center space-y-2">
-                    <div className="flex items-center justify-center w-14 h-14 bg-white rounded-full shadow-sm">
+                    <div className="flex items-center justify-center w-16 h-16">
                       <img 
-                        src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/3oerqujt_upscalemedia-transformed%20copy.png" 
+                        src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/afmmwp9m_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM%20copy.png" 
                         alt="Lawn Mower Service" 
-                        className="w-10 h-10 object-contain"
+                        className="w-12 h-12 object-contain"
                       />
                     </div>
                     <div className="text-center">
