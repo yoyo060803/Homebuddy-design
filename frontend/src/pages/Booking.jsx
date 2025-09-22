@@ -325,8 +325,8 @@ export default function Booking() {
                                           onClick={() => handleSizeChange(area.id, sizeKey)}
                                           className={`p-3 text-center border rounded-lg transition-all ${
                                             selectedSizes[area.id] === sizeKey
-                                              ? 'border-emerald-500 bg-emerald-50 text-emerald-700'
-                                              : 'border-gray-200 hover:border-emerald-300 hover:bg-emerald-25'
+                                              ? 'border-amber-500 bg-amber-50 text-amber-700'
+                                              : 'border-gray-200 hover:border-amber-300 hover:bg-amber-25'
                                           }`}
                                         >
                                           <div className="font-medium capitalize">{sizeKey}</div>
