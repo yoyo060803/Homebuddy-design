@@ -50,6 +50,7 @@ export const Footer = () => {
               <li><Link to="/quote" className="text-gray-400 hover:text-emerald-400 transition-colors">Get Quote</Link></li>
               <li><Link to="/reviews" className="text-gray-400 hover:text-emerald-400 transition-colors">Customer Reviews</Link></li>
               <li><Link to="/contact" className="text-gray-400 hover:text-emerald-400 transition-colors">Contact Us</Link></li>
+              <li><Link to="/about" className="text-gray-400 hover:text-emerald-400 transition-colors">About HomeBuddy</Link></li>
             </ul>
           </div>
 
