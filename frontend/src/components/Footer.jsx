@@ -10,11 +10,11 @@ export const Footer = () => {
           {/* Company Info */}
           <div className="space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="flex items-center justify-center w-12 h-12 bg-amber-600 rounded-full">
+              <div className="flex items-center justify-center w-12 h-12">
                 <img 
-                  src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/3oerqujt_upscalemedia-transformed%20copy.png" 
+                  src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/afmmwp9m_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM%20copy.png" 
                   alt="Lawn Mower Service" 
-                  className="w-8 h-8 object-contain filter brightness-0 invert"
+                  className="w-10 h-10 object-contain opacity-80"
                 />
               </div>
               <div className="flex flex-col">
