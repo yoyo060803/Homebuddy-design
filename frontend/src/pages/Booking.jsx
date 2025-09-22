@@ -297,8 +297,8 @@ export default function Booking() {
 
                     {/* Area Selection for House Cleaning */}
                     {selectedService === 'House Cleaning' && (
-                      <div className="space-y-4 p-4 bg-emerald-50 rounded-lg border border-emerald-200">
-                        <Label className="text-base font-medium text-emerald-800">Select Areas to Clean *</Label>
+                      <div className="space-y-4 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                        <Label className="text-base font-medium text-amber-800">Select Areas to Clean *</Label>
                         <div className="space-y-4">
                           {getSelectedServiceData()?.areas?.map((area) => (
                             <div key={area.id} className="border rounded-lg bg-white">
