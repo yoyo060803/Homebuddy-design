@@ -9,15 +9,20 @@ export const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* Company Info */}
           <div className="space-y-4">
-            <div className="flex items-center space-x-2">
-              <div className="h-10 w-10 rounded-lg bg-emerald-600 flex items-center justify-center">
-                <span className="text-white font-bold text-lg">HS</span>
+            <div className="flex items-center space-x-3">
+              <img 
+                src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/neokcwa5_ChatGPT%20Image%20Sep%2022%2C%202025%2C%2003_09_43%20PM.png" 
+                alt="HomeBuddy Services Logo" 
+                className="h-10 w-auto filter brightness-0 invert"
+              />
+              <div className="flex flex-col">
+                <span className="text-xl font-bold">HomeBuddy Services</span>
+                <span className="text-sm text-gray-400">Your Home's Buddy</span>
               </div>
-              <span className="text-xl font-bold">HomeServe Pro</span>
             </div>
             <p className="text-gray-400 leading-relaxed">
-              Professional home services including cleaning, lawn care, and moving assistance. 
-              Your trusted partner for all household needs.
+              Professional home services including cleaning, lawn care, and packing assistance. 
+              Your trusted buddy for all household needs.
             </p>
             <div className="flex space-x-4">
               <Facebook size={20} className="text-gray-400 hover:text-emerald-400 cursor-pointer transition-colors" />
