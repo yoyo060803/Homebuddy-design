@@ -23,9 +23,9 @@ export const Navigation = () => {
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-4">
             <img 
-              src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/vwpi6iy1_ChatGPT%20Image%20Sep%2022%2C%202025%2C%2003_09_43%20PM.png" 
+              src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/qug7z6yg_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM.jpg" 
               alt="HomeBuddy Services Logo" 
-              className="h-16 w-auto rounded-lg shadow-md hover:shadow-lg transition-shadow duration-200"
+              className="h-16 w-auto hover:scale-105 transition-transform duration-200"
             />
           </Link>
 
