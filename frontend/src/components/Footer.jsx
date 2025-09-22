@@ -35,10 +35,10 @@ export const Footer = () => {
           <div className="space-y-4">
             <h3 className="text-lg font-semibold">Our Services</h3>
             <ul className="space-y-2">
-              <li><Link to="/services/cleaning" className="text-gray-400 hover:text-emerald-400 transition-colors">House Cleaning</Link></li>
-              <li><Link to="/services/lawn" className="text-gray-400 hover:text-emerald-400 transition-colors">Lawn Mowing</Link></li>
-              <li><Link to="/services/packing" className="text-gray-400 hover:text-emerald-400 transition-colors">Packing & Moving</Link></li>
-              <li><Link to="/services" className="text-gray-400 hover:text-emerald-400 transition-colors">All Services</Link></li>
+              <li><Link to="/services/cleaning" className="text-gray-400 hover:text-amber-400 transition-colors">House Cleaning</Link></li>
+              <li><Link to="/services/lawn" className="text-gray-400 hover:text-amber-400 transition-colors">Lawn Mowing</Link></li>
+              <li><Link to="/services/packing" className="text-gray-400 hover:text-amber-400 transition-colors">Packing & Moving</Link></li>
+              <li><Link to="/services" className="text-gray-400 hover:text-amber-400 transition-colors">All Services</Link></li>
             </ul>
           </div>
 
