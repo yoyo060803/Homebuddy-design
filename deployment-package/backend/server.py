@@ -1,0 +1,231 @@
+from fastapi import FastAPI, APIRouter, BackgroundTasks
+from dotenv import load_dotenv
+from starlette.middleware.cors import CORSMiddleware
+from motor.motor_asyncio import AsyncIOMotorClient
+import os
+import logging
+from pathlib import Path
+from pydantic import BaseModel, Field, EmailStr
+from typing import List, Optional, Dict, Any
+import uuid
+from datetime import datetime
+from emails import send_booking_confirmation_email, send_customer_confirmation_email
+
+
+ROOT_DIR = Path(__file__).parent
+load_dotenv(ROOT_DIR / '.env')
+
+# MongoDB connection
+mongo_url = os.environ['MONGO_URL']
+client = AsyncIOMotorClient(mongo_url)
+db = client[os.environ['DB_NAME']]
+
+# Create the main app without a prefix
+app = FastAPI()
+
+# Create a router with the /api prefix
+api_router = APIRouter(prefix="/api")
+
+
+# Define Models
+class StatusCheck(BaseModel):
+    id: str = Field(default_factory=lambda: str(uuid.uuid4()))
+    client_name: str
+    timestamp: datetime = Field(default_factory=datetime.utcnow)
+
+class StatusCheckCreate(BaseModel):
+    client_name: str
+
+class BookingRequest(BaseModel):
+    service: str
+    customer_name: str
+    customer_email: EmailStr
+    customer_phone: str
+    service_address: str
+    service_date: str
+    service_time: str
+    selected_areas: Optional[List[str]] = []
+    selected_sizes: Optional[Dict[str, str]] = {}
+    duration: Optional[float] = 1.0
+    estimated_cost: float
+    notes: Optional[str] = ""
+
+class BookingResponse(BaseModel):
+    booking_id: str
+    status: str
+    message: str
+
+class AvailableSlots(BaseModel):
+    date: str
+    slots: List[str]
+
+# Add your routes to the router instead of directly to app
+@api_router.get("/")
+async def root():
+    return {"message": "Hello World"}
+
+@api_router.post("/status", response_model=StatusCheck)
+async def create_status_check(input: StatusCheckCreate):
+    status_dict = input.dict()
+    status_obj = StatusCheck(**status_dict)
+    _ = await db.status_checks.insert_one(status_obj.dict())
+    return status_obj
+
+@api_router.get("/status", response_model=List[StatusCheck])
+async def get_status_checks():
+    status_checks = await db.status_checks.find().to_list(1000)
+    return [StatusCheck(**status_check) for status_check in status_checks]
+
+@api_router.post("/bookings", response_model=BookingResponse)
+async def create_booking(booking: BookingRequest, background_tasks: BackgroundTasks):
+    """
+    Create a new booking and send confirmation emails
+    """
+    try:
+        # Generate booking ID
+        booking_id = str(uuid.uuid4())
+        
+        # Prepare booking data for database
+        booking_data = {
+            **booking.dict(),
+            "booking_id": booking_id,
+            "status": "confirmed",
+            "created_at": datetime.utcnow(),
+            "updated_at": datetime.utcnow()
+        }
+        
+        # Save to database
+        await db.bookings.insert_one(booking_data)
+        
+        # Block the time slot
+        await block_time_slot(booking.service_date, booking.service_time)
+        
+        # Prepare email data
+        email_data = {
+            "booking_id": booking_id,
+            "service": booking.service,
+            "customer_name": booking.customer_name,
+            "customer_email": booking.customer_email,
+            "customer_phone": booking.customer_phone,
+            "service_address": booking.service_address,
+            "service_date": booking.service_date,
+            "service_time": booking.service_time,
+            "duration": f"{booking.duration} hour{'s' if booking.duration != 1 else ''}",
+            "estimated_cost": booking.estimated_cost,
+            "notes": booking.notes or "None",
+            "selected_areas": booking.selected_areas,
+        }
+        
+        # Add area details for house cleaning
+        if booking.service == "House Cleaning" and booking.selected_areas:
+            area_details = []
+            for area in booking.selected_areas:
+                size = booking.selected_sizes.get(area, "small")
+                area_details.append(f"{area.replace('-', ' ').title()} - {size.title()} size")
+            email_data["area_details"] = area_details
+        
+        # Send emails in background
+        background_tasks.add_task(send_booking_confirmation_email, email_data)
+        background_tasks.add_task(send_customer_confirmation_email, booking.customer_email, email_data)
+        
+        return BookingResponse(
+            booking_id=booking_id,
+            status="confirmed",
+            message="Booking confirmed successfully! Confirmation emails have been sent."
+        )
+        
+    except Exception as e:
+        logging.error(f"Error creating booking: {str(e)}")
+        return BookingResponse(
+            booking_id="",
+            status="error",
+            message=f"Failed to create booking: {str(e)}"
+        )
+
+@api_router.get("/available-slots/{date}")
+async def get_available_slots(date: str):
+    """
+    Get available time slots for a specific date
+    """
+    try:
+        # Get blocked slots from database
+        blocked_slots = await db.blocked_slots.find_one({"date": date})
+        blocked_times = blocked_slots.get("slots", []) if blocked_slots else []
+        
+        # Default available slots
+        all_slots = [
+            "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", 
+            "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"
+        ]
+        
+        # Filter out blocked slots
+        available_slots = [slot for slot in all_slots if slot not in blocked_times]
+        
+        return {"date": date, "available_slots": available_slots}
+        
+    except Exception as e:
+        logging.error(f"Error getting available slots: {str(e)}")
+        return {"date": date, "available_slots": []}
+
+async def block_time_slot(date: str, time: str):
+    """
+    Block a time slot for a specific date
+    """
+    try:
+        # Check if date already has blocked slots
+        existing_slots = await db.blocked_slots.find_one({"date": date})
+        
+        if existing_slots:
+            # Add new time to existing blocked slots
+            if time not in existing_slots["slots"]:
+                await db.blocked_slots.update_one(
+                    {"date": date},
+                    {"$push": {"slots": time}, "$set": {"updated_at": datetime.utcnow()}}
+                )
+        else:
+            # Create new blocked slots entry
+            await db.blocked_slots.insert_one({
+                "date": date,
+                "slots": [time],
+                "created_at": datetime.utcnow(),
+                "updated_at": datetime.utcnow()
+            })
+            
+        logging.info(f"Blocked time slot {time} on {date}")
+        
+    except Exception as e:
+        logging.error(f"Error blocking time slot: {str(e)}")
+
+@api_router.get("/bookings")
+async def get_bookings():
+    """
+    Get all bookings (for admin purposes)
+    """
+    try:
+        bookings = await db.bookings.find().to_list(1000)
+        return bookings
+    except Exception as e:
+        logging.error(f"Error getting bookings: {str(e)}")
+        return []
+
+# Include the router in the main app
+app.include_router(api_router)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_credentials=True,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO,
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
+@app.on_event("shutdown")
+async def shutdown_db_client():
+    client.close()
