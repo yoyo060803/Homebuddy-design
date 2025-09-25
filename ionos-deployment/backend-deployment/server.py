@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field, EmailStr
 from typing import List, Optional, Dict, Any
 import uuid
 from datetime import datetime
+import json
 from emails import send_booking_confirmation_email, send_customer_confirmation_email
 
 
@@ -26,6 +27,12 @@ MYSQL_CONFIG = {
     'charset': 'utf8mb4',
     'autocommit': True
 }
+
+# Create the main app without a prefix
+app = FastAPI()
+
+# Create a router with the /api prefix
+api_router = APIRouter(prefix="/api")
 
 # Global connection pool
 mysql_pool = None
@@ -101,17 +108,6 @@ async def init_db():
             """)
             
             await conn.commit()
-
-async def get_db_connection():
-    """Get database connection from pool"""
-    return mysql_pool.acquire()
-
-# Create the main app without a prefix
-app = FastAPI()
-
-# Create a router with the /api prefix
-api_router = APIRouter(prefix="/api")
-
 
 # Define Models
 class StatusCheck(BaseModel):
@@ -220,15 +216,6 @@ async def create_booking(booking: BookingRequest, background_tasks: BackgroundTa
         # Generate booking ID
         booking_id = str(uuid.uuid4())
         
-        # Prepare booking data for database
-        booking_data = {
-            **booking.dict(),
-            "booking_id": booking_id,
-            "status": "confirmed",
-            "created_at": datetime.utcnow(),
-            "updated_at": datetime.utcnow()
-        }
-        
         # Save to database
         async with mysql_pool.acquire() as conn:
             async with conn.cursor() as cur:
@@ -240,7 +227,7 @@ async def create_booking(booking: BookingRequest, background_tasks: BackgroundTa
                 """, (
                     booking_id, booking.service, booking.customer_name, booking.customer_email,
                     booking.customer_phone, booking.service_address, booking.service_date, 
-                    booking.service_time, str(booking.selected_areas), str(booking.selected_sizes),
+                    booking.service_time, json.dumps(booking.selected_areas), json.dumps(booking.selected_sizes),
                     booking.duration, booking.estimated_cost, booking.notes, "confirmed"
                 ))
                 await conn.commit()
@@ -304,7 +291,6 @@ async def get_available_slots(date: str):
                 
                 blocked_times = []
                 if result and result['slots']:
-                    import json
                     blocked_times = json.loads(result['slots'])
         
         # Default available slots
@@ -335,7 +321,6 @@ async def block_time_slot(date: str, time: str):
                 
                 if result:
                     # Add new time to existing blocked slots
-                    import json
                     current_slots = json.loads(result['slots']) if result['slots'] else []
                     if time not in current_slots:
                         current_slots.append(time)
@@ -345,7 +330,6 @@ async def block_time_slot(date: str, time: str):
                         )
                 else:
                     # Create new blocked slots entry
-                    import json
                     await cur.execute(
                         "INSERT INTO blocked_slots (date, slots) VALUES (%s, %s)",
                         (date, json.dumps([time]))
@@ -373,7 +357,6 @@ async def admin_block_slot(request: BlockSlotRequest):
                 result = await cur.fetchone()
                 current_blocked_slots = []
                 if result and result['slots']:
-                    import json
                     current_blocked_slots = json.loads(result['slots'])
         
         return BlockSlotResponse(
@@ -395,42 +378,48 @@ async def admin_unblock_slot(request: UnblockSlotRequest):
     Admin endpoint to unblock a specific time slot
     """
     try:
-        # Check if date exists in blocked slots
-        existing_slots = await db.blocked_slots.find_one({"date": request.date})
-        
-        if not existing_slots:
-            return BlockSlotResponse(
-                success=False,
-                message=f"No blocked slots found for {request.date}",
-                blocked_slots=[]
-            )
-        
-        if request.time not in existing_slots["slots"]:
-            return BlockSlotResponse(
-                success=False,
-                message=f"{request.time} is not currently blocked on {request.date}",
-                blocked_slots=existing_slots["slots"]
-            )
-        
-        # Remove the time from blocked slots
-        await db.blocked_slots.update_one(
-            {"date": request.date},
-            {"$pull": {"slots": request.time}, "$set": {"updated_at": datetime.utcnow()}}
-        )
-        
-        # If no slots left, delete the document
-        updated_doc = await db.blocked_slots.find_one({"date": request.date})
-        if updated_doc and len(updated_doc["slots"]) == 0:
-            await db.blocked_slots.delete_one({"date": request.date})
-            current_blocked_slots = []
-        else:
-            current_blocked_slots = updated_doc["slots"] if updated_doc else []
-        
-        return BlockSlotResponse(
-            success=True,
-            message=f"Successfully unblocked {request.time} on {request.date}",
-            blocked_slots=current_blocked_slots
-        )
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                # Check if date exists in blocked slots
+                await cur.execute("SELECT slots FROM blocked_slots WHERE date = %s", (request.date,))
+                result = await cur.fetchone()
+                
+                if not result:
+                    return BlockSlotResponse(
+                        success=False,
+                        message=f"No blocked slots found for {request.date}",
+                        blocked_slots=[]
+                    )
+                
+                current_slots = json.loads(result['slots']) if result['slots'] else []
+                
+                if request.time not in current_slots:
+                    return BlockSlotResponse(
+                        success=False,
+                        message=f"{request.time} is not currently blocked on {request.date}",
+                        blocked_slots=current_slots
+                    )
+                
+                # Remove the time from blocked slots
+                current_slots.remove(request.time)
+                
+                if len(current_slots) == 0:
+                    # Delete the record if no slots left
+                    await cur.execute("DELETE FROM blocked_slots WHERE date = %s", (request.date,))
+                else:
+                    # Update with remaining slots
+                    await cur.execute(
+                        "UPDATE blocked_slots SET slots = %s WHERE date = %s",
+                        (json.dumps(current_slots), request.date)
+                    )
+                
+                await conn.commit()
+                
+                return BlockSlotResponse(
+                    success=True,
+                    message=f"Successfully unblocked {request.time} on {request.date}",
+                    blocked_slots=current_slots
+                )
         
     except Exception as e:
         logging.error(f"Error in admin unblock slot: {str(e)}")
@@ -446,8 +435,11 @@ async def get_blocked_slots_for_date(date: str):
     Admin endpoint to get all blocked slots for a specific date
     """
     try:
-        blocked_slots_doc = await db.blocked_slots.find_one({"date": date})
-        blocked_slots = blocked_slots_doc.get("slots", []) if blocked_slots_doc else []
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                await cur.execute("SELECT slots FROM blocked_slots WHERE date = %s", (date,))
+                result = await cur.fetchone()
+                blocked_slots = json.loads(result['slots']) if result and result['slots'] else []
         
         # Default available slots for reference
         all_slots = [
@@ -479,7 +471,18 @@ async def get_all_blocked_slots():
     Admin endpoint to get all blocked slots across all dates
     """
     try:
-        blocked_slots = await db.blocked_slots.find().to_list(1000)
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                await cur.execute("SELECT date, slots FROM blocked_slots")
+                results = await cur.fetchall()
+                
+                blocked_slots = []
+                for result in results:
+                    blocked_slots.append({
+                        "date": result['date'].isoformat(),
+                        "slots": json.loads(result['slots']) if result['slots'] else []
+                    })
+        
         return {
             "blocked_slots": blocked_slots,
             "total_dates": len(blocked_slots)
@@ -497,20 +500,24 @@ async def clear_all_blocked_slots_for_date(date: str):
     Admin endpoint to clear all blocked slots for a specific date
     """
     try:
-        result = await db.blocked_slots.delete_one({"date": date})
-        
-        if result.deleted_count > 0:
-            return {
-                "success": True,
-                "message": f"Successfully cleared all blocked slots for {date}",
-                "date": date
-            }
-        else:
-            return {
-                "success": False,
-                "message": f"No blocked slots found for {date}",
-                "date": date
-            }
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor() as cur:
+                await cur.execute("DELETE FROM blocked_slots WHERE date = %s", (date,))
+                affected_rows = cur.rowcount
+                await conn.commit()
+                
+                if affected_rows > 0:
+                    return {
+                        "success": True,
+                        "message": f"Successfully cleared all blocked slots for {date}",
+                        "date": date
+                    }
+                else:
+                    return {
+                        "success": False,
+                        "message": f"No blocked slots found for {date}",
+                        "date": date
+                    }
             
     except Exception as e:
         logging.error(f"Error clearing blocked slots for date: {str(e)}")
@@ -527,24 +534,21 @@ async def get_all_services():
     Admin endpoint to get all services with current pricing
     """
     try:
-        services = await db.services.find().to_list(1000)
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                await cur.execute("SELECT * FROM services")
+                services = await cur.fetchall()
+                
+                # Convert JSON fields back to objects
+                for service in services:
+                    if service.get('areas'):
+                        service['areas'] = json.loads(service['areas'])
+                    if service.get('features'):
+                        service['features'] = json.loads(service['features'])
         
-        # If no services in database, return empty list (frontend will use mock data)
-        if not services:
-            return ServiceManagementResponse(
-                success=True,
-                message="No services found in database, using mock data",
-                services=[]
-            )
-        
-        # Convert ObjectId to string for JSON serialization
-        for service in services:
-            if "_id" in service:
-                service["_id"] = str(service["_id"])
-            
         return ServiceManagementResponse(
             success=True,
-            message="Services retrieved successfully",
+            message="Services retrieved successfully" if services else "No services found in database, using mock data",
             services=services
         )
     except Exception as e:
@@ -563,7 +567,6 @@ async def update_service(service_update: ServiceUpdate):
     try:
         # Prepare update data
         update_data = {k: v for k, v in service_update.dict().items() if v is not None and k != 'service_id'}
-        update_data["updated_at"] = datetime.utcnow()
         
         if not update_data:
             return ServiceManagementResponse(
@@ -572,37 +575,38 @@ async def update_service(service_update: ServiceUpdate):
                 services=[]
             )
         
-        # Update service in database
-        result = await db.services.update_one(
-            {"id": service_update.service_id},
-            {"$set": update_data}
-        )
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor() as cur:
+                # Check if service exists
+                await cur.execute("SELECT id FROM services WHERE id = %s", (service_update.service_id,))
+                exists = await cur.fetchone()
+                
+                if exists:
+                    # Update existing service
+                    set_clause = ", ".join([f"{k} = %s" for k in update_data.keys()])
+                    values = list(update_data.values()) + [service_update.service_id]
+                    
+                    await cur.execute(
+                        f"UPDATE services SET {set_clause} WHERE id = %s",
+                        values
+                    )
+                    message = f"Service {service_update.service_id} updated successfully"
+                else:
+                    # Create new service
+                    fields = list(update_data.keys()) + ['id']
+                    placeholders = ", ".join(["%s"] * len(fields))
+                    values = list(update_data.values()) + [service_update.service_id]
+                    
+                    await cur.execute(
+                        f"INSERT INTO services ({', '.join(fields)}) VALUES ({placeholders})",
+                        values
+                    )
+                    message = f"Service {service_update.service_id} created successfully"
+                
+                await conn.commit()
         
-        if result.matched_count == 0:
-            # Service doesn't exist, create it
-            service_data = service_update.dict()
-            service_data["id"] = service_update.service_id
-            service_data["created_at"] = datetime.utcnow()
-            service_data["updated_at"] = datetime.utcnow()
-            
-            await db.services.insert_one(service_data)
-            message = f"Service {service_update.service_id} created successfully"
-        else:
-            message = f"Service {service_update.service_id} updated successfully"
-        
-        # Get updated services and convert ObjectId to string
-        services = await db.services.find().to_list(1000)
-        
-        # Convert ObjectId to string for JSON serialization
-        for service in services:
-            if "_id" in service:
-                service["_id"] = str(service["_id"])
-        
-        return ServiceManagementResponse(
-            success=True,
-            message=message,
-            services=services
-        )
+        # Get updated services
+        return await get_all_services()
         
     except Exception as e:
         logging.error(f"Error updating service: {str(e)}")
@@ -612,65 +616,32 @@ async def update_service(service_update: ServiceUpdate):
             services=[]
         )
 
-@api_router.put("/admin/services/area-price", response_model=ServiceManagementResponse)
-async def update_area_price(area_update: AreaPriceUpdate):
-    """
-    Admin endpoint to update area pricing for house cleaning service
-    """
-    try:
-        # Update area pricing in the service document
-        result = await db.services.update_one(
-            {
-                "id": area_update.service_id,
-                "areas.id": area_update.area_id
-            },
-            {
-                "$set": {
-                    f"areas.$.sizes.{area_update.size}.price": area_update.price,
-                    f"areas.$.sizes.{area_update.size}.duration": area_update.duration,
-                    f"areas.$.sizes.{area_update.size}.sqft": area_update.sqft,
-                    "updated_at": datetime.utcnow()
-                }
-            }
-        )
-        
-        if result.matched_count == 0:
-            return ServiceManagementResponse(
-                success=False,
-                message=f"Service {area_update.service_id} or area {area_update.area_id} not found",
-                services=[]
-            )
-        
-        # Get updated services and convert ObjectId to string
-        services = await db.services.find().to_list(1000)
-        
-        # Convert ObjectId to string for JSON serialization
-        for service in services:
-            if "_id" in service:
-                service["_id"] = str(service["_id"])
-        
-        return ServiceManagementResponse(
-            success=True,
-            message=f"Area pricing updated successfully for {area_update.area_id} - {area_update.size}",
-            services=services
-        )
-        
-    except Exception as e:
-        logging.error(f"Error updating area price: {str(e)}")
-        return ServiceManagementResponse(
-            success=False,
-            message=f"Failed to update area price: {str(e)}",
-            services=[]
-        )
-
 @api_router.get("/bookings")
 async def get_bookings():
     """
     Get all bookings (for admin purposes)
     """
     try:
-        bookings = await db.bookings.find().to_list(1000)
-        return bookings
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                await cur.execute("SELECT * FROM bookings ORDER BY created_at DESC LIMIT 1000")
+                bookings = await cur.fetchall()
+                
+                # Convert JSON fields back to objects
+                for booking in bookings:
+                    if booking.get('selected_areas'):
+                        booking['selected_areas'] = json.loads(booking['selected_areas'])
+                    if booking.get('selected_sizes'):
+                        booking['selected_sizes'] = json.loads(booking['selected_sizes'])
+                    # Convert dates to strings for JSON serialization
+                    if booking.get('service_date'):
+                        booking['service_date'] = booking['service_date'].isoformat()
+                    if booking.get('created_at'):
+                        booking['created_at'] = booking['created_at'].isoformat()
+                    if booking.get('updated_at'):
+                        booking['updated_at'] = booking['updated_at'].isoformat()
+                
+                return bookings
     except Exception as e:
         logging.error(f"Error getting bookings: {str(e)}")
         return []
@@ -693,6 +664,12 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+@app.on_event("startup")
+async def startup_db_client():
+    await init_db()
+
 @app.on_event("shutdown")
 async def shutdown_db_client():
-    client.close()
+    if mysql_pool:
+        mysql_pool.close()
+        await mysql_pool.wait_closed()
