@@ -65,9 +65,9 @@ The `.htaccess` file contains your updated database credentials:
 
 ### Step 3: Test Backend Endpoints
 Test these URLs in your browser:
-- `https://myhomebuddy.ca/api/` → Should show "Hello World"
-- `https://myhomebuddy.ca/api/available-slots` → Should return available time slots
-- `https://myhomebuddy.ca/api/bookings` → Should return empty bookings array
+- `https://yourdomain.com/api/` → Should show "Hello World"
+- `https://yourdomain.com/api/available-slots` → Should return available time slots
+- `https://yourdomain.com/api/bookings` → Should return empty bookings array
 
 ---
 
@@ -109,7 +109,7 @@ Your Domain Root (public_html or www)
 ### Step 3: Configure Frontend API URL
 Make sure your frontend `.env` file points to your IONOS domain:
 ```
-REACT_APP_BACKEND_URL=https://myhomebuddy.ca
+REACT_APP_BACKEND_URL=https://yourdomain.com
 ```
 
 ---
@@ -117,17 +117,17 @@ REACT_APP_BACKEND_URL=https://myhomebuddy.ca
 ## Phase 4: Testing Complete System
 
 ### Test 1: Homepage
-- Visit `https://myhomebuddy.ca`
+- Visit `https://yourdomain.com`
 - Verify the homepage loads with "Quality Guaranteed" feature
 - Check Instagram link in footer works
 
 ### Test 2: Booking System
-- Go to `https://myhomebuddy.ca/booking`
+- Go to `https://yourdomain.com/booking`
 - Try creating a test booking
 - Should return "pending" status (no immediate email)
 
 ### Test 3: Admin Panel
-- Go to `https://myhomebuddy.ca/admin`
+- Go to `https://yourdomain.com/admin`
 - Login with credentials: `AGHA11` / `tPTT05b4ne*}=re^*3Rb`
 - Verify all 3 tabs work:
   - Availability Management
@@ -142,8 +142,8 @@ REACT_APP_BACKEND_URL=https://myhomebuddy.ca
 - Or cancel the booking → Customer should receive cancellation email
 
 ### Test 5: Careers Page
-- Visit `https://myhomebuddy.ca/careers`
-- Verify careers@myhomebuddy.ca email link works
+- Visit `https://yourdomain.com/careers`
+- Verify careers@yourdomain.com email link works
 
 ---
 
@@ -151,8 +151,8 @@ REACT_APP_BACKEND_URL=https://myhomebuddy.ca
 
 ### SendGrid Configuration
 - API Key: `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`
-- From Email: `no.reply@myhomebuddy.ca`
-- Admin Email: `arnav@myhomebuddy.ca`
+- From Email: `no.reply@yourdomain.com`
+- Admin Email: `arnav@yourdomain.com`
 
 ### Email Workflow:
 1. **Customer books** → Status: "pending", no email sent
