@@ -29,7 +29,7 @@ This guide will help you deploy the complete HomeBuddy Services website exclusiv
 5. **Ensure `index.html`** is in the root directory
 
 ### Expected Result
-- Your website loads at `https://yourdomain.com`
+- Your website loads at `https://myhomebuddy.ca`
 - All pages work (home, services, booking, admin)
 - Admin requires login (username: AGHA11, password: tPTT05b4ne*}=re^*3Rb)
 
@@ -96,13 +96,13 @@ CORS_ORIGINS=*
 ## 🔗 **Step 5: Connect Frontend to Backend**
 
 ### Update Frontend Configuration
-1. **Note your backend URL** (e.g., `https://api.yourdomain.com` or `https://yourdomain.com:8000`)
+1. **Note your backend URL** (e.g., `https://api.myhomebuddy.ca` or `https://myhomebuddy.ca:8000`)
 2. **Update environment variable** in frontend build
 3. **Rebuild frontend**: `yarn build`  
 4. **Re-upload** to IONOS SFTP
 
 ### Test Integration
-- Visit `https://yourdomain.com`
+- Visit `https://myhomebuddy.ca`
 - Test booking system end-to-end
 - Verify admin panel functionality
 - Confirm email notifications
@@ -111,7 +111,7 @@ CORS_ORIGINS=*
 
 ```
 Your IONOS Hosting:
-├── yourdomain.com/                 # Frontend (uploaded via SFTP)
+├── myhomebuddy.ca/                 # Frontend (uploaded via SFTP)
 │   ├── index.html
 │   ├── static/
 │   └── [all frontend files]
@@ -131,7 +131,7 @@ Your IONOS Hosting:
 
 ## 🔐 **Admin Access**
 
-**URL**: `https://yourdomain.com/admin`
+**URL**: `https://myhomebuddy.ca/admin`
 **Credentials**:
 - Username: `AGHA11` (case sensitive)
 - Password: `tPTT05b4ne*}=re^*3Rb`
