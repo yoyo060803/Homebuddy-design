@@ -3,7 +3,7 @@
 // Updated with new API key
 
 function sendBookingEmails($bookingData) {
-    $apiKey = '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';
+    $apiKey = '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';
     $fromEmail = 'no.reply@myhomebuddy.ca';
     $adminEmail = 'arnav@myhomebuddy.ca';
     
