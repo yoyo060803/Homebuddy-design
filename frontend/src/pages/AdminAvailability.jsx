@@ -12,6 +12,9 @@ import { mockData } from '../data/mock';
 import AdminLogin from '../components/AdminLogin';
 
 const AdminAvailability = () => {
+  // Authentication State
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
   // Availability Management State
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [blockedSlots, setBlockedSlots] = useState([]);
