@@ -637,6 +637,72 @@ const AdminAvailability = () => {
                 </div>
               ) : (
                 <>
+                  {/* Date Actions */}
+                  <div className="flex gap-2 mb-4 p-3 bg-gray-50 rounded-lg">
+                    <Button
+                      variant="outline"
+                      onClick={() => blockEntireDate(formatDate(selectedDate))}
+                      disabled={actionLoading}
+                      className="border-red-300 text-red-600 hover:bg-red-50"
+                    >
+                      🚫 Block Entire Date
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => unblockEntireDate(formatDate(selectedDate))}
+                      disabled={actionLoading}
+                      className="border-green-300 text-green-600 hover:bg-green-50"
+                    >
+                      ✅ Unblock Entire Date
+                    </Button>
+                    <Button
+                      variant="outline"
+                      onClick={() => setShowTimeSlotManager(!showTimeSlotManager)}
+                      className="border-blue-300 text-blue-600 hover:bg-blue-50"
+                    >
+                      ⏰ Manage Time Slots
+                    </Button>
+                  </div>
+
+                  {/* Time Slot Manager */}
+                  {showTimeSlotManager && (
+                    <Card className="mb-4">
+                      <CardHeader>
+                        <CardTitle className="text-lg">Time Slot Manager</CardTitle>
+                        <CardDescription>Add or remove available time slots for your business</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <div className="flex gap-2">
+                            <Input
+                              placeholder="e.g., 6:00 PM"
+                              value={newTimeSlot}
+                              onChange={(e) => setNewTimeSlot(e.target.value)}
+                              className="flex-1"
+                            />
+                            <Button onClick={addCustomTimeSlot} disabled={actionLoading || !newTimeSlot.trim()}>
+                              Add Time Slot
+                            </Button>
+                          </div>
+                          <div className="flex flex-wrap gap-2">
+                            {customTimeSlots.map((slot) => (
+                              <div key={slot} className="flex items-center gap-1 bg-gray-100 px-3 py-1 rounded">
+                                <span className="text-sm">{slot}</span>
+                                <button
+                                  onClick={() => removeCustomTimeSlot(slot)}
+                                  className="text-red-500 hover:text-red-700 text-xs ml-1"
+                                  disabled={actionLoading}
+                                >
+                                  ✕
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  )}
+
                   <div className="grid grid-cols-3 gap-3 mb-6">
                     {allDefaultSlots.map((time) => {
                       const isBlocked = blockedSlots.includes(time);
