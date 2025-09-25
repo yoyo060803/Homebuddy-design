@@ -84,8 +84,8 @@ def send_booking_confirmation_email(booking_data: Dict[str, Any]):
         
         # Send the email
         message = Mail(
-            from_email='noreply@myhomebuddy.ca',  # This should be a verified sender
-            to_emails='support@myhomebuddy.ca',
+            from_email='no.reply@myhomebuddy.ca',  # Updated sender address
+            to_emails='arnav@myhomebuddy.ca',  # Admin receives at arnav@myhomebuddy.ca
             subject=subject,
             html_content=html_content
         )
