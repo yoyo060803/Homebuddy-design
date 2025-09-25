@@ -367,8 +367,14 @@ async def admin_block_slot(request: BlockSlotRequest):
         await block_time_slot(request.date, request.time)
         
         # Get updated blocked slots for this date
-        blocked_slots_doc = await db.blocked_slots.find_one({"date": request.date})
-        current_blocked_slots = blocked_slots_doc.get("slots", []) if blocked_slots_doc else []
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                await cur.execute("SELECT slots FROM blocked_slots WHERE date = %s", (request.date,))
+                result = await cur.fetchone()
+                current_blocked_slots = []
+                if result and result['slots']:
+                    import json
+                    current_blocked_slots = json.loads(result['slots'])
         
         return BlockSlotResponse(
             success=True,
