@@ -191,15 +191,25 @@ async def root():
 
 @api_router.post("/status", response_model=StatusCheck)
 async def create_status_check(input: StatusCheckCreate):
-    status_dict = input.dict()
-    status_obj = StatusCheck(**status_dict)
-    _ = await db.status_checks.insert_one(status_obj.dict())
+    status_obj = StatusCheck(**input.dict())
+    
+    async with mysql_pool.acquire() as conn:
+        async with conn.cursor() as cur:
+            await cur.execute(
+                "INSERT INTO status_checks (id, client_name, timestamp) VALUES (%s, %s, %s)",
+                (status_obj.id, status_obj.client_name, status_obj.timestamp)
+            )
+            await conn.commit()
+    
     return status_obj
 
 @api_router.get("/status", response_model=List[StatusCheck])
 async def get_status_checks():
-    status_checks = await db.status_checks.find().to_list(1000)
-    return [StatusCheck(**status_check) for status_check in status_checks]
+    async with mysql_pool.acquire() as conn:
+        async with conn.cursor(aiomysql.DictCursor) as cur:
+            await cur.execute("SELECT * FROM status_checks ORDER BY timestamp DESC LIMIT 1000")
+            status_checks = await cur.fetchall()
+            return [StatusCheck(**status_check) for status_check in status_checks]
 
 @api_router.post("/bookings", response_model=BookingResponse)
 async def create_booking(booking: BookingRequest, background_tasks: BackgroundTasks):
