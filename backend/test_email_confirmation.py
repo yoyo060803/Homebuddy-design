@@ -33,9 +33,9 @@ async def send_test_email():
         print("🔄 Sending test confirmation email to arnav@myhomebuddy.ca...")
         
         # This simulates what happens when admin confirms a booking
-        await send_customer_confirmation_email(
+        send_customer_confirmation_email(
             customer_email="arnav@myhomebuddy.ca",
-            email_data=test_booking_data
+            booking_data=test_booking_data
         )
         
         print("✅ Test confirmation email sent successfully!")
