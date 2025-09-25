@@ -13,6 +13,7 @@ import Quote from "./pages/Quote";
 import AdminAvailability from "./pages/AdminAvailability";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
+import About from "./pages/About";
 
 function App() {
   return (
