@@ -46,7 +46,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $input['duration'] ?? 1.0,
             $input['estimated_cost'] ?? 0,
             $input['notes'] ?? '',
-            'confirmed'
+            'pending'
         ]);
         
         // Block the time slot
