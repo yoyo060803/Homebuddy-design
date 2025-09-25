@@ -571,7 +571,8 @@ const AdminAvailability = () => {
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="availability">{/* Availability Management Content */}
+          <TabsContent value="availability">
+            {/* Availability Management Content */}
 
           {/* Message Alert */}
           {message.content && (
