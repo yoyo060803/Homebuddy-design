@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """
-Backend API Testing for Admin Service Management and Availability Management
-Tests the Admin API endpoints for:
-1. Service Management (Get Services, Update Service, Update Area Price)
-2. Availability Management (Block/Unblock time slots)
+Backend API Testing for Booking System, Admin Service Management and Availability Management
+Tests the Backend API endpoints for:
+1. Booking System (Create Booking with Email Notifications)
+2. Service Management (Get Services, Update Service, Update Area Price)
+3. Availability Management (Block/Unblock time slots)
 """
 
 import requests
