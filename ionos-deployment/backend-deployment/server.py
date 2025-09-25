@@ -59,6 +59,45 @@ class AvailableSlots(BaseModel):
     date: str
     slots: List[str]
 
+# Admin Models
+class BlockSlotRequest(BaseModel):
+    date: str
+    time: str
+
+class UnblockSlotRequest(BaseModel):
+    date: str
+    time: str
+
+class BlockSlotResponse(BaseModel):
+    success: bool
+    message: str
+    blocked_slots: List[str]
+
+# Service Management Models
+class ServiceUpdate(BaseModel):
+    service_id: int
+    name: Optional[str] = None
+    description: Optional[str] = None
+    price: Optional[str] = None
+    duration: Optional[str] = None
+    min_duration: Optional[float] = None
+    max_duration: Optional[float] = None
+    base_price: Optional[float] = None
+    areas: Optional[List[Dict[str, Any]]] = None
+
+class AreaPriceUpdate(BaseModel):
+    service_id: int
+    area_id: str
+    size: str  # small, medium, large
+    price: float
+    duration: float
+    sqft: str
+
+class ServiceManagementResponse(BaseModel):
+    success: bool
+    message: str
+    services: Optional[List[Dict[str, Any]]] = None
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
@@ -195,6 +234,306 @@ async def block_time_slot(date: str, time: str):
         
     except Exception as e:
         logging.error(f"Error blocking time slot: {str(e)}")
+
+# Admin API Endpoints for Availability Management
+@api_router.post("/admin/block-slot", response_model=BlockSlotResponse)
+async def admin_block_slot(request: BlockSlotRequest):
+    """
+    Admin endpoint to block a specific time slot
+    """
+    try:
+        await block_time_slot(request.date, request.time)
+        
+        # Get updated blocked slots for this date
+        blocked_slots_doc = await db.blocked_slots.find_one({"date": request.date})
+        current_blocked_slots = blocked_slots_doc.get("slots", []) if blocked_slots_doc else []
+        
+        return BlockSlotResponse(
+            success=True,
+            message=f"Successfully blocked {request.time} on {request.date}",
+            blocked_slots=current_blocked_slots
+        )
+    except Exception as e:
+        logging.error(f"Error in admin block slot: {str(e)}")
+        return BlockSlotResponse(
+            success=False,
+            message=f"Failed to block slot: {str(e)}",
+            blocked_slots=[]
+        )
+
+@api_router.delete("/admin/block-slot", response_model=BlockSlotResponse)
+async def admin_unblock_slot(request: UnblockSlotRequest):
+    """
+    Admin endpoint to unblock a specific time slot
+    """
+    try:
+        # Check if date exists in blocked slots
+        existing_slots = await db.blocked_slots.find_one({"date": request.date})
+        
+        if not existing_slots:
+            return BlockSlotResponse(
+                success=False,
+                message=f"No blocked slots found for {request.date}",
+                blocked_slots=[]
+            )
+        
+        if request.time not in existing_slots["slots"]:
+            return BlockSlotResponse(
+                success=False,
+                message=f"{request.time} is not currently blocked on {request.date}",
+                blocked_slots=existing_slots["slots"]
+            )
+        
+        # Remove the time from blocked slots
+        await db.blocked_slots.update_one(
+            {"date": request.date},
+            {"$pull": {"slots": request.time}, "$set": {"updated_at": datetime.utcnow()}}
+        )
+        
+        # If no slots left, delete the document
+        updated_doc = await db.blocked_slots.find_one({"date": request.date})
+        if updated_doc and len(updated_doc["slots"]) == 0:
+            await db.blocked_slots.delete_one({"date": request.date})
+            current_blocked_slots = []
+        else:
+            current_blocked_slots = updated_doc["slots"] if updated_doc else []
+        
+        return BlockSlotResponse(
+            success=True,
+            message=f"Successfully unblocked {request.time} on {request.date}",
+            blocked_slots=current_blocked_slots
+        )
+        
+    except Exception as e:
+        logging.error(f"Error in admin unblock slot: {str(e)}")
+        return BlockSlotResponse(
+            success=False,
+            message=f"Failed to unblock slot: {str(e)}",
+            blocked_slots=[]
+        )
+
+@api_router.get("/admin/blocked-slots/{date}")
+async def get_blocked_slots_for_date(date: str):
+    """
+    Admin endpoint to get all blocked slots for a specific date
+    """
+    try:
+        blocked_slots_doc = await db.blocked_slots.find_one({"date": date})
+        blocked_slots = blocked_slots_doc.get("slots", []) if blocked_slots_doc else []
+        
+        # Default available slots for reference
+        all_slots = [
+            "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", 
+            "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"
+        ]
+        
+        available_slots = [slot for slot in all_slots if slot not in blocked_slots]
+        
+        return {
+            "date": date,
+            "blocked_slots": blocked_slots,
+            "available_slots": available_slots,
+            "all_default_slots": all_slots
+        }
+        
+    except Exception as e:
+        logging.error(f"Error getting blocked slots for date: {str(e)}")
+        return {
+            "date": date,
+            "blocked_slots": [],
+            "available_slots": [],
+            "all_default_slots": []
+        }
+
+@api_router.get("/admin/blocked-slots")
+async def get_all_blocked_slots():
+    """
+    Admin endpoint to get all blocked slots across all dates
+    """
+    try:
+        blocked_slots = await db.blocked_slots.find().to_list(1000)
+        return {
+            "blocked_slots": blocked_slots,
+            "total_dates": len(blocked_slots)
+        }
+    except Exception as e:
+        logging.error(f"Error getting all blocked slots: {str(e)}")
+        return {
+            "blocked_slots": [],
+            "total_dates": 0
+        }
+
+@api_router.delete("/admin/blocked-slots/{date}")
+async def clear_all_blocked_slots_for_date(date: str):
+    """
+    Admin endpoint to clear all blocked slots for a specific date
+    """
+    try:
+        result = await db.blocked_slots.delete_one({"date": date})
+        
+        if result.deleted_count > 0:
+            return {
+                "success": True,
+                "message": f"Successfully cleared all blocked slots for {date}",
+                "date": date
+            }
+        else:
+            return {
+                "success": False,
+                "message": f"No blocked slots found for {date}",
+                "date": date
+            }
+            
+    except Exception as e:
+        logging.error(f"Error clearing blocked slots for date: {str(e)}")
+        return {
+            "success": False,
+            "message": f"Failed to clear blocked slots: {str(e)}",
+            "date": date
+        }
+
+# Service Management Admin Endpoints
+@api_router.get("/admin/services", response_model=ServiceManagementResponse)
+async def get_all_services():
+    """
+    Admin endpoint to get all services with current pricing
+    """
+    try:
+        services = await db.services.find().to_list(1000)
+        
+        # If no services in database, return empty list (frontend will use mock data)
+        if not services:
+            return ServiceManagementResponse(
+                success=True,
+                message="No services found in database, using mock data",
+                services=[]
+            )
+        
+        # Convert ObjectId to string for JSON serialization
+        for service in services:
+            if "_id" in service:
+                service["_id"] = str(service["_id"])
+            
+        return ServiceManagementResponse(
+            success=True,
+            message="Services retrieved successfully",
+            services=services
+        )
+    except Exception as e:
+        logging.error(f"Error getting services: {str(e)}")
+        return ServiceManagementResponse(
+            success=False,
+            message=f"Failed to get services: {str(e)}",
+            services=[]
+        )
+
+@api_router.put("/admin/services", response_model=ServiceManagementResponse)
+async def update_service(service_update: ServiceUpdate):
+    """
+    Admin endpoint to update service details
+    """
+    try:
+        # Prepare update data
+        update_data = {k: v for k, v in service_update.dict().items() if v is not None and k != 'service_id'}
+        update_data["updated_at"] = datetime.utcnow()
+        
+        if not update_data:
+            return ServiceManagementResponse(
+                success=False,
+                message="No valid fields provided for update",
+                services=[]
+            )
+        
+        # Update service in database
+        result = await db.services.update_one(
+            {"id": service_update.service_id},
+            {"$set": update_data}
+        )
+        
+        if result.matched_count == 0:
+            # Service doesn't exist, create it
+            service_data = service_update.dict()
+            service_data["id"] = service_update.service_id
+            service_data["created_at"] = datetime.utcnow()
+            service_data["updated_at"] = datetime.utcnow()
+            
+            await db.services.insert_one(service_data)
+            message = f"Service {service_update.service_id} created successfully"
+        else:
+            message = f"Service {service_update.service_id} updated successfully"
+        
+        # Get updated services and convert ObjectId to string
+        services = await db.services.find().to_list(1000)
+        
+        # Convert ObjectId to string for JSON serialization
+        for service in services:
+            if "_id" in service:
+                service["_id"] = str(service["_id"])
+        
+        return ServiceManagementResponse(
+            success=True,
+            message=message,
+            services=services
+        )
+        
+    except Exception as e:
+        logging.error(f"Error updating service: {str(e)}")
+        return ServiceManagementResponse(
+            success=False,
+            message=f"Failed to update service: {str(e)}",
+            services=[]
+        )
+
+@api_router.put("/admin/services/area-price", response_model=ServiceManagementResponse)
+async def update_area_price(area_update: AreaPriceUpdate):
+    """
+    Admin endpoint to update area pricing for house cleaning service
+    """
+    try:
+        # Update area pricing in the service document
+        result = await db.services.update_one(
+            {
+                "id": area_update.service_id,
+                "areas.id": area_update.area_id
+            },
+            {
+                "$set": {
+                    f"areas.$.sizes.{area_update.size}.price": area_update.price,
+                    f"areas.$.sizes.{area_update.size}.duration": area_update.duration,
+                    f"areas.$.sizes.{area_update.size}.sqft": area_update.sqft,
+                    "updated_at": datetime.utcnow()
+                }
+            }
+        )
+        
+        if result.matched_count == 0:
+            return ServiceManagementResponse(
+                success=False,
+                message=f"Service {area_update.service_id} or area {area_update.area_id} not found",
+                services=[]
+            )
+        
+        # Get updated services and convert ObjectId to string
+        services = await db.services.find().to_list(1000)
+        
+        # Convert ObjectId to string for JSON serialization
+        for service in services:
+            if "_id" in service:
+                service["_id"] = str(service["_id"])
+        
+        return ServiceManagementResponse(
+            success=True,
+            message=f"Area pricing updated successfully for {area_update.area_id} - {area_update.size}",
+            services=services
+        )
+        
+    except Exception as e:
+        logging.error(f"Error updating area price: {str(e)}")
+        return ServiceManagementResponse(
+            success=False,
+            message=f"Failed to update area price: {str(e)}",
+            services=[]
+        )
 
 @api_router.get("/bookings")
 async def get_bookings():
