@@ -171,6 +171,130 @@ const AdminAvailability = () => {
     });
   };
 
+  // Service Management Functions
+  const fetchServices = async () => {
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/services`);
+      const data = await response.json();
+      
+      if (data.success && data.services.length > 0) {
+        setServices(data.services);
+      } else {
+        // Use mock data if no database services
+        setServices(mockData.services);
+      }
+    } catch (error) {
+      console.error('Error fetching services:', error);
+      setServices(mockData.services);
+    }
+  };
+
+  const updateService = async (serviceId, updateData) => {
+    setServiceLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/services`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          service_id: serviceId,
+          ...updateData
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        showMessage('success', data.message);
+        if (data.services.length > 0) {
+          setServices(data.services);
+        } else {
+          // Update mock data locally
+          setServices(prevServices => 
+            prevServices.map(service => 
+              service.id === serviceId 
+                ? { ...service, ...updateData }
+                : service
+            )
+          );
+        }
+        setEditingService(null);
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      console.error('Error updating service:', error);
+      showMessage('error', 'Failed to update service');
+    } finally {
+      setServiceLoading(false);
+    }
+  };
+
+  const updateAreaPrice = async (serviceId, areaId, size, priceData) => {
+    setServiceLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/services/area-price`, {
+        method: 'PUT',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          service_id: serviceId,
+          area_id: areaId,
+          size: size,
+          ...priceData
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        showMessage('success', data.message);
+        if (data.services.length > 0) {
+          setServices(data.services);
+        } else {
+          // Update mock data locally
+          setServices(prevServices => 
+            prevServices.map(service => {
+              if (service.id === serviceId) {
+                const updatedAreas = service.areas.map(area => {
+                  if (area.id === areaId) {
+                    return {
+                      ...area,
+                      sizes: {
+                        ...area.sizes,
+                        [size]: {
+                          ...area.sizes[size],
+                          ...priceData
+                        }
+                      }
+                    };
+                  }
+                  return area;
+                });
+                return { ...service, areas: updatedAreas };
+              }
+              return service;
+            })
+          );
+        }
+        setEditingArea(null);
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      console.error('Error updating area price:', error);
+      showMessage('error', 'Failed to update area price');
+    } finally {
+      setServiceLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchServices();
+  }, []);
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 to-yellow-100 py-12 px-4">
       <div className="max-w-7xl mx-auto">
