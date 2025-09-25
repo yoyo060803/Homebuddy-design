@@ -319,6 +319,42 @@ backend:
           agent: "testing"
           comment: "✅ SUCCESS: DELETE /api/admin/blocked-slots/2025-09-25 API working perfectly. Successfully clears all blocked slots for specific date. Returns proper JSON with success=true, message, and date fields. Verified that slots are actually removed from database."
 
+  - task: "Admin Get All Services API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: GET /api/admin/services API working perfectly. Returns all services with current pricing information. Response structure matches ServiceManagementResponse Pydantic model with success=true, message, and services array. API correctly handles empty database state and returns proper JSON response."
+
+  - task: "Admin Update Service API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: PUT /api/admin/services API working perfectly. Successfully updated House Cleaning service (service_id: 1) price from 'From $60' to 'From $65' and duration from '45min-6 hours' to '1-6 hours'. Response structure matches ServiceManagementResponse model with success=true, updated service data, and proper message. Fixed MongoDB ObjectId serialization issue during testing."
+
+  - task: "Admin Update Area Price API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: PUT /api/admin/services/area-price API working perfectly. Successfully updated Living Room Small size price from $45 to $50 and duration from 0.75 to 1.0 hours for House Cleaning service. Response structure matches ServiceManagementResponse model with success=true and updated area pricing data. API correctly handles nested area and size updates in MongoDB."
+
 agent_communication:
     - agent: "testing"
       message: "CRITICAL FINDING: There is a major discrepancy between the enhanced booking system code in Booking.jsx and the actual UI being served. The code contains sophisticated area selection for House Cleaning, duration selection for other services, and dynamic price calculation, but the live interface shows only a basic booking form. This suggests either: 1) Build/compilation issues preventing the enhanced code from being served, 2) Caching issues, 3) Wrong component being imported/served, or 4) JavaScript errors preventing the enhanced features from rendering. The main agent needs to investigate why the enhanced Booking.jsx component is not being properly served to users. Frontend service restart did not resolve the issue."
@@ -326,3 +362,5 @@ agent_communication:
       message: "✅ MAJOR SUCCESS: Enhanced booking system is now working perfectly! House Cleaning area selection, size selection, and price calculation are all functional. The system correctly shows area options (Living Room, Bedroom, Bathroom, Kitchen, Full House), size options with pricing (Small $45/45min, Medium $60/1h, Large $90/1.5h), and dynamic price calculation. Calendar functionality works with September 2025 dates and time slots. Service names are correct (Packers, not Packing & Moving). Only remaining issue: Duration selection for other services (Lawn Mowing, Packers) is not appearing in the UI."
     - agent: "testing"
       message: "🎉 ADMIN API TESTING COMPLETE: All 5 Admin Availability Management API endpoints are working perfectly! Tested POST /api/admin/block-slot, GET /api/admin/blocked-slots/{date}, DELETE /api/admin/block-slot, GET /api/admin/blocked-slots, and DELETE /api/admin/blocked-slots/{date}. All endpoints return proper JSON responses matching Pydantic models, handle database operations correctly, and provide appropriate success/error messages. The Admin Availability Management interface backend is fully functional and ready for production use."
+    - agent: "testing"
+      message: "🎉 SERVICE MANAGEMENT API TESTING COMPLETE: All 3 new Service Management Admin API endpoints are working perfectly! Tested GET /api/admin/services (retrieves all services with pricing), PUT /api/admin/services (updates service details like price and duration), and PUT /api/admin/services/area-price (updates area-specific pricing for House Cleaning). All endpoints return proper JSON responses matching ServiceManagementResponse Pydantic model, handle database operations correctly, and provide appropriate success/error messages. Fixed MongoDB ObjectId serialization issue and added areas field to ServiceUpdate model during testing. The Service & Pricing Management interface backend is fully functional and ready for production use."
