@@ -253,8 +253,10 @@ test_plan:
   current_focus:
     - "Enhanced Booking System - Duration Selection for Other Services"
     - "Form Validation"
+    - "PHP Backend SendGrid Email Integration"
   stuck_tasks:
     - "Enhanced Booking System - Duration Selection for Other Services"
+    - "PHP Backend SendGrid Email Integration"
   test_all: false
   test_priority: "high_first"
   completed_focus:
