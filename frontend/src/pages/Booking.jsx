@@ -33,6 +33,33 @@ export default function Booking() {
   });
   const [termsAccepted, setTermsAccepted] = useState(false);
 
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
+  // Fetch services from database
+  const fetchServices = async () => {
+    try {
+      console.log('🔄 Booking form fetching services from:', `${BACKEND_URL}/api/admin-services.php`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`);
+      const data = await response.json();
+      
+      console.log('📊 Booking form services response:', data);
+      
+      if (data.success && data.services.length > 0) {
+        console.log('✅ Booking form using database services:', data.services.length, 'services');
+        setServices(data.services);
+        setServicesLoaded(true);
+      } else {
+        console.log('⚠️ Booking form using mock data - API response not successful');
+        setServices(mockData.services);
+        setServicesLoaded(true);
+      }
+    } catch (error) {
+      console.error('❌ Booking form services fetch error:', error);
+      setServices(mockData.services);
+      setServicesLoaded(true);
+    }
+  };
+
   const handleInputChange = (field, value) => {
     setFormData(prev => ({
       ...prev,
