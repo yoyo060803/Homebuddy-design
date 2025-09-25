@@ -150,7 +150,7 @@ def send_customer_confirmation_email(customer_email: str, booking_data: Dict[str
         """
         
         message = Mail(
-            from_email='noreply@myhomebuddy.ca',
+            from_email='no.reply@myhomebuddy.ca',  # Updated sender address
             to_emails=customer_email,
             subject=subject,
             html_content=html_content
