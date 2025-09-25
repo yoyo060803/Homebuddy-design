@@ -83,6 +83,7 @@ class ServiceUpdate(BaseModel):
     min_duration: Optional[float] = None
     max_duration: Optional[float] = None
     base_price: Optional[float] = None
+    areas: Optional[List[Dict[str, Any]]] = None
 
 class AreaPriceUpdate(BaseModel):
     service_id: int
