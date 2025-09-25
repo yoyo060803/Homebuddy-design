@@ -210,6 +210,163 @@ async def block_time_slot(date: str, time: str):
     except Exception as e:
         logging.error(f"Error blocking time slot: {str(e)}")
 
+# Admin API Endpoints for Availability Management
+@api_router.post("/admin/block-slot", response_model=BlockSlotResponse)
+async def admin_block_slot(request: BlockSlotRequest):
+    """
+    Admin endpoint to block a specific time slot
+    """
+    try:
+        await block_time_slot(request.date, request.time)
+        
+        # Get updated blocked slots for this date
+        blocked_slots_doc = await db.blocked_slots.find_one({"date": request.date})
+        current_blocked_slots = blocked_slots_doc.get("slots", []) if blocked_slots_doc else []
+        
+        return BlockSlotResponse(
+            success=True,
+            message=f"Successfully blocked {request.time} on {request.date}",
+            blocked_slots=current_blocked_slots
+        )
+    except Exception as e:
+        logging.error(f"Error in admin block slot: {str(e)}")
+        return BlockSlotResponse(
+            success=False,
+            message=f"Failed to block slot: {str(e)}",
+            blocked_slots=[]
+        )
+
+@api_router.delete("/admin/block-slot", response_model=BlockSlotResponse)
+async def admin_unblock_slot(request: UnblockSlotRequest):
+    """
+    Admin endpoint to unblock a specific time slot
+    """
+    try:
+        # Check if date exists in blocked slots
+        existing_slots = await db.blocked_slots.find_one({"date": request.date})
+        
+        if not existing_slots:
+            return BlockSlotResponse(
+                success=False,
+                message=f"No blocked slots found for {request.date}",
+                blocked_slots=[]
+            )
+        
+        if request.time not in existing_slots["slots"]:
+            return BlockSlotResponse(
+                success=False,
+                message=f"{request.time} is not currently blocked on {request.date}",
+                blocked_slots=existing_slots["slots"]
+            )
+        
+        # Remove the time from blocked slots
+        await db.blocked_slots.update_one(
+            {"date": request.date},
+            {"$pull": {"slots": request.time}, "$set": {"updated_at": datetime.utcnow()}}
+        )
+        
+        # If no slots left, delete the document
+        updated_doc = await db.blocked_slots.find_one({"date": request.date})
+        if updated_doc and len(updated_doc["slots"]) == 0:
+            await db.blocked_slots.delete_one({"date": request.date})
+            current_blocked_slots = []
+        else:
+            current_blocked_slots = updated_doc["slots"] if updated_doc else []
+        
+        return BlockSlotResponse(
+            success=True,
+            message=f"Successfully unblocked {request.time} on {request.date}",
+            blocked_slots=current_blocked_slots
+        )
+        
+    except Exception as e:
+        logging.error(f"Error in admin unblock slot: {str(e)}")
+        return BlockSlotResponse(
+            success=False,
+            message=f"Failed to unblock slot: {str(e)}",
+            blocked_slots=[]
+        )
+
+@api_router.get("/admin/blocked-slots/{date}")
+async def get_blocked_slots_for_date(date: str):
+    """
+    Admin endpoint to get all blocked slots for a specific date
+    """
+    try:
+        blocked_slots_doc = await db.blocked_slots.find_one({"date": date})
+        blocked_slots = blocked_slots_doc.get("slots", []) if blocked_slots_doc else []
+        
+        # Default available slots for reference
+        all_slots = [
+            "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM", 
+            "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"
+        ]
+        
+        available_slots = [slot for slot in all_slots if slot not in blocked_slots]
+        
+        return {
+            "date": date,
+            "blocked_slots": blocked_slots,
+            "available_slots": available_slots,
+            "all_default_slots": all_slots
+        }
+        
+    except Exception as e:
+        logging.error(f"Error getting blocked slots for date: {str(e)}")
+        return {
+            "date": date,
+            "blocked_slots": [],
+            "available_slots": [],
+            "all_default_slots": []
+        }
+
+@api_router.get("/admin/blocked-slots")
+async def get_all_blocked_slots():
+    """
+    Admin endpoint to get all blocked slots across all dates
+    """
+    try:
+        blocked_slots = await db.blocked_slots.find().to_list(1000)
+        return {
+            "blocked_slots": blocked_slots,
+            "total_dates": len(blocked_slots)
+        }
+    except Exception as e:
+        logging.error(f"Error getting all blocked slots: {str(e)}")
+        return {
+            "blocked_slots": [],
+            "total_dates": 0
+        }
+
+@api_router.delete("/admin/blocked-slots/{date}")
+async def clear_all_blocked_slots_for_date(date: str):
+    """
+    Admin endpoint to clear all blocked slots for a specific date
+    """
+    try:
+        result = await db.blocked_slots.delete_one({"date": date})
+        
+        if result.deleted_count > 0:
+            return {
+                "success": True,
+                "message": f"Successfully cleared all blocked slots for {date}",
+                "date": date
+            }
+        else:
+            return {
+                "success": False,
+                "message": f"No blocked slots found for {date}",
+                "date": date
+            }
+            
+    except Exception as e:
+        logging.error(f"Error clearing blocked slots for date: {str(e)}")
+        return {
+            "success": False,
+            "message": f"Failed to clear blocked slots: {str(e)}",
+            "date": date
+        }
+
 @api_router.get("/bookings")
 async def get_bookings():
     """
