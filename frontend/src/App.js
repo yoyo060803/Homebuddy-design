@@ -31,6 +31,7 @@ function App() {
             <Route path="/admin" element={<AdminAvailability />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/about" element={<About />} />
           </Routes>
         </main>
         <Footer />
