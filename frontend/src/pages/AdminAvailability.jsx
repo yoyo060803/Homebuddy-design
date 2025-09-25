@@ -31,6 +31,11 @@ const AdminAvailability = () => {
   const [editingArea, setEditingArea] = useState(null);
   const [serviceLoading, setServiceLoading] = useState(false);
 
+  // Time Management State
+  const [customTimeSlots, setCustomTimeSlots] = useState([]);
+  const [newTimeSlot, setNewTimeSlot] = useState('');
+  const [showTimeSlotManager, setShowTimeSlotManager] = useState(false);
+
   const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
   useEffect(() => {
