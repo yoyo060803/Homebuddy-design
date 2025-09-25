@@ -62,15 +62,15 @@ export const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-start space-x-3">
                 <MapPin size={18} className="text-emerald-400 mt-1 flex-shrink-0" />
-                <span className="text-gray-400">123 Service Street, City, State 12345</span>
+                <span className="text-gray-400">Vancouver, BC</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Phone size={18} className="text-emerald-400 flex-shrink-0" />
-                <span className="text-gray-400">(555) 123-4567</span>
+                <span className="text-gray-400">(778) 710-4574</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail size={18} className="text-emerald-400 flex-shrink-0" />
-                <span className="text-gray-400">info@homeservepro.com</span>
+                <span className="text-gray-400">support@myhomebuddy.ca</span>
               </div>
               <div className="flex items-start space-x-3">
                 <Clock size={18} className="text-emerald-400 mt-1 flex-shrink-0" />
