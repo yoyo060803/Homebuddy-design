@@ -165,6 +165,11 @@ export default function Booking() {
       return;
     }
 
+    if (!termsAccepted) {
+      toast.error("Please accept the Terms and Conditions to proceed");
+      return;
+    }
+
     try {
       // Prepare booking data
       const bookingData = {
