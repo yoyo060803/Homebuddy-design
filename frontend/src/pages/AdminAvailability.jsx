@@ -50,6 +50,7 @@ const AdminAvailability = () => {
       fetchBlockedSlotsForDate(formatDate(selectedDate));
     }
     fetchAllBlockedSlots();
+    fetchBookings();
   }, [selectedDate]);
 
   const formatDate = (date) => {
