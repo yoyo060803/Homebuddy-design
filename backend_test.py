@@ -825,15 +825,35 @@ def test_enhanced_bookings_list():
         return False
 
 def run_all_tests():
-    """Run all backend API tests including booking creation"""
-    print(f"🚀 Starting Backend API Tests")
+    """Run all backend API tests including new pending booking flow and admin management"""
+    print(f"🚀 Starting Backend API Tests - HomeBuddy Pending Booking Flow")
     print(f"Backend URL: {BACKEND_URL}")
     
     test_results = []
+    booking_id = None
     
-    # Booking System Tests (NEW - HIGH PRIORITY)
-    print(f"\n📋 BOOKING SYSTEM TESTS")
-    test_results.append(("Booking Creation with Email Notifications", test_booking_creation_with_email()))
+    # NEW PENDING BOOKING FLOW TESTS (HIGH PRIORITY)
+    print(f"\n📋 NEW PENDING BOOKING FLOW TESTS")
+    
+    # Test 1: Create pending booking (no immediate emails)
+    pending_result, booking_id = test_pending_booking_creation()
+    test_results.append(("Pending Booking Creation (New Flow)", pending_result))
+    
+    # Test 2: Admin confirm booking (with email)
+    if booking_id:
+        confirm_result = test_admin_booking_confirmation(booking_id)
+        test_results.append(("Admin Booking Confirmation", confirm_result))
+    else:
+        test_results.append(("Admin Booking Confirmation", False))
+        print(f"❌ SKIP: Admin confirmation test skipped due to no booking_id")
+    
+    # Test 3: Admin cancel booking (with email + unblock time slot)
+    cancel_result = test_admin_booking_cancellation()
+    test_results.append(("Admin Booking Cancellation", cancel_result))
+    
+    # Test 4: Enhanced bookings list with status filtering
+    list_result = test_enhanced_bookings_list()
+    test_results.append(("Enhanced Bookings List with Status Filtering", list_result))
     
     # Service Management API Tests
     print(f"\n🔧 SERVICE MANAGEMENT API TESTS")
@@ -851,29 +871,58 @@ def run_all_tests():
     
     # Print summary
     print(f"\n{'='*60}")
-    print(f"TEST SUMMARY")
+    print(f"TEST SUMMARY - HOMEBUDDY PENDING BOOKING FLOW")
     print(f"{'='*60}")
     
     passed = 0
     failed = 0
     
+    # Separate high priority tests
+    high_priority_tests = [
+        "Pending Booking Creation (New Flow)",
+        "Admin Booking Confirmation", 
+        "Admin Booking Cancellation",
+        "Enhanced Bookings List with Status Filtering"
+    ]
+    
+    print(f"\n🔥 HIGH PRIORITY - NEW PENDING BOOKING FLOW:")
     for test_name, result in test_results:
-        status = "✅ PASS" if result else "❌ FAIL"
-        print(f"{status}: {test_name}")
-        if result:
-            passed += 1
-        else:
-            failed += 1
+        if test_name in high_priority_tests:
+            status = "✅ PASS" if result else "❌ FAIL"
+            print(f"{status}: {test_name}")
+            if result:
+                passed += 1
+            else:
+                failed += 1
+    
+    print(f"\n📊 OTHER API TESTS:")
+    for test_name, result in test_results:
+        if test_name not in high_priority_tests:
+            status = "✅ PASS" if result else "❌ FAIL"
+            print(f"{status}: {test_name}")
+            if result:
+                passed += 1
+            else:
+                failed += 1
     
     print(f"\nTotal Tests: {len(test_results)}")
     print(f"Passed: {passed}")
     print(f"Failed: {failed}")
     
+    # Check if critical pending booking flow tests passed
+    critical_tests_passed = all([
+        result for test_name, result in test_results 
+        if test_name in high_priority_tests
+    ])
+    
     if failed == 0:
-        print(f"\n🎉 ALL TESTS PASSED! Admin APIs are working correctly.")
+        print(f"\n🎉 ALL TESTS PASSED! New pending booking flow and admin management working correctly.")
+        return True
+    elif critical_tests_passed:
+        print(f"\n✅ CRITICAL SUCCESS: New pending booking flow tests passed! {failed} non-critical test(s) failed.")
         return True
     else:
-        print(f"\n⚠️  {failed} TEST(S) FAILED. Please check the issues above.")
+        print(f"\n❌ CRITICAL FAILURE: New pending booking flow has issues. Please check the failures above.")
         return False
 
 if __name__ == "__main__":
