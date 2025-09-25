@@ -453,35 +453,257 @@ const AdminAvailability = () => {
           </Card>
         </div>
 
-        {/* Overview of All Blocked Slots */}
-        {allBlockedSlots.length > 0 && (
-          <Card className="mt-8">
-            <CardHeader>
-              <CardTitle>Overview - All Blocked Slots</CardTitle>
-              <CardDescription>
-                Summary of blocked time slots across all dates
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {allBlockedSlots.map((dateSlots, index) => (
-                  <div key={index} className="bg-gray-50 p-4 rounded-lg border">
-                    <p className="font-semibold text-gray-900 mb-2">
-                      {formatDisplayDate(dateSlots.date)}
-                    </p>
-                    <div className="flex flex-wrap gap-1">
-                      {dateSlots.slots.map((slot, slotIndex) => (
-                        <Badge key={slotIndex} variant="destructive" className="text-xs">
-                          {slot}
-                        </Badge>
-                      ))}
-                    </div>
+            {/* Overview of All Blocked Slots */}
+            {allBlockedSlots.length > 0 && (
+              <Card className="mt-8">
+                <CardHeader>
+                  <CardTitle>Overview - All Blocked Slots</CardTitle>
+                  <CardDescription>
+                    Summary of blocked time slots across all dates
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {allBlockedSlots.map((dateSlots, index) => (
+                      <div key={index} className="bg-gray-50 p-4 rounded-lg border">
+                        <p className="font-semibold text-gray-900 mb-2">
+                          {formatDisplayDate(dateSlots.date)}
+                        </p>
+                        <div className="flex flex-wrap gap-1">
+                          {dateSlots.slots.map((slot, slotIndex) => (
+                            <Badge key={slotIndex} variant="destructive" className="text-xs">
+                              {slot}
+                            </Badge>
+                          ))}
+                        </div>
+                      </div>
+                    ))}
                   </div>
-                ))}
-              </div>
-            </CardContent>
-          </Card>
-        )}
+                </CardContent>
+              </Card>
+            )}
+          </TabsContent>
+
+          <TabsContent value="services">
+            {/* Service Management Content */}
+            <div className="space-y-6">
+              {services.map((service) => (
+                <Card key={service.id}>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <CardTitle className="flex items-center gap-2">
+                          <Settings className="h-5 w-5 text-amber-600" />
+                          {service.name}
+                        </CardTitle>
+                        <CardDescription>{service.description}</CardDescription>
+                      </div>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        onClick={() => setEditingService(service.id)}
+                        disabled={serviceLoading}
+                        className="border-amber-300 text-amber-600 hover:bg-amber-50"
+                      >
+                        <Edit3 className="h-4 w-4 mr-2" />
+                        Edit Service
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    {editingService === service.id ? (
+                      /* Service Edit Form */
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 p-4 bg-amber-50 rounded-lg">
+                        <div className="space-y-2">
+                          <Label htmlFor="price">Price Display</Label>
+                          <Input
+                            id="price"
+                            defaultValue={service.price}
+                            placeholder="From $60"
+                            onBlur={(e) => {
+                              if (e.target.value !== service.price) {
+                                updateService(service.id, { price: e.target.value });
+                              }
+                            }}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="duration">Duration Display</Label>
+                          <Input
+                            id="duration"
+                            defaultValue={service.duration}
+                            placeholder="1-2 hours"
+                            onBlur={(e) => {
+                              if (e.target.value !== service.duration) {
+                                updateService(service.id, { duration: e.target.value });
+                              }
+                            }}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="minDuration">Min Duration (hours)</Label>
+                          <Input
+                            id="minDuration"
+                            type="number"
+                            step="0.25"
+                            defaultValue={service.minDuration}
+                            onBlur={(e) => {
+                              if (parseFloat(e.target.value) !== service.minDuration) {
+                                updateService(service.id, { min_duration: parseFloat(e.target.value) });
+                              }
+                            }}
+                          />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="maxDuration">Max Duration (hours)</Label>
+                          <Input
+                            id="maxDuration"
+                            type="number"
+                            step="0.25"
+                            defaultValue={service.maxDuration}
+                            onBlur={(e) => {
+                              if (parseFloat(e.target.value) !== service.maxDuration) {
+                                updateService(service.id, { max_duration: parseFloat(e.target.value) });
+                              }
+                            }}
+                          />
+                        </div>
+                        <div className="md:col-span-2 flex gap-2">
+                          <Button
+                            size="sm"
+                            onClick={() => setEditingService(null)}
+                            variant="outline"
+                          >
+                            Done
+                          </Button>
+                        </div>
+                      </div>
+                    ) : (
+                      /* Service Display */
+                      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                        <div className="bg-blue-50 p-3 rounded-lg">
+                          <p className="font-semibold text-blue-700">Price</p>
+                          <p className="text-blue-800">{service.price}</p>
+                        </div>
+                        <div className="bg-green-50 p-3 rounded-lg">
+                          <p className="font-semibold text-green-700">Duration</p>
+                          <p className="text-green-800">{service.duration}</p>
+                        </div>
+                        <div className="bg-purple-50 p-3 rounded-lg">
+                          <p className="font-semibold text-purple-700">Min Duration</p>
+                          <p className="text-purple-800">{service.minDuration}h</p>
+                        </div>
+                        <div className="bg-orange-50 p-3 rounded-lg">
+                          <p className="font-semibold text-orange-700">Max Duration</p>
+                          <p className="text-orange-800">{service.maxDuration}h</p>
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Area Pricing for House Cleaning */}
+                    {service.name === "House Cleaning" && service.areas && (
+                      <div className="mt-6">
+                        <h4 className="font-semibold text-gray-900 mb-4">Area Pricing</h4>
+                        <div className="space-y-4">
+                          {service.areas.map((area) => (
+                            <div key={area.id} className="border rounded-lg p-4">
+                              <div className="flex items-center justify-between mb-3">
+                                <h5 className="font-medium text-gray-800">{area.name}</h5>
+                                <Button
+                                  variant="outline"
+                                  size="xs"
+                                  onClick={() => setEditingArea(`${service.id}-${area.id}`)}
+                                  disabled={serviceLoading}
+                                >
+                                  <Edit3 className="h-3 w-3 mr-1" />
+                                  Edit
+                                </Button>
+                              </div>
+                              
+                              <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                                {Object.entries(area.sizes).map(([size, details]) => (
+                                  <div key={size} className="bg-gray-50 p-3 rounded">
+                                    {editingArea === `${service.id}-${area.id}` ? (
+                                      <div className="space-y-2">
+                                        <p className="font-medium text-sm capitalize">{size}</p>
+                                        <Input
+                                          type="number"
+                                          placeholder="Price"
+                                          defaultValue={details.price}
+                                          className="h-8 text-sm"
+                                          onBlur={(e) => {
+                                            const newPrice = parseFloat(e.target.value);
+                                            if (newPrice !== details.price) {
+                                              updateAreaPrice(service.id, area.id, size, { 
+                                                price: newPrice,
+                                                duration: details.duration,
+                                                sqft: details.sqft 
+                                              });
+                                            }
+                                          }}
+                                        />
+                                        <Input
+                                          type="number"
+                                          step="0.25"
+                                          placeholder="Duration"
+                                          defaultValue={details.duration}
+                                          className="h-8 text-sm"
+                                          onBlur={(e) => {
+                                            const newDuration = parseFloat(e.target.value);
+                                            if (newDuration !== details.duration) {
+                                              updateAreaPrice(service.id, area.id, size, { 
+                                                price: details.price,
+                                                duration: newDuration,
+                                                sqft: details.sqft 
+                                              });
+                                            }
+                                          }}
+                                        />
+                                        <Input
+                                          placeholder="Size description"
+                                          defaultValue={details.sqft}
+                                          className="h-8 text-sm"
+                                          onBlur={(e) => {
+                                            if (e.target.value !== details.sqft) {
+                                              updateAreaPrice(service.id, area.id, size, { 
+                                                price: details.price,
+                                                duration: details.duration,
+                                                sqft: e.target.value 
+                                              });
+                                            }
+                                          }}
+                                        />
+                                        <Button
+                                          size="xs"
+                                          onClick={() => setEditingArea(null)}
+                                          className="w-full"
+                                        >
+                                          Done
+                                        </Button>
+                                      </div>
+                                    ) : (
+                                      <div>
+                                        <p className="font-medium text-sm capitalize text-gray-700">{size}</p>
+                                        <p className="text-lg font-bold text-gray-900">${details.price}</p>
+                                        <p className="text-sm text-gray-600">{details.duration}h</p>
+                                        <p className="text-xs text-gray-500">{details.sqft}</p>
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </TabsContent>
+
+        </Tabs>
       </div>
     </div>
   );
