@@ -10,6 +10,7 @@ import Booking from "./pages/Booking";
 import Reviews from "./pages/Reviews";
 import Contact from "./pages/Contact";
 import Quote from "./pages/Quote";
+import AdminAvailability from "./pages/AdminAvailability";
 
 function App() {
   return (
