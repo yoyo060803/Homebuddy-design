@@ -4,7 +4,11 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Alert, AlertDescription } from '../components/ui/alert';
-import { CalendarIcon, Clock, Shield, CheckCircle, XCircle, Loader2 } from 'lucide-react';
+import { Input } from '../components/ui/input';
+import { Label } from '../components/ui/label';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { CalendarIcon, Clock, Shield, CheckCircle, XCircle, Loader2, DollarSign, Settings, Edit3 } from 'lucide-react';
+import { mockData } from '../data/mock';
 
 const AdminAvailability = () => {
   const [selectedDate, setSelectedDate] = useState(new Date());
