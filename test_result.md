@@ -263,6 +263,18 @@ test_plan:
     - "Admin Update Area Price API"
 
 backend:
+  - task: "Booking Creation with Email Notifications"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: POST /api/bookings API working perfectly with updated email configuration. Successfully created test booking with House Cleaning service, living-room area (medium size), estimated cost $60. Email notifications confirmed working: Admin notification sent to arnav@myhomebuddy.ca with subject 'New Service Booking - House Cleaning', Customer confirmation sent to test@example.com with subject 'Booking Confirmed - House Cleaning on 2025-09-26'. Email sender correctly configured as no.reply@myhomebuddy.ca. Response includes booking_id, status='confirmed', and message confirming emails were sent. Time slot automatically blocked in system."
+
   - task: "Admin Block Time Slot API"
     implemented: true
     working: true
