@@ -75,16 +75,20 @@ git push heroku main
 
 ### Environment Variables for Production:
 
-Update `.env` in `backend-deployment/` with:
+Update `.env` in `backend-deployment/` with your IONOS MySQL details:
 ```
-MONGO_URL=your_production_mongodb_url
+MYSQL_HOST=your_ionos_mysql_host.ionos.com
+MYSQL_PORT=3306
+MYSQL_USER=your_mysql_username  
+MYSQL_PASSWORD=your_mysql_password
+MYSQL_DATABASE=homebuddy_services
 SENDGRID_API_KEY=your_sendgrid_api_key
-SENDGRID_FROM_EMAIL=support@myhomebuddy.ca
+SENDGRID_FROM_EMAIL=no.reply@myhomebuddy.ca
 ```
 
 ### After Backend Deployment:
 
-1. Note your backend URL (e.g., `https://your-app.railway.app`)
+1. Note your backend URL (e.g., `https://api.yourdomain.com`)
 2. Update frontend environment variable `REACT_APP_BACKEND_URL`
 3. Rebuild frontend and re-upload to IONOS
 
