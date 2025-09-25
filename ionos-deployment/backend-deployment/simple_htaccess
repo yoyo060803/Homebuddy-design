@@ -1,0 +1,8 @@
+RewriteEngine On
+
+Options +ExecCGI
+AddHandler cgi-script .py
+
+Header always set Access-Control-Allow-Origin "*"
+
+RewriteRule ^test$ test.py [L]
