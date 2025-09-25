@@ -139,38 +139,11 @@ async def create_booking(booking: BookingRequest, background_tasks: BackgroundTa
         # Block the time slot
         await block_time_slot(booking.service_date, booking.service_time)
         
-        # Prepare email data
-        email_data = {
-            "booking_id": booking_id,
-            "service": booking.service,
-            "customer_name": booking.customer_name,
-            "customer_email": booking.customer_email,
-            "customer_phone": booking.customer_phone,
-            "service_address": booking.service_address,
-            "service_date": booking.service_date,
-            "service_time": booking.service_time,
-            "duration": f"{booking.duration} hour{'s' if booking.duration != 1 else ''}",
-            "estimated_cost": booking.estimated_cost,
-            "notes": booking.notes or "None",
-            "selected_areas": booking.selected_areas,
-        }
-        
-        # Add area details for house cleaning
-        if booking.service == "House Cleaning" and booking.selected_areas:
-            area_details = []
-            for area in booking.selected_areas:
-                size = booking.selected_sizes.get(area, "small")
-                area_details.append(f"{area.replace('-', ' ').title()} - {size.title()} size")
-            email_data["area_details"] = area_details
-        
-        # Send emails in background
-        background_tasks.add_task(send_booking_confirmation_email, email_data)
-        background_tasks.add_task(send_customer_confirmation_email, booking.customer_email, email_data)
-        
+        # No immediate email sending - waiting for admin confirmation
         return BookingResponse(
             booking_id=booking_id,
-            status="confirmed",
-            message="Booking confirmed successfully! Confirmation emails have been sent."
+            status="pending",
+            message="Booking request submitted successfully! We will review and confirm your booking shortly."
         )
         
     except Exception as e:
