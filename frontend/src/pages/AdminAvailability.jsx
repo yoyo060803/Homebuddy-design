@@ -1,0 +1,341 @@
+import React, { useState, useEffect } from 'react';
+import { Calendar } from '../components/ui/calendar';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { Badge } from '../components/ui/badge';
+import { Alert, AlertDescription } from '../components/ui/alert';
+import { CalendarIcon, Clock, Shield, CheckCircle, XCircle, Loader2 } from 'lucide-react';
+
+const AdminAvailability = () => {
+  const [selectedDate, setSelectedDate] = useState(new Date());
+  const [blockedSlots, setBlockedSlots] = useState([]);
+  const [availableSlots, setAvailableSlots] = useState([]);
+  const [allDefaultSlots, setAllDefaultSlots] = useState([]);
+  const [loading, setLoading] = useState(false);
+  const [actionLoading, setActionLoading] = useState(false);
+  const [message, setMessage] = useState({ type: '', content: '' });
+  const [allBlockedSlots, setAllBlockedSlots] = useState([]);
+
+  const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+
+  useEffect(() => {
+    if (selectedDate) {
+      fetchBlockedSlotsForDate(formatDate(selectedDate));
+    }
+    fetchAllBlockedSlots();
+  }, [selectedDate]);
+
+  const formatDate = (date) => {
+    return date.toISOString().split('T')[0];
+  };
+
+  const showMessage = (type, content) => {
+    setMessage({ type, content });
+    setTimeout(() => setMessage({ type: '', content: '' }), 5000);
+  };
+
+  const fetchBlockedSlotsForDate = async (date) => {
+    setLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots/${date}`);
+      const data = await response.json();
+      
+      setBlockedSlots(data.blocked_slots || []);
+      setAvailableSlots(data.available_slots || []);
+      setAllDefaultSlots(data.all_default_slots || []);
+    } catch (error) {
+      console.error('Error fetching blocked slots:', error);
+      showMessage('error', 'Failed to fetch blocked slots');
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const fetchAllBlockedSlots = async () => {
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots`);
+      const data = await response.json();
+      setAllBlockedSlots(data.blocked_slots || []);
+    } catch (error) {
+      console.error('Error fetching all blocked slots:', error);
+    }
+  };
+
+  const blockTimeSlot = async (time) => {
+    setActionLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/block-slot`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          date: formatDate(selectedDate),
+          time: time
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        showMessage('success', data.message);
+        fetchBlockedSlotsForDate(formatDate(selectedDate));
+        fetchAllBlockedSlots();
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      console.error('Error blocking slot:', error);
+      showMessage('error', 'Failed to block time slot');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const unblockTimeSlot = async (time) => {
+    setActionLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/block-slot`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          date: formatDate(selectedDate),
+          time: time
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        showMessage('success', data.message);
+        fetchBlockedSlotsForDate(formatDate(selectedDate));
+        fetchAllBlockedSlots();
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      console.error('Error unblocking slot:', error);
+      showMessage('error', 'Failed to unblock time slot');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const clearAllSlotsForDate = async () => {
+    if (!window.confirm(`Clear all blocked slots for ${formatDate(selectedDate)}?`)) {
+      return;
+    }
+
+    setActionLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots/${formatDate(selectedDate)}`, {
+        method: 'DELETE'
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        showMessage('success', data.message);
+        fetchBlockedSlotsForDate(formatDate(selectedDate));
+        fetchAllBlockedSlots();
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      console.error('Error clearing slots:', error);
+      showMessage('error', 'Failed to clear all slots');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const formatDisplayDate = (date) => {
+    return new Date(date).toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-to-br from-amber-50 to-yellow-100 py-12 px-4">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center gap-3 mb-4">
+            <Shield className="h-8 w-8 text-amber-600" />
+            <h1 className="text-4xl font-bold text-gray-900">Admin - Availability Management</h1>
+          </div>
+          <p className="text-xl text-gray-600">Manage available time slots for HomeBuddy Services</p>
+        </div>
+
+        {/* Message Alert */}
+        {message.content && (
+          <Alert className={`mb-6 ${message.type === 'success' ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`}>
+            {message.type === 'success' ? (
+              <CheckCircle className="h-4 w-4 text-green-600" />
+            ) : (
+              <XCircle className="h-4 w-4 text-red-600" />
+            )}
+            <AlertDescription className={message.type === 'success' ? 'text-green-700' : 'text-red-700'}>
+              {message.content}
+            </AlertDescription>
+          </Alert>
+        )}
+
+        <div className="grid lg:grid-cols-3 gap-8">
+          {/* Calendar Section */}
+          <Card className="lg:col-span-1">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <CalendarIcon className="h-5 w-5 text-amber-600" />
+                Select Date
+              </CardTitle>
+              <CardDescription>
+                Choose a date to manage time slot availability
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Calendar
+                mode="single"
+                selected={selectedDate}
+                onSelect={setSelectedDate}
+                className="rounded-md border"
+                disabled={(date) => date < new Date().setHours(0, 0, 0, 0)}
+              />
+              
+              {selectedDate && (
+                <div className="mt-4 p-3 bg-amber-50 rounded-lg">
+                  <p className="font-semibold text-gray-900">Selected Date:</p>
+                  <p className="text-amber-700">{formatDisplayDate(selectedDate)}</p>
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {/* Time Slots Management */}
+          <Card className="lg:col-span-2">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2">
+                <Clock className="h-5 w-5 text-amber-600" />
+                Time Slots for {selectedDate && formatDisplayDate(selectedDate)}
+              </CardTitle>
+              <CardDescription>
+                Click to block/unblock time slots. Green = Available, Red = Blocked
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              {loading ? (
+                <div className="flex items-center justify-center py-8">
+                  <Loader2 className="h-6 w-6 animate-spin text-amber-600" />
+                  <span className="ml-2 text-gray-600">Loading time slots...</span>
+                </div>
+              ) : (
+                <>
+                  <div className="grid grid-cols-3 gap-3 mb-6">
+                    {allDefaultSlots.map((time) => {
+                      const isBlocked = blockedSlots.includes(time);
+                      return (
+                        <Button
+                          key={time}
+                          variant={isBlocked ? "destructive" : "outline"}
+                          className={`h-12 text-sm font-medium transition-all duration-200 ${
+                            isBlocked 
+                              ? 'bg-red-500 hover:bg-red-600 text-white border-red-500' 
+                              : 'bg-green-50 hover:bg-green-100 text-green-700 border-green-300'
+                          }`}
+                          onClick={() => isBlocked ? unblockTimeSlot(time) : blockTimeSlot(time)}
+                          disabled={actionLoading}
+                        >
+                          {actionLoading ? (
+                            <Loader2 className="h-4 w-4 animate-spin" />
+                          ) : (
+                            <>
+                              {time}
+                              <Badge 
+                                variant={isBlocked ? "secondary" : "default"}
+                                className={`ml-2 text-xs ${
+                                  isBlocked ? 'bg-red-700 text-white' : 'bg-green-600 text-white'
+                                }`}
+                              >
+                                {isBlocked ? 'Blocked' : 'Available'}
+                              </Badge>
+                            </>
+                          )}
+                        </Button>
+                      );
+                    })}
+                  </div>
+
+                  {/* Summary */}
+                  <div className="grid grid-cols-2 gap-4 mb-4">
+                    <div className="bg-green-50 p-3 rounded-lg border border-green-200">
+                      <p className="font-semibold text-green-700">Available Slots</p>
+                      <p className="text-2xl font-bold text-green-800">{availableSlots.length}</p>
+                    </div>
+                    <div className="bg-red-50 p-3 rounded-lg border border-red-200">
+                      <p className="font-semibold text-red-700">Blocked Slots</p>
+                      <p className="text-2xl font-bold text-red-800">{blockedSlots.length}</p>
+                    </div>
+                  </div>
+
+                  {/* Clear All Button */}
+                  {blockedSlots.length > 0 && (
+                    <Button
+                      variant="outline"
+                      className="w-full border-red-300 text-red-600 hover:bg-red-50"
+                      onClick={clearAllSlotsForDate}
+                      disabled={actionLoading}
+                    >
+                      {actionLoading ? (
+                        <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                      ) : (
+                        <XCircle className="h-4 w-4 mr-2" />
+                      )}
+                      Clear All Blocked Slots for This Date
+                    </Button>
+                  )}
+                </>
+              )}
+            </CardContent>
+          </Card>
+        </div>
+
+        {/* Overview of All Blocked Slots */}
+        {allBlockedSlots.length > 0 && (
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle>Overview - All Blocked Slots</CardTitle>
+              <CardDescription>
+                Summary of blocked time slots across all dates
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {allBlockedSlots.map((dateSlots, index) => (
+                  <div key={index} className="bg-gray-50 p-4 rounded-lg border">
+                    <p className="font-semibold text-gray-900 mb-2">
+                      {formatDisplayDate(dateSlots.date)}
+                    </p>
+                    <div className="flex flex-wrap gap-1">
+                      {dateSlots.slots.map((slot, slotIndex) => (
+                        <Badge key={slotIndex} variant="destructive" className="text-xs">
+                          {slot}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default AdminAvailability;
