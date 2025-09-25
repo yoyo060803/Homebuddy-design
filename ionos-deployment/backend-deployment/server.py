@@ -327,26 +327,32 @@ async def block_time_slot(date: str, time: str):
     Block a time slot for a specific date
     """
     try:
-        # Check if date already has blocked slots
-        existing_slots = await db.blocked_slots.find_one({"date": date})
-        
-        if existing_slots:
-            # Add new time to existing blocked slots
-            if time not in existing_slots["slots"]:
-                await db.blocked_slots.update_one(
-                    {"date": date},
-                    {"$push": {"slots": time}, "$set": {"updated_at": datetime.utcnow()}}
-                )
-        else:
-            # Create new blocked slots entry
-            await db.blocked_slots.insert_one({
-                "date": date,
-                "slots": [time],
-                "created_at": datetime.utcnow(),
-                "updated_at": datetime.utcnow()
-            })
-            
-        logging.info(f"Blocked time slot {time} on {date}")
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                # Check if date already has blocked slots
+                await cur.execute("SELECT slots FROM blocked_slots WHERE date = %s", (date,))
+                result = await cur.fetchone()
+                
+                if result:
+                    # Add new time to existing blocked slots
+                    import json
+                    current_slots = json.loads(result['slots']) if result['slots'] else []
+                    if time not in current_slots:
+                        current_slots.append(time)
+                        await cur.execute(
+                            "UPDATE blocked_slots SET slots = %s WHERE date = %s",
+                            (json.dumps(current_slots), date)
+                        )
+                else:
+                    # Create new blocked slots entry
+                    import json
+                    await cur.execute(
+                        "INSERT INTO blocked_slots (date, slots) VALUES (%s, %s)",
+                        (date, json.dumps([time]))
+                    )
+                
+                await conn.commit()
+                logging.info(f"Blocked time slot {time} on {date}")
         
     except Exception as e:
         logging.error(f"Error blocking time slot: {str(e)}")
