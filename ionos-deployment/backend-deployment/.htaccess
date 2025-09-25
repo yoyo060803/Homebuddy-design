@@ -15,11 +15,11 @@ RewriteRule ^(.*)$ app.py [L]
 # Route all API requests to app.py
 RewriteRule ^api/(.*)$ app.py [L,E=PATH_INFO:/api/$1]
 
-# Set environment variables for MySQL (replace with your actual values)
-SetEnv MYSQL_HOST "your_mysql_host"
-SetEnv MYSQL_USER "your_mysql_username"  
-SetEnv MYSQL_PASSWORD "your_mysql_password"
-SetEnv MYSQL_DATABASE "homebuddy_services"
+# Set environment variables for MySQL (your actual IONOS values)
+SetEnv MYSQL_HOST "db5018683582.hosting-data.io"
+SetEnv MYSQL_USER "dbs14795576"
+SetEnv MYSQL_PASSWORD "your_mysql_password_here"
+SetEnv MYSQL_DATABASE "dbs14795576"
 
 # Enable Python CGI
 Options +ExecCGI
