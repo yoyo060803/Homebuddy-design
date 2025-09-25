@@ -59,6 +59,20 @@ class AvailableSlots(BaseModel):
     date: str
     slots: List[str]
 
+# Admin Models
+class BlockSlotRequest(BaseModel):
+    date: str
+    time: str
+
+class UnblockSlotRequest(BaseModel):
+    date: str
+    time: str
+
+class BlockSlotResponse(BaseModel):
+    success: bool
+    message: str
+    blocked_slots: List[str]
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
