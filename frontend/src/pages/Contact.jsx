@@ -69,7 +69,7 @@ export default function Contact() {
     setTimeout(() => {
       const supportResponse = {
         id: Date.now() + 1,
-        text: "Thanks for your message! Our team will assist you shortly. For urgent matters, please call us at (555) 123-4567.",
+        text: "Thanks for your message! Our team will assist you shortly. For urgent matters, please call us at (778) 710-4574.",
         sender: 'support',
         timestamp: new Date().toISOString()
       };
