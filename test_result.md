@@ -299,12 +299,8 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Modified Booking Flow - Pending Status Implementation"
-    - "Admin Booking Management Backend APIs"
     - "Enhanced Booking System - Duration Selection for Other Services"
   stuck_tasks:
-    - "Modified Booking Flow - Pending Status Implementation"
-    - "Admin Booking Management Backend APIs"
     - "PHP Backend SendGrid Email Integration"
   test_all: false
   test_priority: "high_first"
@@ -317,6 +313,9 @@ test_plan:
     - "Admin Update Service API" 
     - "Admin Update Area Price API"
     - "Booking Creation with Email Notifications"
+    - "Modified Booking Flow - Pending Status Implementation"
+    - "Admin Booking Management Backend APIs"
+    - "Enhanced Bookings List with Status Filtering"
 
 backend:
   - task: "Booking Creation with Email Notifications"
