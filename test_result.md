@@ -276,6 +276,18 @@ backend:
           agent: "testing"
           comment: "✅ SUCCESS: POST /api/bookings API working perfectly with updated email configuration. Successfully created test booking with House Cleaning service, living-room area (medium size), estimated cost $60. Email notifications confirmed working: Admin notification sent to arnav@myhomebuddy.ca with subject 'New Service Booking - House Cleaning', Customer confirmation sent to test@example.com with subject 'Booking Confirmed - House Cleaning on 2025-09-26'. Email sender correctly configured as no.reply@myhomebuddy.ca. Response includes booking_id, status='confirmed', and message confirming emails were sent. Time slot automatically blocked in system."
 
+  - task: "PHP Backend SendGrid Email Integration"
+    implemented: true
+    working: false
+    file: "/app/ionos-deployment/backend-deployment/bookings.php"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "❌ DEPLOYMENT ISSUE: PHP backend SendGrid integration code is correctly implemented but not accessible. SendGrid API key (SG.oOJYqoo...) validated successfully with 202 response. PHP code analysis confirms: ✅ API key present, ✅ sendBookingEmails function exists, ✅ SendGrid API endpoint configured, ✅ customer/admin email templates exist, ✅ bookings.php integrates with send-emails.php, ✅ correct email addresses (arnav@myhomebuddy.ca, no.reply@myhomebuddy.ca), ✅ email status handling implemented. CRITICAL ISSUE: URL https://homebuddy-deploy.preview.emergentagent.com/ionos-deployment/backend-deployment/bookings.php returns React frontend HTML instead of executing PHP code. This indicates PHP backend is not deployed or not accessible at expected URL. The SendGrid integration code is ready and API key works, but deployment configuration needs attention."
+
   - task: "Admin Block Time Slot API"
     implemented: true
     working: true
