@@ -407,6 +407,11 @@ async def get_all_services():
                 message="No services found in database, using mock data",
                 services=[]
             )
+        
+        # Convert ObjectId to string for JSON serialization
+        for service in services:
+            if "_id" in service:
+                service["_id"] = str(service["_id"])
             
         return ServiceManagementResponse(
             success=True,
