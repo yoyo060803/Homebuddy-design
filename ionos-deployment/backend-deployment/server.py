@@ -16,10 +16,95 @@ from emails import send_booking_confirmation_email, send_customer_confirmation_e
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
-# MongoDB connection
-mongo_url = os.environ['MONGO_URL']
-client = AsyncIOMotorClient(mongo_url)
-db = client[os.environ['DB_NAME']]
+# MySQL connection configuration
+MYSQL_CONFIG = {
+    'host': os.environ.get('MYSQL_HOST', 'localhost'),
+    'port': int(os.environ.get('MYSQL_PORT', 3306)),
+    'user': os.environ.get('MYSQL_USER'),
+    'password': os.environ.get('MYSQL_PASSWORD'),
+    'db': os.environ.get('MYSQL_DATABASE', 'homebuddy_services'),
+    'charset': 'utf8mb4',
+    'autocommit': True
+}
+
+# Global connection pool
+mysql_pool = None
+
+async def init_db():
+    """Initialize MySQL connection pool and create tables"""
+    global mysql_pool
+    mysql_pool = await aiomysql.create_pool(**MYSQL_CONFIG)
+    
+    # Create tables if they don't exist
+    async with mysql_pool.acquire() as conn:
+        async with conn.cursor() as cur:
+            # Status checks table
+            await cur.execute("""
+                CREATE TABLE IF NOT EXISTS status_checks (
+                    id VARCHAR(36) PRIMARY KEY,
+                    client_name VARCHAR(255) NOT NULL,
+                    timestamp DATETIME DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            
+            # Bookings table
+            await cur.execute("""
+                CREATE TABLE IF NOT EXISTS bookings (
+                    booking_id VARCHAR(36) PRIMARY KEY,
+                    service VARCHAR(255) NOT NULL,
+                    customer_name VARCHAR(255) NOT NULL,
+                    customer_email VARCHAR(255) NOT NULL,
+                    customer_phone VARCHAR(50) NOT NULL,
+                    service_address TEXT NOT NULL,
+                    service_date DATE NOT NULL,
+                    service_time VARCHAR(20) NOT NULL,
+                    selected_areas JSON,
+                    selected_sizes JSON,
+                    duration DECIMAL(4,2) DEFAULT 1.0,
+                    estimated_cost DECIMAL(10,2) NOT NULL,
+                    notes TEXT,
+                    status VARCHAR(50) DEFAULT 'confirmed',
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+                )
+            """)
+            
+            # Blocked slots table
+            await cur.execute("""
+                CREATE TABLE IF NOT EXISTS blocked_slots (
+                    id INT AUTO_INCREMENT PRIMARY KEY,
+                    date DATE NOT NULL,
+                    slots JSON NOT NULL,
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+                    UNIQUE KEY unique_date (date)
+                )
+            """)
+            
+            # Services table
+            await cur.execute("""
+                CREATE TABLE IF NOT EXISTS services (
+                    id INT PRIMARY KEY,
+                    name VARCHAR(255) NOT NULL,
+                    description TEXT,
+                    price VARCHAR(100),
+                    duration VARCHAR(100),
+                    min_duration DECIMAL(4,2),
+                    max_duration DECIMAL(4,2),
+                    base_price DECIMAL(10,2),
+                    areas JSON,
+                    features JSON,
+                    category VARCHAR(100),
+                    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+                )
+            """)
+            
+            await conn.commit()
+
+async def get_db_connection():
+    """Get database connection from pool"""
+    return mysql_pool.acquire()
 
 # Create the main app without a prefix
 app = FastAPI()
