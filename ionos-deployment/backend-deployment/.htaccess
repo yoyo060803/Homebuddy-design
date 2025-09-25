@@ -22,12 +22,14 @@ SetEnv DB_NAME "dbs14799011"
 # SendGrid Configuration - Updated API key
 SetEnv SENDGRID_API_KEY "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"
 
-# API Routing - Route API requests to appropriate PHP files
-RewriteRule ^api/bookings/?$ bookings.php [L]
-RewriteRule ^api/available-slots/?$ available-slots.php [L]
-RewriteRule ^api/admin/services/?$ admin-services.php [L]
-RewriteRule ^api/admin/blocked-slots/?$ admin-blocked-slots.php [L]
-RewriteRule ^api/admin/booking-management/?$ admin-booking-management.php [L]
+# API Routing - Route requests to appropriate PHP files (we're already in /api/ folder)
+RewriteRule ^bookings/?$ bookings.php [L]
+RewriteRule ^available-slots/?$ available-slots.php [L]
+RewriteRule ^admin/services/?$ admin-services.php [L]
+RewriteRule ^admin/blocked-slots/?$ admin-blocked-slots.php [L]
+RewriteRule ^admin/booking-management/?$ admin-booking-management.php [L]
+RewriteRule ^admin/time-management/?$ admin-time-management.php [L]
+RewriteRule ^test-db/?$ test-db.php [L]
 
 # Default routing
 RewriteCond %{REQUEST_FILENAME} !-f
