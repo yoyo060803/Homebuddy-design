@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test the enhanced booking system on http://localhost:3000/booking with specific scenarios for House Cleaning service with area selection, other services with duration selection, form validation, price calculation, calendar functionality, and booking submission."
+user_problem_statement: "Complete SendGrid email integration for PHP backend booking system and test email functionality with new API key. Test POST /api/bookings endpoint to verify booking creation with working email notifications."
 
 frontend:
   - task: "Enhanced Booking System - House Cleaning Area Selection"
