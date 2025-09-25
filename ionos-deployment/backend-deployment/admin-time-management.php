@@ -15,7 +15,27 @@ $username = 'dbu5179208';
 $password = 'Iam@best06';
 $database = 'dbs14799011';
 
-if ($_SERVER['REQUEST_METHOD'] == 'POST') {
+if ($_SERVER['REQUEST_METHOD'] == 'GET') {
+    // Handle GET requests for fetching time slots
+    $action = $_GET['action'] ?? '';
+    
+    if ($action === 'get_time_slots') {
+        $default_slots = [
+            '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', 
+            '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'
+        ];
+        
+        echo json_encode([
+            'success' => true,
+            'time_slots' => $default_slots,
+            'message' => 'Default time slots retrieved'
+        ]);
+    } else {
+        http_response_code(400);
+        echo json_encode(['error' => 'Invalid action']);
+    }
+    
+} elseif ($_SERVER['REQUEST_METHOD'] == 'POST') {
     $input = json_decode(file_get_contents('php://input'), true);
     $action = $input['action'] ?? '';
     
