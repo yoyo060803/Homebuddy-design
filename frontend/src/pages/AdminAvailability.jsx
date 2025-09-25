@@ -196,7 +196,7 @@ const AdminAvailability = () => {
   const updateService = async (serviceId, updateData) => {
     setServiceLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin/services`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -211,18 +211,8 @@ const AdminAvailability = () => {
       
       if (data.success) {
         showMessage('success', data.message);
-        if (data.services.length > 0) {
-          setServices(data.services);
-        } else {
-          // Update mock data locally
-          setServices(prevServices => 
-            prevServices.map(service => 
-              service.id === serviceId 
-                ? { ...service, ...updateData }
-                : service
-            )
-          );
-        }
+        // Refresh services list
+        await fetchServices();
         setEditingService(null);
       } else {
         showMessage('error', data.message);
@@ -230,6 +220,63 @@ const AdminAvailability = () => {
     } catch (error) {
       console.error('Error updating service:', error);
       showMessage('error', 'Failed to update service');
+    } finally {
+      setServiceLoading(false);
+    }
+  };
+
+  const createNewService = async (serviceData) => {
+    setServiceLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(serviceData)
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        showMessage('success', data.message);
+        await fetchServices();
+        setEditingService(null);
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      console.error('Error creating service:', error);
+      showMessage('error', 'Failed to create service');
+    } finally {
+      setServiceLoading(false);
+    }
+  };
+
+  const deleteService = async (serviceId) => {
+    if (!window.confirm('Are you sure you want to delete this service?')) return;
+    
+    setServiceLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ service_id: serviceId })
+      });
+
+      const data = await response.json();
+      
+      if (data.success) {
+        showMessage('success', data.message);
+        await fetchServices();
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      console.error('Error deleting service:', error);
+      showMessage('error', 'Failed to delete service');
     } finally {
       setServiceLoading(false);
     }
