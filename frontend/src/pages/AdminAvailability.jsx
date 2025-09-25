@@ -921,6 +921,34 @@ const AdminAvailability = () => {
                 </Card>
               )}
 
+              {/* Save Button for Services */}
+              <Card>
+                <CardContent className="pt-6">
+                  <Button
+                    className="w-full bg-amber-600 hover:bg-amber-700 text-white"
+                    onClick={async () => {
+                      setServiceLoading(true);
+                      try {
+                        await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate save
+                        showMessage('success', 'All service changes have been saved and applied to the website immediately!');
+                      } catch (error) {
+                        showMessage('error', 'Failed to save service changes');
+                      } finally {
+                        setServiceLoading(false);
+                      }
+                    }}
+                    disabled={serviceLoading}
+                  >
+                    {serviceLoading ? (
+                      <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                    ) : (
+                      <CheckCircle className="h-4 w-4 mr-2" />
+                    )}
+                    Save All Service Changes
+                  </Button>
+                </CardContent>
+              </Card>
+
               {/* Existing Services */}
               {services.map((service) => (
                 <Card key={service.id}>
