@@ -391,6 +391,134 @@ async def clear_all_blocked_slots_for_date(date: str):
             "date": date
         }
 
+# Service Management Admin Endpoints
+@api_router.get("/admin/services", response_model=ServiceManagementResponse)
+async def get_all_services():
+    """
+    Admin endpoint to get all services with current pricing
+    """
+    try:
+        services = await db.services.find().to_list(1000)
+        
+        # If no services in database, return empty list (frontend will use mock data)
+        if not services:
+            return ServiceManagementResponse(
+                success=True,
+                message="No services found in database, using mock data",
+                services=[]
+            )
+            
+        return ServiceManagementResponse(
+            success=True,
+            message="Services retrieved successfully",
+            services=services
+        )
+    except Exception as e:
+        logging.error(f"Error getting services: {str(e)}")
+        return ServiceManagementResponse(
+            success=False,
+            message=f"Failed to get services: {str(e)}",
+            services=[]
+        )
+
+@api_router.put("/admin/services", response_model=ServiceManagementResponse)
+async def update_service(service_update: ServiceUpdate):
+    """
+    Admin endpoint to update service details
+    """
+    try:
+        # Prepare update data
+        update_data = {k: v for k, v in service_update.dict().items() if v is not None and k != 'service_id'}
+        update_data["updated_at"] = datetime.utcnow()
+        
+        if not update_data:
+            return ServiceManagementResponse(
+                success=False,
+                message="No valid fields provided for update",
+                services=[]
+            )
+        
+        # Update service in database
+        result = await db.services.update_one(
+            {"id": service_update.service_id},
+            {"$set": update_data}
+        )
+        
+        if result.matched_count == 0:
+            # Service doesn't exist, create it
+            service_data = service_update.dict()
+            service_data["id"] = service_update.service_id
+            service_data["created_at"] = datetime.utcnow()
+            service_data["updated_at"] = datetime.utcnow()
+            
+            await db.services.insert_one(service_data)
+            message = f"Service {service_update.service_id} created successfully"
+        else:
+            message = f"Service {service_update.service_id} updated successfully"
+        
+        # Get updated services
+        services = await db.services.find().to_list(1000)
+        
+        return ServiceManagementResponse(
+            success=True,
+            message=message,
+            services=services
+        )
+        
+    except Exception as e:
+        logging.error(f"Error updating service: {str(e)}")
+        return ServiceManagementResponse(
+            success=False,
+            message=f"Failed to update service: {str(e)}",
+            services=[]
+        )
+
+@api_router.put("/admin/services/area-price", response_model=ServiceManagementResponse)
+async def update_area_price(area_update: AreaPriceUpdate):
+    """
+    Admin endpoint to update area pricing for house cleaning service
+    """
+    try:
+        # Update area pricing in the service document
+        result = await db.services.update_one(
+            {
+                "id": area_update.service_id,
+                "areas.id": area_update.area_id
+            },
+            {
+                "$set": {
+                    f"areas.$.sizes.{area_update.size}.price": area_update.price,
+                    f"areas.$.sizes.{area_update.size}.duration": area_update.duration,
+                    f"areas.$.sizes.{area_update.size}.sqft": area_update.sqft,
+                    "updated_at": datetime.utcnow()
+                }
+            }
+        )
+        
+        if result.matched_count == 0:
+            return ServiceManagementResponse(
+                success=False,
+                message=f"Service {area_update.service_id} or area {area_update.area_id} not found",
+                services=[]
+            )
+        
+        # Get updated services
+        services = await db.services.find().to_list(1000)
+        
+        return ServiceManagementResponse(
+            success=True,
+            message=f"Area pricing updated successfully for {area_update.area_id} - {area_update.size}",
+            services=services
+        )
+        
+    except Exception as e:
+        logging.error(f"Error updating area price: {str(e)}")
+        return ServiceManagementResponse(
+            success=False,
+            message=f"Failed to update area price: {str(e)}",
+            services=[]
+        )
+
 @api_router.get("/bookings")
 async def get_bookings():
     """
