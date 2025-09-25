@@ -531,6 +531,102 @@ const AdminAvailability = () => {
     }
   };
 
+  // Booking Management Functions
+  const fetchBookings = async (status = null) => {
+    setBookingLoading(true);
+    try {
+      const url = status 
+        ? `${BACKEND_URL}/api/admin-booking-management.php?status=${status}`
+        : `${BACKEND_URL}/api/admin-booking-management.php`;
+      
+      const response = await fetch(url);
+      const data = await response.json();
+      
+      if (data.success) {
+        setAllBookings(data.bookings);
+        const pending = data.bookings.filter(booking => booking.status === 'pending');
+        setPendingBookings(pending);
+      } else {
+        showMessage('error', 'Failed to fetch bookings');
+      }
+    } catch (error) {
+      showMessage('error', 'Error fetching bookings');
+    } finally {
+      setBookingLoading(false);
+    }
+  };
+
+  const confirmBooking = async (bookingId, notes = '') => {
+    setBookingLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-booking-management.php`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          booking_id: bookingId,
+          action: 'confirm',
+          admin_notes: notes
+        })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        showMessage('success', data.message);
+        fetchBookings(); // Refresh bookings list
+        setSelectedBooking(null);
+        setAdminNotes('');
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      showMessage('error', 'Failed to confirm booking');
+    } finally {
+      setBookingLoading(false);
+    }
+  };
+
+  const cancelBooking = async (bookingId, notes = '') => {
+    if (!window.confirm('Are you sure you want to cancel this booking? The customer will receive a cancellation email.')) {
+      return;
+    }
+
+    setBookingLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-booking-management.php`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          booking_id: bookingId,
+          action: 'cancel',
+          admin_notes: notes
+        })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        showMessage('success', data.message);
+        fetchBookings(); // Refresh bookings list
+        setSelectedBooking(null);
+        setAdminNotes('');
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      showMessage('error', 'Failed to cancel booking');
+    } finally {
+      setBookingLoading(false);
+    }
+  };
+
+  const formatBookingDate = (dateString) => {
+    return new Date(dateString).toLocaleDateString('en-CA', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric'
+    });
+  };
+
   const handleLogin = (authStatus) => {
     setIsAuthenticated(authStatus);
   };
