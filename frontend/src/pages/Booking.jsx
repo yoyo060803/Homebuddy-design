@@ -238,6 +238,7 @@ export default function Booking() {
         address: '',
         notes: ''
       });
+      setTermsAccepted(false);
       
     } catch (error) {
       console.error('Booking submission error:', error);
