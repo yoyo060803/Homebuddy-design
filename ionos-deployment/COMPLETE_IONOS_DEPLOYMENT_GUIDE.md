@@ -87,7 +87,15 @@ yarn build
 2. Upload ALL files from the `frontend/build/` folder to the root
 3. Make sure `index.html` is in the root directory
 
-### Frontend Files Structure:
+### Frontend Files to Upload:
+From `/app/ionos-deployment/ionos-upload/` upload these files to your domain root:
+
+1. **`index.html`** ← Main application file (MUST be in root)
+2. **`static/css/`** folder ← Contains main.96c71436.css and source map
+3. **`static/js/`** folder ← Contains main.3713ecc2.js, LICENSE, and source map  
+4. **`asset-manifest.json`** ← Build manifest file
+
+**Final Structure:**
 ```
 Your Domain Root (public_html or www)
 ├── index.html                    ← Frontend main file
