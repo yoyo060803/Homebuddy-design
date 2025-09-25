@@ -456,8 +456,13 @@ async def update_service(service_update: ServiceUpdate):
         else:
             message = f"Service {service_update.service_id} updated successfully"
         
-        # Get updated services
+        # Get updated services and convert ObjectId to string
         services = await db.services.find().to_list(1000)
+        
+        # Convert ObjectId to string for JSON serialization
+        for service in services:
+            if "_id" in service:
+                service["_id"] = str(service["_id"])
         
         return ServiceManagementResponse(
             success=True,
