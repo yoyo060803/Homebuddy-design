@@ -1,0 +1,18 @@
+RewriteEngine On
+
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ app.py [L]
+
+RewriteRule ^api/(.*)$ app.py [L,E=PATH_INFO:/api/$1]
+
+SetEnv MYSQL_HOST "db5018683582.hosting-data.io"
+SetEnv MYSQL_USER "dbu2775995"
+SetEnv MYSQL_PASSWORD "Iam@beast06"
+SetEnv MYSQL_DATABASE "dbs14795576"
+
+Options +ExecCGI
+AddHandler cgi-script .py
