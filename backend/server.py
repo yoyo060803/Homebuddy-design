@@ -73,6 +73,30 @@ class BlockSlotResponse(BaseModel):
     message: str
     blocked_slots: List[str]
 
+# Service Management Models
+class ServiceUpdate(BaseModel):
+    service_id: int
+    name: Optional[str] = None
+    description: Optional[str] = None
+    price: Optional[str] = None
+    duration: Optional[str] = None
+    min_duration: Optional[float] = None
+    max_duration: Optional[float] = None
+    base_price: Optional[float] = None
+
+class AreaPriceUpdate(BaseModel):
+    service_id: int
+    area_id: str
+    size: str  # small, medium, large
+    price: float
+    duration: float
+    sqft: str
+
+class ServiceManagementResponse(BaseModel):
+    success: bool
+    message: str
+    services: Optional[List[Dict[str, Any]]] = None
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
