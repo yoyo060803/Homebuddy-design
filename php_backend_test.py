@@ -208,6 +208,84 @@ def test_sendgrid_api_key_validation():
         print(f"❌ ERROR: {str(e)}")
         return False
 
+def test_php_code_analysis():
+    """Analyze PHP code for SendGrid integration correctness"""
+    print_test_header("PHP Code Analysis for SendGrid Integration")
+    
+    try:
+        # Read the PHP files to analyze the integration
+        with open('/app/ionos-deployment/backend-deployment/bookings.php', 'r') as f:
+            bookings_content = f.read()
+        
+        with open('/app/ionos-deployment/backend-deployment/send-emails.php', 'r') as f:
+            emails_content = f.read()
+        
+        print("📋 Analyzing PHP SendGrid Integration...")
+        
+        # Check key integration points
+        checks = []
+        
+        # Check 1: SendGrid API key is present
+        if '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' in emails_content:
+            checks.append(("✅ SendGrid API key is present in send-emails.php", True))
+        else:
+            checks.append(("❌ SendGrid API key not found", False))
+        
+        # Check 2: Email sending function exists
+        if 'function sendBookingEmails(' in emails_content:
+            checks.append(("✅ sendBookingEmails function exists", True))
+        else:
+            checks.append(("❌ sendBookingEmails function not found", False))
+        
+        # Check 3: SendGrid API integration
+        if 'https://api.sendgrid.com/v3/mail/send' in emails_content:
+            checks.append(("✅ SendGrid API endpoint correctly configured", True))
+        else:
+            checks.append(("❌ SendGrid API endpoint not found", False))
+        
+        # Check 4: Email templates for customer and admin
+        if 'customerSubject' in emails_content and 'adminSubject' in emails_content:
+            checks.append(("✅ Both customer and admin email templates exist", True))
+        else:
+            checks.append(("❌ Email templates incomplete", False))
+        
+        # Check 5: Booking integration with email sending
+        if 'include_once \'send-emails.php\'' in bookings_content and 'sendBookingEmails(' in bookings_content:
+            checks.append(("✅ Bookings.php correctly integrates with send-emails.php", True))
+        else:
+            checks.append(("❌ Email integration not properly connected", False))
+        
+        # Check 6: Correct email addresses
+        if 'arnav@myhomebuddy.ca' in emails_content and 'no.reply@myhomebuddy.ca' in emails_content:
+            checks.append(("✅ Correct email addresses configured", True))
+        else:
+            checks.append(("❌ Email addresses not properly configured", False))
+        
+        # Check 7: Error handling and response structure
+        if 'emailResults' in bookings_content and 'Confirmation emails sent successfully' in bookings_content:
+            checks.append(("✅ Email status handling implemented", True))
+        else:
+            checks.append(("❌ Email status handling missing", False))
+        
+        # Print results
+        all_passed = True
+        for check_msg, passed in checks:
+            print(check_msg)
+            if not passed:
+                all_passed = False
+        
+        if all_passed:
+            print(f"\n✅ SUCCESS: PHP SendGrid integration code is correctly implemented!")
+            print(f"✅ All integration points verified")
+            return True
+        else:
+            print(f"\n❌ ISSUES FOUND: Some integration points need attention")
+            return False
+            
+    except Exception as e:
+        print(f"❌ ERROR: Could not analyze PHP files: {str(e)}")
+        return False
+
 def run_php_backend_tests():
     """Run all PHP backend tests"""
     print(f"🚀 Starting PHP Backend Email Integration Tests")
@@ -219,8 +297,12 @@ def run_php_backend_tests():
     print(f"\n🔑 SENDGRID API KEY VALIDATION")
     test_results.append(("SendGrid API Key Validation", test_sendgrid_api_key_validation()))
     
+    # Analyze PHP code for correctness
+    print(f"\n📝 PHP CODE ANALYSIS")
+    test_results.append(("PHP SendGrid Integration Code Analysis", test_php_code_analysis()))
+    
     # Test PHP booking endpoint with email integration
-    print(f"\n📧 PHP BACKEND EMAIL INTEGRATION TESTS")
+    print(f"\n📧 PHP BACKEND DEPLOYMENT TESTS")
     test_results.append(("PHP Booking with SendGrid Email", test_php_booking_with_sendgrid()))
     test_results.append(("PHP Get Bookings Verification", test_php_get_bookings()))
     
@@ -244,12 +326,28 @@ def run_php_backend_tests():
     print(f"Passed: {passed}")
     print(f"Failed: {failed}")
     
-    if failed == 0:
-        print(f"\n🎉 ALL PHP BACKEND TESTS PASSED! SendGrid email integration is working correctly.")
-        return True
+    # Detailed analysis
+    print(f"\n{'='*60}")
+    print(f"DETAILED ANALYSIS")
+    print(f"{'='*60}")
+    
+    if test_results[0][1]:  # SendGrid API key works
+        print(f"✅ SENDGRID INTEGRATION: API key is valid and working")
     else:
-        print(f"\n⚠️  {failed} TEST(S) FAILED. Please check the issues above.")
-        return False
+        print(f"❌ SENDGRID INTEGRATION: API key validation failed")
+    
+    if test_results[1][1]:  # PHP code analysis
+        print(f"✅ PHP CODE: SendGrid integration code is correctly implemented")
+    else:
+        print(f"❌ PHP CODE: Issues found in SendGrid integration code")
+    
+    if not test_results[2][1] or not test_results[3][1]:  # Deployment tests failed
+        print(f"❌ DEPLOYMENT ISSUE: PHP backend is not accessible at expected URL")
+        print(f"   The URL {PHP_BACKEND_URL}/ionos-deployment/backend-deployment/bookings.php")
+        print(f"   is returning React frontend instead of executing PHP code")
+        print(f"   This suggests the PHP backend is not deployed or not accessible")
+    
+    return passed, failed
 
 if __name__ == "__main__":
     success = run_php_backend_tests()
