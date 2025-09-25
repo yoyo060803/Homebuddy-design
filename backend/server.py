@@ -128,7 +128,7 @@ async def create_booking(booking: BookingRequest, background_tasks: BackgroundTa
         booking_data = {
             **booking.dict(),
             "booking_id": booking_id,
-            "status": "confirmed",
+            "status": "pending",
             "created_at": datetime.utcnow(),
             "updated_at": datetime.utcnow()
         }
