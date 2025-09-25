@@ -143,6 +143,10 @@ export default function Booking() {
   };
 
   useEffect(() => {
+    fetchServices();
+  }, []);
+
+  useEffect(() => {
     const fetchAvailableSlots = async () => {
       if (selectedDate) {
         const slots = await getAvailableSlots();
