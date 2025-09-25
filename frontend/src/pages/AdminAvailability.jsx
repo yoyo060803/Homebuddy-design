@@ -750,22 +750,36 @@ const AdminAvailability = () => {
                     </div>
                   </div>
 
-                  {/* Clear All Button */}
-                  {blockedSlots.length > 0 && (
+                  {/* Action Buttons */}
+                  <div className="flex gap-2 mt-4">
+                    {blockedSlots.length > 0 && (
+                      <Button
+                        variant="outline"
+                        className="flex-1 border-red-300 text-red-600 hover:bg-red-50"
+                        onClick={clearAllSlotsForDate}
+                        disabled={actionLoading}
+                      >
+                        {actionLoading ? (
+                          <Loader2 className="h-4 w-4 animate-spin mr-2" />
+                        ) : (
+                          <XCircle className="h-4 w-4 mr-2" />
+                        )}
+                        Clear All for This Date
+                      </Button>
+                    )}
                     <Button
-                      variant="outline"
-                      className="w-full border-red-300 text-red-600 hover:bg-red-50"
-                      onClick={clearAllSlotsForDate}
+                      className="flex-1 bg-amber-600 hover:bg-amber-700 text-white"
+                      onClick={saveAvailabilityChanges}
                       disabled={actionLoading}
                     >
                       {actionLoading ? (
                         <Loader2 className="h-4 w-4 animate-spin mr-2" />
                       ) : (
-                        <XCircle className="h-4 w-4 mr-2" />
+                        <CheckCircle className="h-4 w-4 mr-2" />
                       )}
-                      Clear All Blocked Slots for This Date
+                      Save & Apply Changes
                     </Button>
-                  )}
+                  </div>
                 </>
               )}
             </CardContent>
