@@ -298,7 +298,7 @@ const AdminAvailability = () => {
   const updateAreaPrice = async (serviceId, areaId, size, priceData) => {
     setServiceLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin/services/area-price`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
