@@ -7,8 +7,9 @@ import { Alert, AlertDescription } from '../components/ui/alert';
 import { Input } from '../components/ui/input';
 import { Label } from '../components/ui/label';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
-import { CalendarIcon, Clock, Shield, CheckCircle, XCircle, Loader2, DollarSign, Settings, Edit3 } from 'lucide-react';
+import { CalendarIcon, Clock, Shield, CheckCircle, XCircle, Loader2, DollarSign, Settings, Edit3, LogOut } from 'lucide-react';
 import { mockData } from '../data/mock';
+import AdminLogin from '../components/AdminLogin';
 
 const AdminAvailability = () => {
   // Availability Management State
