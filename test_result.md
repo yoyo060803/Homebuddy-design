@@ -258,8 +258,71 @@ test_plan:
   test_all: false
   test_priority: "high_first"
 
+backend:
+  - task: "Admin Block Time Slot API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: POST /api/admin/block-slot API working perfectly. Successfully blocked '10:00 AM' for '2025-09-25'. Response structure matches BlockSlotResponse Pydantic model with success=true, message, and updated blocked_slots list. API correctly adds time slots to database and returns proper JSON response."
+
+  - task: "Admin Get Blocked Slots for Date API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: GET /api/admin/blocked-slots/2025-09-25 API working perfectly. Correctly shows '10:00 AM' as blocked, removes it from available_slots (8 slots instead of 9), and returns proper JSON structure with date, blocked_slots, available_slots, and all_default_slots fields."
+
+  - task: "Admin Unblock Time Slot API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: DELETE /api/admin/block-slot API working perfectly. Successfully unblocked '10:00 AM' for '2025-09-25'. Response structure matches BlockSlotResponse model with success=true and empty blocked_slots array. Time slot correctly removed from database."
+
+  - task: "Admin Get All Blocked Slots API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: GET /api/admin/blocked-slots API working perfectly. Returns overview of all blocked slots across dates with proper JSON structure containing blocked_slots array and total_dates count. API correctly handles empty state when no slots are blocked."
+
+  - task: "Admin Clear All Blocked Slots for Date API"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: DELETE /api/admin/blocked-slots/2025-09-25 API working perfectly. Successfully clears all blocked slots for specific date. Returns proper JSON with success=true, message, and date fields. Verified that slots are actually removed from database."
+
 agent_communication:
     - agent: "testing"
       message: "CRITICAL FINDING: There is a major discrepancy between the enhanced booking system code in Booking.jsx and the actual UI being served. The code contains sophisticated area selection for House Cleaning, duration selection for other services, and dynamic price calculation, but the live interface shows only a basic booking form. This suggests either: 1) Build/compilation issues preventing the enhanced code from being served, 2) Caching issues, 3) Wrong component being imported/served, or 4) JavaScript errors preventing the enhanced features from rendering. The main agent needs to investigate why the enhanced Booking.jsx component is not being properly served to users. Frontend service restart did not resolve the issue."
     - agent: "testing"
       message: "✅ MAJOR SUCCESS: Enhanced booking system is now working perfectly! House Cleaning area selection, size selection, and price calculation are all functional. The system correctly shows area options (Living Room, Bedroom, Bathroom, Kitchen, Full House), size options with pricing (Small $45/45min, Medium $60/1h, Large $90/1.5h), and dynamic price calculation. Calendar functionality works with September 2025 dates and time slots. Service names are correct (Packers, not Packing & Moving). Only remaining issue: Duration selection for other services (Lawn Mowing, Packers) is not appearing in the UI."
+    - agent: "testing"
+      message: "🎉 ADMIN API TESTING COMPLETE: All 5 Admin Availability Management API endpoints are working perfectly! Tested POST /api/admin/block-slot, GET /api/admin/blocked-slots/{date}, DELETE /api/admin/block-slot, GET /api/admin/blocked-slots, and DELETE /api/admin/blocked-slots/{date}. All endpoints return proper JSON responses matching Pydantic models, handle database operations correctly, and provide appropriate success/error messages. The Admin Availability Management interface backend is fully functional and ready for production use."
