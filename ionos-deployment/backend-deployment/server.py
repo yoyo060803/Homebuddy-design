@@ -297,8 +297,15 @@ async def get_available_slots(date: str):
     """
     try:
         # Get blocked slots from database
-        blocked_slots = await db.blocked_slots.find_one({"date": date})
-        blocked_times = blocked_slots.get("slots", []) if blocked_slots else []
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor(aiomysql.DictCursor) as cur:
+                await cur.execute("SELECT slots FROM blocked_slots WHERE date = %s", (date,))
+                result = await cur.fetchone()
+                
+                blocked_times = []
+                if result and result['slots']:
+                    import json
+                    blocked_times = json.loads(result['slots'])
         
         # Default available slots
         all_slots = [
