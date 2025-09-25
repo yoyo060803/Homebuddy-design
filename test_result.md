@@ -338,6 +338,30 @@ backend:
           agent: "testing"
           comment: "❌ DEPLOYMENT ISSUE: PHP backend SendGrid integration code is correctly implemented but not accessible. SendGrid API key (SG.oOJYqoo...) validated successfully with 202 response. PHP code analysis confirms: ✅ API key present, ✅ sendBookingEmails function exists, ✅ SendGrid API endpoint configured, ✅ customer/admin email templates exist, ✅ bookings.php integrates with send-emails.php, ✅ correct email addresses (arnav@myhomebuddy.ca, no.reply@myhomebuddy.ca), ✅ email status handling implemented. CRITICAL ISSUE: URL https://homebuddy-deploy.preview.emergentagent.com/ionos-deployment/backend-deployment/bookings.php returns React frontend HTML instead of executing PHP code. This indicates PHP backend is not deployed or not accessible at expected URL. The SendGrid integration code is ready and API key works, but deployment configuration needs attention."
 
+  - task: "Modified Booking Flow - Pending Status Implementation"
+    implemented: false
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "❌ CRITICAL: Backend booking API still returns 'confirmed' status instead of 'pending'. Lines 131 and 172-173 in server.py set status to 'confirmed' and message to 'Booking confirmed successfully! Confirmation emails have been sent.' This contradicts the requirement for pending status with admin review. Backend immediately sends confirmation emails instead of waiting for admin approval. The booking flow needs modification to: 1) Set status to 'pending', 2) Change message to 'We will review and confirm your booking shortly', 3) Remove immediate email sending, 4) Only send emails when admin confirms booking."
+
+  - task: "Admin Booking Management Backend APIs"
+    implemented: false
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "testing"
+          comment: "❌ CRITICAL: Admin booking management PHP APIs not deployed. Console shows 404 errors for: admin-booking-management.php, admin-blocked-slots.php, admin-services.php, admin-time-management.php. The admin panel frontend is complete but backend APIs are missing. Admin cannot actually confirm/cancel bookings or manage services without these APIs. The FastAPI backend has booking creation but lacks admin management endpoints."
+
   - task: "Admin Block Time Slot API"
     implemented: true
     working: true
