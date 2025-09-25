@@ -230,7 +230,20 @@ async def create_booking(booking: BookingRequest, background_tasks: BackgroundTa
         }
         
         # Save to database
-        await db.bookings.insert_one(booking_data)
+        async with mysql_pool.acquire() as conn:
+            async with conn.cursor() as cur:
+                await cur.execute("""
+                    INSERT INTO bookings (booking_id, service, customer_name, customer_email, 
+                                        customer_phone, service_address, service_date, service_time,
+                                        selected_areas, selected_sizes, duration, estimated_cost, notes, status)
+                    VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+                """, (
+                    booking_id, booking.service, booking.customer_name, booking.customer_email,
+                    booking.customer_phone, booking.service_address, booking.service_date, 
+                    booking.service_time, str(booking.selected_areas), str(booking.selected_sizes),
+                    booking.duration, booking.estimated_cost, booking.notes, "confirmed"
+                ))
+                await conn.commit()
         
         # Block the time slot
         await block_time_slot(booking.service_date, booking.service_time)
