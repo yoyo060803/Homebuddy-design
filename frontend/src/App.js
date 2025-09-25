@@ -11,6 +11,8 @@ import Reviews from "./pages/Reviews";
 import Contact from "./pages/Contact";
 import Quote from "./pages/Quote";
 import AdminAvailability from "./pages/AdminAvailability";
+import Privacy from "./pages/Privacy";
+import Terms from "./pages/Terms";
 
 function App() {
   return (
