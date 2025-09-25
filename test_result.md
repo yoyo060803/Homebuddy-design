@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Complete SendGrid email integration for PHP backend booking system and test email functionality with new API key. Test POST /api/bookings endpoint to verify booking creation with working email notifications."
+user_problem_statement: "Test comprehensive HomeBuddy Services enhancements: 1) SendGrid email integration completion 2) Social media links (Instagram) 3) Careers page functionality 4) Modified booking flow (pending status, no immediate emails) 5) Admin booking management (confirm/cancel with emails) 6) Secured admin credentials"
 
 frontend:
   - task: "Enhanced Booking System - House Cleaning Area Selection"
