@@ -191,17 +191,22 @@ const AdminAvailability = () => {
   // Service Management Functions
   const fetchServices = async () => {
     try {
+      console.log('🔄 Fetching services from:', `${BACKEND_URL}/api/admin-services.php`);
       const response = await fetch(`${BACKEND_URL}/api/admin-services.php`);
       const data = await response.json();
       
+      console.log('📊 Services API response:', data);
+      
       if (data.success && data.services.length > 0) {
+        console.log('✅ Setting services from API:', data.services.length, 'services');
         setServices(data.services);
       } else {
+        console.log('⚠️ Using mock data - API response not successful');
         // Use mock data if no database services
         setServices(mockData.services);
       }
     } catch (error) {
-      console.error('Error fetching services:', error);
+      console.error('❌ Error fetching services:', error);
       setServices(mockData.services);
     }
   };
