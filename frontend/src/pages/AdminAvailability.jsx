@@ -302,10 +302,24 @@ const AdminAvailability = () => {
         <div className="text-center mb-8">
           <div className="flex items-center justify-center gap-3 mb-4">
             <Shield className="h-8 w-8 text-amber-600" />
-            <h1 className="text-4xl font-bold text-gray-900">Admin - Availability Management</h1>
+            <h1 className="text-4xl font-bold text-gray-900">Admin Dashboard</h1>
           </div>
-          <p className="text-xl text-gray-600">Manage available time slots for HomeBuddy Services</p>
+          <p className="text-xl text-gray-600">Manage availability and services for HomeBuddy Services</p>
         </div>
+
+        <Tabs defaultValue="availability" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-8">
+            <TabsTrigger value="availability" className="flex items-center gap-2">
+              <CalendarIcon className="h-4 w-4" />
+              Availability Management
+            </TabsTrigger>
+            <TabsTrigger value="services" className="flex items-center gap-2">
+              <DollarSign className="h-4 w-4" />
+              Service & Pricing Management
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="availability">{/* Availability Management Content */}
 
         {/* Message Alert */}
         {message.content && (
