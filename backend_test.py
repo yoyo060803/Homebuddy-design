@@ -458,24 +458,24 @@ def test_update_area_price():
         print(f"❌ ERROR: {str(e)}")
         return False
 
-def test_booking_creation_with_email():
-    """Test POST /api/bookings - Create booking with email notifications"""
-    print_test_header("Booking Creation with Email Notifications")
+def test_pending_booking_creation():
+    """Test POST /api/bookings - Create booking with PENDING status (no immediate emails)"""
+    print_test_header("Pending Booking Creation (New Flow)")
     
     url = f"{BACKEND_URL}/bookings"
     payload = {
         "service": "House Cleaning",
         "customer_name": "Test Customer",
         "customer_email": "test@example.com",
-        "customer_phone": "778-710-4574",
-        "service_address": "123 Test Street, Vancouver, BC",
-        "service_date": "2025-09-26",
-        "service_time": "10:00 AM",
+        "customer_phone": "(555) 123-4567",
+        "service_address": "123 Test St, Vancouver BC",
+        "service_date": "2025-09-28",
+        "service_time": "11:00 AM",
         "selected_areas": ["living-room"],
         "selected_sizes": {"living-room": "medium"},
         "duration": 1.0,
         "estimated_cost": 60,
-        "notes": "Test booking for email configuration"
+        "notes": "Test pending booking"
     }
     
     print(f"POST {url}")
@@ -483,7 +483,7 @@ def test_booking_creation_with_email():
     
     try:
         response = requests.post(url, json=payload, timeout=30)
-        response_data = print_response(response, "Booking Creation")
+        response_data = print_response(response, "Pending Booking Creation")
         
         if response.status_code == 200 and response_data:
             # Verify response structure matches BookingResponse model
@@ -492,65 +492,334 @@ def test_booking_creation_with_email():
             
             if missing_fields:
                 print(f"❌ FAIL: Missing required fields: {missing_fields}")
-                return False
+                return False, None
             
-            if response_data.get("status") == "confirmed":
+            # CRITICAL: Check if status is "pending" (not "confirmed")
+            if response_data.get("status") == "pending":
                 booking_id = response_data.get("booking_id")
                 message = response_data.get("message", "")
                 
-                print(f"✅ SUCCESS: Booking created successfully")
+                print(f"✅ SUCCESS: Booking created with PENDING status")
                 print(f"✅ Booking ID: {booking_id}")
                 print(f"✅ Status: {response_data.get('status')}")
                 
-                # Check if email notification is mentioned in the response
-                if "email" in message.lower():
-                    print(f"✅ SUCCESS: Email notification confirmed in response message")
-                    print(f"✅ Message: {message}")
+                # Check if message indicates pending review (not immediate confirmation)
+                expected_message = "We will review and confirm your booking shortly"
+                if expected_message.lower() in message.lower():
+                    print(f"✅ SUCCESS: Correct pending message: {message}")
                 else:
-                    print(f"⚠️  WARNING: Email notification not explicitly mentioned in response")
-                    print(f"Message: {message}")
+                    print(f"❌ FAIL: Expected pending message, got: {message}")
+                    return False, None
                 
-                # Verify booking was saved by trying to retrieve it
-                get_bookings_url = f"{BACKEND_URL}/bookings"
-                try:
-                    get_response = requests.get(get_bookings_url, timeout=30)
-                    if get_response.status_code == 200:
-                        bookings = get_response.json()
-                        booking_found = False
-                        for booking in bookings:
-                            if booking.get("booking_id") == booking_id:
-                                booking_found = True
-                                print(f"✅ VERIFIED: Booking saved to database")
-                                
-                                # Verify email configuration details
-                                if booking.get("customer_email") == "test@example.com":
-                                    print(f"✅ VERIFIED: Customer email correctly stored")
-                                
-                                if booking.get("service") == "House Cleaning":
-                                    print(f"✅ VERIFIED: Service type correctly stored")
-                                
-                                if booking.get("selected_areas") == ["living-room"]:
-                                    print(f"✅ VERIFIED: Selected areas correctly stored")
-                                
-                                break
-                        
-                        if not booking_found:
-                            print(f"❌ FAIL: Booking not found in database")
-                            return False
-                    else:
-                        print(f"⚠️  WARNING: Could not verify booking in database (status: {get_response.status_code})")
-                except Exception as e:
-                    print(f"⚠️  WARNING: Could not verify booking in database: {str(e)}")
+                # Verify NO immediate email sending is mentioned
+                if "email" not in message.lower() or "sent" not in message.lower():
+                    print(f"✅ SUCCESS: No immediate email sending mentioned")
+                else:
+                    print(f"❌ FAIL: Message suggests immediate email sending: {message}")
+                    return False, None
+                
+                return True, booking_id
+            else:
+                print(f"❌ FAIL: Expected 'pending' status, got: {response_data.get('status')}")
+                print(f"Message: {response_data.get('message')}")
+                return False, None
+        else:
+            print(f"❌ FAIL: Invalid response or status code")
+            return False, None
+            
+    except Exception as e:
+        print(f"❌ ERROR: {str(e)}")
+        return False, None
+
+def test_admin_booking_confirmation(booking_id):
+    """Test PUT /api/admin/booking-management - Confirm booking"""
+    print_test_header("Admin Booking Confirmation")
+    
+    if not booking_id:
+        print(f"❌ FAIL: No booking_id provided for testing")
+        return False
+    
+    url = f"{BACKEND_URL}/admin/booking-management"
+    payload = {
+        "booking_id": booking_id,
+        "action": "confirm",
+        "admin_notes": "Booking confirmed by admin"
+    }
+    
+    print(f"PUT {url}")
+    print(f"Payload: {json.dumps(payload, indent=2)}")
+    
+    try:
+        response = requests.put(url, json=payload, timeout=30)
+        response_data = print_response(response, "Admin Booking Confirmation")
+        
+        if response.status_code == 200 and response_data:
+            # Verify response structure matches BookingManagementResponse model
+            required_fields = ["success", "booking_id", "new_status", "message"]
+            missing_fields = [field for field in required_fields if field not in response_data]
+            
+            if missing_fields:
+                print(f"❌ FAIL: Missing required fields: {missing_fields}")
+                return False
+            
+            if response_data.get("success") == True:
+                new_status = response_data.get("new_status")
+                message = response_data.get("message", "")
+                
+                print(f"✅ SUCCESS: Admin booking management successful")
+                print(f"✅ Booking ID: {response_data.get('booking_id')}")
+                
+                # Check if status changed to "confirmed"
+                if new_status == "confirmed":
+                    print(f"✅ SUCCESS: Status changed to 'confirmed'")
+                else:
+                    print(f"❌ FAIL: Expected 'confirmed' status, got: {new_status}")
+                    return False
+                
+                # Check if confirmation email is mentioned
+                if "email" in message.lower() and "sent" in message.lower():
+                    print(f"✅ SUCCESS: Confirmation email sending mentioned: {message}")
+                else:
+                    print(f"⚠️  WARNING: Confirmation email not explicitly mentioned: {message}")
                 
                 return True
             else:
-                print(f"❌ FAIL: Booking status is not 'confirmed': {response_data.get('status')}")
-                print(f"Message: {response_data.get('message')}")
+                print(f"❌ FAIL: success=false, message: {response_data.get('message')}")
                 return False
         else:
             print(f"❌ FAIL: Invalid response or status code")
             return False
             
+    except Exception as e:
+        print(f"❌ ERROR: {str(e)}")
+        return False
+
+def test_admin_booking_cancellation():
+    """Test PUT /api/admin/booking-management - Cancel booking and unblock time slot"""
+    print_test_header("Admin Booking Cancellation")
+    
+    # First create a pending booking to cancel
+    url = f"{BACKEND_URL}/bookings"
+    payload = {
+        "service": "House Cleaning",
+        "customer_name": "Cancel Test Customer",
+        "customer_email": "cancel@example.com",
+        "customer_phone": "(555) 987-6543",
+        "service_address": "456 Cancel St, Vancouver BC",
+        "service_date": "2025-09-29",
+        "service_time": "2:00 PM",
+        "selected_areas": ["bedroom"],
+        "selected_sizes": {"bedroom": "small"},
+        "duration": 0.75,
+        "estimated_cost": 45,
+        "notes": "Test booking for cancellation"
+    }
+    
+    try:
+        # Create booking first
+        create_response = requests.post(url, json=payload, timeout=30)
+        if create_response.status_code != 200:
+            print(f"❌ SETUP FAIL: Could not create booking for cancellation test")
+            return False
+        
+        create_data = create_response.json()
+        booking_id = create_data.get("booking_id")
+        
+        if not booking_id:
+            print(f"❌ SETUP FAIL: No booking_id returned from booking creation")
+            return False
+        
+        print(f"✅ SETUP: Created booking {booking_id} for cancellation test")
+        
+        # Now test cancellation
+        cancel_url = f"{BACKEND_URL}/admin/booking-management"
+        cancel_payload = {
+            "booking_id": booking_id,
+            "action": "cancel",
+            "admin_notes": "Unable to fulfill service request"
+        }
+        
+        print(f"PUT {cancel_url}")
+        print(f"Payload: {json.dumps(cancel_payload, indent=2)}")
+        
+        response = requests.put(cancel_url, json=cancel_payload, timeout=30)
+        response_data = print_response(response, "Admin Booking Cancellation")
+        
+        if response.status_code == 200 and response_data:
+            # Verify response structure
+            required_fields = ["success", "booking_id", "new_status", "message"]
+            missing_fields = [field for field in required_fields if field not in response_data]
+            
+            if missing_fields:
+                print(f"❌ FAIL: Missing required fields: {missing_fields}")
+                return False
+            
+            if response_data.get("success") == True:
+                new_status = response_data.get("new_status")
+                message = response_data.get("message", "")
+                
+                print(f"✅ SUCCESS: Admin booking cancellation successful")
+                
+                # Check if status changed to "cancelled"
+                if new_status == "cancelled":
+                    print(f"✅ SUCCESS: Status changed to 'cancelled'")
+                else:
+                    print(f"❌ FAIL: Expected 'cancelled' status, got: {new_status}")
+                    return False
+                
+                # Check if cancellation email is mentioned
+                if "email" in message.lower() and "sent" in message.lower():
+                    print(f"✅ SUCCESS: Cancellation email sending mentioned: {message}")
+                else:
+                    print(f"⚠️  WARNING: Cancellation email not explicitly mentioned: {message}")
+                
+                # Verify time slot was unblocked by checking available slots
+                slots_url = f"{BACKEND_URL}/available-slots/2025-09-29"
+                slots_response = requests.get(slots_url, timeout=30)
+                if slots_response.status_code == 200:
+                    slots_data = slots_response.json()
+                    available_slots = slots_data.get("available_slots", [])
+                    
+                    if "2:00 PM" in available_slots:
+                        print(f"✅ SUCCESS: Time slot '2:00 PM' unblocked after cancellation")
+                    else:
+                        print(f"❌ FAIL: Time slot '2:00 PM' still blocked after cancellation")
+                        return False
+                else:
+                    print(f"⚠️  WARNING: Could not verify time slot unblocking")
+                
+                return True
+            else:
+                print(f"❌ FAIL: success=false, message: {response_data.get('message')}")
+                return False
+        else:
+            print(f"❌ FAIL: Invalid response or status code")
+            return False
+            
+    except Exception as e:
+        print(f"❌ ERROR: {str(e)}")
+        return False
+
+def test_enhanced_bookings_list():
+    """Test GET /api/bookings with status filtering"""
+    print_test_header("Enhanced Bookings List with Status Filtering")
+    
+    try:
+        # Test 1: Get all bookings
+        print(f"\n--- Test 1: Get All Bookings ---")
+        all_url = f"{BACKEND_URL}/bookings"
+        print(f"GET {all_url}")
+        
+        all_response = requests.get(all_url, timeout=30)
+        all_data = print_response(all_response, "Get All Bookings")
+        
+        if all_response.status_code != 200 or not all_data:
+            print(f"❌ FAIL: Could not get all bookings")
+            return False
+        
+        # Verify response structure
+        required_fields = ["success", "bookings", "total"]
+        missing_fields = [field for field in required_fields if field not in all_data]
+        
+        if missing_fields:
+            print(f"❌ FAIL: Missing required fields in all bookings: {missing_fields}")
+            return False
+        
+        total_bookings = all_data.get("total", 0)
+        print(f"✅ SUCCESS: Retrieved all bookings (total: {total_bookings})")
+        
+        # Test 2: Get pending bookings only
+        print(f"\n--- Test 2: Get Pending Bookings Only ---")
+        pending_url = f"{BACKEND_URL}/bookings?status=pending"
+        print(f"GET {pending_url}")
+        
+        pending_response = requests.get(pending_url, timeout=30)
+        pending_data = print_response(pending_response, "Get Pending Bookings")
+        
+        if pending_response.status_code != 200 or not pending_data:
+            print(f"❌ FAIL: Could not get pending bookings")
+            return False
+        
+        pending_bookings = pending_data.get("bookings", [])
+        pending_total = pending_data.get("total", 0)
+        
+        # Verify all returned bookings have "pending" status
+        all_pending = True
+        for booking in pending_bookings:
+            if booking.get("status") != "pending":
+                all_pending = False
+                print(f"❌ FAIL: Non-pending booking found in pending filter: {booking.get('status')}")
+                break
+        
+        if all_pending:
+            print(f"✅ SUCCESS: All filtered bookings have 'pending' status (total: {pending_total})")
+        else:
+            return False
+        
+        # Test 3: Get confirmed bookings only
+        print(f"\n--- Test 3: Get Confirmed Bookings Only ---")
+        confirmed_url = f"{BACKEND_URL}/bookings?status=confirmed"
+        print(f"GET {confirmed_url}")
+        
+        confirmed_response = requests.get(confirmed_url, timeout=30)
+        confirmed_data = print_response(confirmed_response, "Get Confirmed Bookings")
+        
+        if confirmed_response.status_code != 200 or not confirmed_data:
+            print(f"❌ FAIL: Could not get confirmed bookings")
+            return False
+        
+        confirmed_bookings = confirmed_data.get("bookings", [])
+        confirmed_total = confirmed_data.get("total", 0)
+        
+        # Verify all returned bookings have "confirmed" status
+        all_confirmed = True
+        for booking in confirmed_bookings:
+            if booking.get("status") != "confirmed":
+                all_confirmed = False
+                print(f"❌ FAIL: Non-confirmed booking found in confirmed filter: {booking.get('status')}")
+                break
+        
+        if all_confirmed:
+            print(f"✅ SUCCESS: All filtered bookings have 'confirmed' status (total: {confirmed_total})")
+        else:
+            return False
+        
+        # Test 4: Get cancelled bookings only
+        print(f"\n--- Test 4: Get Cancelled Bookings Only ---")
+        cancelled_url = f"{BACKEND_URL}/bookings?status=cancelled"
+        print(f"GET {cancelled_url}")
+        
+        cancelled_response = requests.get(cancelled_url, timeout=30)
+        cancelled_data = print_response(cancelled_response, "Get Cancelled Bookings")
+        
+        if cancelled_response.status_code != 200 or not cancelled_data:
+            print(f"❌ FAIL: Could not get cancelled bookings")
+            return False
+        
+        cancelled_bookings = cancelled_data.get("bookings", [])
+        cancelled_total = cancelled_data.get("total", 0)
+        
+        # Verify all returned bookings have "cancelled" status
+        all_cancelled = True
+        for booking in cancelled_bookings:
+            if booking.get("status") != "cancelled":
+                all_cancelled = False
+                print(f"❌ FAIL: Non-cancelled booking found in cancelled filter: {booking.get('status')}")
+                break
+        
+        if all_cancelled:
+            print(f"✅ SUCCESS: All filtered bookings have 'cancelled' status (total: {cancelled_total})")
+        else:
+            return False
+        
+        print(f"\n✅ SUMMARY: Enhanced bookings list with status filtering working correctly")
+        print(f"   - Total bookings: {total_bookings}")
+        print(f"   - Pending: {pending_total}")
+        print(f"   - Confirmed: {confirmed_total}")
+        print(f"   - Cancelled: {cancelled_total}")
+        
+        return True
+        
     except Exception as e:
         print(f"❌ ERROR: {str(e)}")
         return False
