@@ -337,6 +337,11 @@ const AdminAvailability = () => {
     setIsAuthenticated(false);
   };
 
+  // Show login form if not authenticated
+  if (!isAuthenticated) {
+    return <AdminLogin onLogin={handleLogin} />;
+  }
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 to-yellow-100 py-12 px-4">
       <div className="max-w-7xl mx-auto">
@@ -345,6 +350,15 @@ const AdminAvailability = () => {
           <div className="flex items-center justify-center gap-3 mb-4">
             <Shield className="h-8 w-8 text-amber-600" />
             <h1 className="text-4xl font-bold text-gray-900">Admin Dashboard</h1>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={handleLogout}
+              className="ml-4 border-red-300 text-red-600 hover:bg-red-50"
+            >
+              <LogOut className="h-4 w-4 mr-2" />
+              Logout
+            </Button>
           </div>
           <p className="text-xl text-gray-600">Manage availability and services for HomeBuddy Services</p>
         </div>
