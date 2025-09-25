@@ -139,7 +139,7 @@ def send_customer_confirmation_email(customer_email: str, booking_data: Dict[str
                         <p><strong>Booking ID:</strong> {booking_data.get('booking_id')}</p>
                     </div>
                     
-                    <p>Our professional team will arrive at the scheduled time. If you have any questions or need to reschedule, please contact us at support@myhomebuddy.ca or call (555) 123-4567.</p>
+                    <p>Our professional team will arrive at the scheduled time. If you have any questions or need to reschedule, please contact us at support@myhomebuddy.ca or call (778) 710-4574.</p>
                     
                     <p>Thank you for your business!</p>
                     
