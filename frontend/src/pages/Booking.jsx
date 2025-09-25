@@ -470,6 +470,45 @@ export default function Booking() {
                       />
                     </div>
 
+                    {/* Terms and Conditions */}
+                    <div className="flex items-start space-x-3 p-4 bg-amber-50 rounded-lg border border-amber-200">
+                      <Checkbox
+                        id="terms"
+                        checked={termsAccepted}
+                        onCheckedChange={setTermsAccepted}
+                        className="mt-1"
+                      />
+                      <div className="flex flex-col space-y-1">
+                        <Label 
+                          htmlFor="terms" 
+                          className="text-sm font-medium text-gray-900 cursor-pointer"
+                        >
+                          I accept the Terms and Conditions *
+                        </Label>
+                        <p className="text-xs text-gray-600">
+                          By checking this box, you agree to our{' '}
+                          <a 
+                            href="/terms" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-amber-600 hover:text-amber-700 underline font-medium"
+                          >
+                            Terms and Conditions
+                          </a>
+                          {' '}and{' '}
+                          <a 
+                            href="/privacy" 
+                            target="_blank" 
+                            rel="noopener noreferrer"
+                            className="text-amber-600 hover:text-amber-700 underline font-medium"
+                          >
+                            Privacy Policy
+                          </a>
+                          .
+                        </p>
+                      </div>
+                    </div>
+
                     <Button 
                       type="submit" 
                       className="w-full bg-amber-600 hover:bg-amber-700 text-white h-12 text-lg font-semibold"
