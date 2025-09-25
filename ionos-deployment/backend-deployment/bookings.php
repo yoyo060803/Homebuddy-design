@@ -75,10 +75,35 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             }
         }
         
+        // Send confirmation emails
+        include_once 'send-emails.php';
+        $emailResults = sendBookingEmails([
+            'booking_id' => $booking_id,
+            'service' => $input['service'] ?? '',
+            'customer_name' => $input['customer_name'] ?? '',
+            'customer_email' => $input['customer_email'] ?? '',
+            'customer_phone' => $input['customer_phone'] ?? '',
+            'service_address' => $input['service_address'] ?? '',
+            'service_date' => $input['service_date'] ?? '',
+            'service_time' => $input['service_time'] ?? '',
+            'duration' => $input['duration'] ?? 1.0,
+            'estimated_cost' => $input['estimated_cost'] ?? 0,
+            'notes' => $input['notes'] ?? ''
+        ]);
+        
+        $emailStatus = '';
+        if ($emailResults['customer']['success'] && $emailResults['admin']['success']) {
+            $emailStatus = ' Confirmation emails sent successfully.';
+        } elseif ($emailResults['customer']['success'] || $emailResults['admin']['success']) {
+            $emailStatus = ' Some confirmation emails sent.';
+        } else {
+            $emailStatus = ' Booking confirmed but email sending failed.';
+        }
+        
         echo json_encode([
             'booking_id' => $booking_id,
             'status' => 'confirmed',
-            'message' => 'Booking confirmed successfully!'
+            'message' => 'Booking confirmed successfully!' . $emailStatus
         ]);
         
     } catch (Exception $e) {
