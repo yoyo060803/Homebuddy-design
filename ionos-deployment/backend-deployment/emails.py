@@ -11,7 +11,7 @@ class EmailDeliveryError(Exception):
 
 def send_booking_confirmation_email(booking_data: Dict[str, Any]):
     """
-    Send booking confirmation email to support@myhomebuddy.ca
+    Send booking confirmation email to arnav@myhomebuddy.ca
     
     Args:
         booking_data: Dictionary containing booking information
@@ -84,8 +84,8 @@ def send_booking_confirmation_email(booking_data: Dict[str, Any]):
         
         # Send the email
         message = Mail(
-            from_email='noreply@myhomebuddy.ca',  # This should be a verified sender
-            to_emails='support@myhomebuddy.ca',
+            from_email='no.reply@myhomebuddy.ca',  # Updated sender address
+            to_emails='arnav@myhomebuddy.ca',  # Admin receives at arnav@myhomebuddy.ca
             subject=subject,
             html_content=html_content
         )
@@ -139,7 +139,7 @@ def send_customer_confirmation_email(customer_email: str, booking_data: Dict[str
                         <p><strong>Booking ID:</strong> {booking_data.get('booking_id')}</p>
                     </div>
                     
-                    <p>Our professional team will arrive at the scheduled time. If you have any questions or need to reschedule, please contact us at support@myhomebuddy.ca or call (555) 123-4567.</p>
+                    <p>Our professional team will arrive at the scheduled time. If you have any questions or need to reschedule, please contact us at support@myhomebuddy.ca or call (778) 710-4574.</p>
                     
                     <p>Thank you for your business!</p>
                     
@@ -150,7 +150,7 @@ def send_customer_confirmation_email(customer_email: str, booking_data: Dict[str
         """
         
         message = Mail(
-            from_email='noreply@myhomebuddy.ca',
+            from_email='no.reply@myhomebuddy.ca',  # Updated sender address
             to_emails=customer_email,
             subject=subject,
             html_content=html_content
