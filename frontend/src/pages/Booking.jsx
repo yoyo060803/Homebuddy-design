@@ -68,7 +68,7 @@ export default function Booking() {
   };
 
   const getSelectedServiceData = () => {
-    return mockData.services.find(service => service.name === selectedService);
+    return services.find(service => service.name === selectedService);
   };
 
   const handleServiceChange = (serviceName) => {
