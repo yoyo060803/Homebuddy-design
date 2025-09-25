@@ -14,6 +14,7 @@ import AdminAvailability from "./pages/AdminAvailability";
 import Privacy from "./pages/Privacy";
 import Terms from "./pages/Terms";
 import About from "./pages/About";
+import Careers from "./pages/Careers";
 
 function App() {
   return (
