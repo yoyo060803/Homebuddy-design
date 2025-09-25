@@ -87,6 +87,59 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 ]);
                 break;
                 
+            case 'block_date':
+                // Block entire date - block all default time slots
+                $date = $input['date'] ?? '';
+                if (!$date) {
+                    http_response_code(400);
+                    echo json_encode(['error' => 'Date is required']);
+                    exit();
+                }
+                
+                $default_slots = [
+                    '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', 
+                    '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'
+                ];
+                
+                // Check if date already has blocked slots
+                $stmt = $pdo->prepare("SELECT slots FROM blocked_slots WHERE date = ?");
+                $stmt->execute([$date]);
+                $result = $stmt->fetch(PDO::FETCH_ASSOC);
+                
+                if ($result) {
+                    // Update with all slots
+                    $stmt = $pdo->prepare("UPDATE blocked_slots SET slots = ?, updated_at = CURRENT_TIMESTAMP WHERE date = ?");
+                    $stmt->execute([json_encode($default_slots), $date]);
+                } else {
+                    // Insert new record with all slots
+                    $stmt = $pdo->prepare("INSERT INTO blocked_slots (date, slots) VALUES (?, ?)");
+                    $stmt->execute([$date, json_encode($default_slots)]);
+                }
+                
+                echo json_encode([
+                    'success' => true,
+                    'message' => "Successfully blocked entire date $date"
+                ]);
+                break;
+                
+            case 'unblock_date':
+                // Unblock entire date - remove all blocked slots for this date
+                $date = $input['date'] ?? '';
+                if (!$date) {
+                    http_response_code(400);
+                    echo json_encode(['error' => 'Date is required']);
+                    exit();
+                }
+                
+                $stmt = $pdo->prepare("DELETE FROM blocked_slots WHERE date = ?");
+                $stmt->execute([$date]);
+                
+                echo json_encode([
+                    'success' => true,
+                    'message' => "Successfully unblocked entire date $date"
+                ]);
+                break;
+                
             case 'save_availability':
                 // This could be used to save overall availability changes
                 echo json_encode([
