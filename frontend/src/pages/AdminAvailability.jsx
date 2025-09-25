@@ -321,19 +321,19 @@ const AdminAvailability = () => {
 
           <TabsContent value="availability">{/* Availability Management Content */}
 
-        {/* Message Alert */}
-        {message.content && (
-          <Alert className={`mb-6 ${message.type === 'success' ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`}>
-            {message.type === 'success' ? (
-              <CheckCircle className="h-4 w-4 text-green-600" />
-            ) : (
-              <XCircle className="h-4 w-4 text-red-600" />
-            )}
-            <AlertDescription className={message.type === 'success' ? 'text-green-700' : 'text-red-700'}>
-              {message.content}
-            </AlertDescription>
-          </Alert>
-        )}
+          {/* Message Alert */}
+          {message.content && (
+            <Alert className={`mb-6 ${message.type === 'success' ? 'border-green-500 bg-green-50' : 'border-red-500 bg-red-50'}`}>
+              {message.type === 'success' ? (
+                <CheckCircle className="h-4 w-4 text-green-600" />
+              ) : (
+                <XCircle className="h-4 w-4 text-red-600" />
+              )}
+              <AlertDescription className={message.type === 'success' ? 'text-green-700' : 'text-red-700'}>
+                {message.content}
+              </AlertDescription>
+            </Alert>
+          )}
 
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Calendar Section */}
