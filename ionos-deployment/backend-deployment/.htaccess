@@ -1,0 +1,26 @@
+# HomeBuddy Services Backend - IONOS Shared Hosting
+# URL rewriting for API endpoints
+
+RewriteEngine On
+
+# Enable CORS for all requests
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+# Handle OPTIONS requests for CORS preflight
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ app.py [L]
+
+# Route all API requests to app.py
+RewriteRule ^api/(.*)$ app.py [L,E=PATH_INFO:/api/$1]
+
+# Set environment variables for MySQL (replace with your actual values)
+SetEnv MYSQL_HOST "your_mysql_host"
+SetEnv MYSQL_USER "your_mysql_username"  
+SetEnv MYSQL_PASSWORD "your_mysql_password"
+SetEnv MYSQL_DATABASE "homebuddy_services"
+
+# Enable Python CGI
+Options +ExecCGI
+AddHandler cgi-script .py
