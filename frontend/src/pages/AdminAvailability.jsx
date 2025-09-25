@@ -819,10 +819,10 @@ const AdminAvailability = () => {
                       </div>
                     )}
 
-                    {/* Area Pricing for House Cleaning */}
-                    {service.name === "House Cleaning" && service.areas && (
+                    {/* Area Pricing for Services with Areas */}
+                    {service.areas && Array.isArray(service.areas) && service.areas.length > 0 && (
                       <div className="mt-6">
-                        <h4 className="font-semibold text-gray-900 mb-4">Area Pricing</h4>
+                        <h4 className="font-semibold text-gray-900 mb-4">Area/Size Pricing ({service.name})</h4>
                         <div className="space-y-4">
                           {service.areas.map((area) => (
                             <div key={area.id} className="border rounded-lg p-4">
