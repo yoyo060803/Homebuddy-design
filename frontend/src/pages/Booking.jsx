@@ -323,7 +323,7 @@ export default function Booking() {
                           <SelectValue placeholder="Choose a service" />
                         </SelectTrigger>
                         <SelectContent>
-                          {mockData.services.map((service) => (
+                          {services.map((service) => (
                             <SelectItem key={service.id} value={service.name}>
                               <div className="flex justify-between items-center w-full">
                                 <span>{service.name}</span>
