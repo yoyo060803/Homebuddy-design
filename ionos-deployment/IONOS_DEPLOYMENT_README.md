@@ -112,10 +112,24 @@ If you need help with any step, please refer to:
 - Railway/Heroku documentation for backend deployment
 - Contact support if you encounter issues
 
+## 🔐 Admin Access Information:
+
+**Admin Dashboard URL:** `https://yourdomain.com/admin`
+
+**Admin Credentials:**
+- **Username:** AGHA11 (case sensitive)
+- **Password:** tPTT05b4ne*}=re^*3Rb
+
+**Email Configuration:**
+- Customer confirmations sent from: no.reply@myhomebuddy.ca
+- Admin notifications sent to: arnav@myhomebuddy.ca
+- Contact email: support@myhomebuddy.ca
+
 ## 🚀 Post-Deployment Checklist:
 
 - [ ] Frontend loads correctly at your IONOS domain
-- [ ] Backend API is accessible and responding
+- [ ] Backend API is accessible and responding  
+- [ ] Admin login works with provided credentials
 - [ ] Booking system works end-to-end
-- [ ] Email notifications are being sent
+- [ ] Email notifications are being sent to correct addresses
 - [ ] All features tested in production environment
