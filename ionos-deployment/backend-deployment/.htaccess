@@ -18,7 +18,7 @@ RewriteRule ^api/(.*)$ app.py [L,E=PATH_INFO:/api/$1]
 # Set environment variables for MySQL (your actual IONOS values)
 SetEnv MYSQL_HOST "db5018683582.hosting-data.io"
 SetEnv MYSQL_USER "dbs14795576"
-SetEnv MYSQL_PASSWORD "your_mysql_password_here"
+SetEnv MYSQL_PASSWORD "Iam@beast06"
 SetEnv MYSQL_DATABASE "dbs14795576"
 
 # Enable Python CGI
