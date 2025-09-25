@@ -8,6 +8,8 @@
 4. **`available-slots.php`** ✅ - Updated $database to 'dbs14799011'
 5. **`admin-services.php`** ✅ - Updated $database to 'dbs14799011'
 6. **`admin-blocked-slots.php`** ✅ - Updated $database to 'dbs14799011'
+7. **`admin-time-management.php`** ✅ - Updated $database to 'dbs14799011'
+8. **`admin-block-slot.php`** ✅ - Updated $database to 'dbs14799011'
 
 ## ⚪ Files That DON'T Need Database Updates:
 
