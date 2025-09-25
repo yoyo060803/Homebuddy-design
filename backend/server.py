@@ -98,6 +98,18 @@ class ServiceManagementResponse(BaseModel):
     message: str
     services: Optional[List[Dict[str, Any]]] = None
 
+# Admin Booking Management Models
+class BookingManagementRequest(BaseModel):
+    booking_id: str
+    action: str  # 'confirm' or 'cancel'
+    admin_notes: Optional[str] = ""
+
+class BookingManagementResponse(BaseModel):
+    success: bool
+    booking_id: str
+    new_status: str
+    message: str
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
