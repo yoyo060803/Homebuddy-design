@@ -188,7 +188,7 @@ SetEnv SENDGRID_API_KEY "SG.oOJYqoo..."
 
 - [ ] Database tables created with sample data
 - [ ] All backend files uploaded to `api/` folder
-- [ ] All frontend files uploaded to root folder
+- [ ] Frontend files uploaded: index.html, static/css/, static/js/, asset-manifest.json
 - [ ] Homepage loads and shows "Quality Guaranteed"
 - [ ] Instagram link in footer works
 - [ ] Careers page accessible and functional
