@@ -230,9 +230,9 @@ export default function Home() {
               <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto">
                 <Shield className="w-8 h-8 text-blue-600" />
               </div>
-              <h3 className="text-xl font-semibold text-gray-900">Fully Insured</h3>
+              <h3 className="text-xl font-semibold text-gray-900">Quality Guaranteed</h3>
               <p className="text-gray-600">
-                Complete insurance coverage and bonded professionals for your peace of mind.
+                100% satisfaction guarantee with quality workmanship and attention to detail in every service.
               </p>
             </div>
 
