@@ -11,6 +11,7 @@ import { CalendarIcon, Clock, Shield, CheckCircle, XCircle, Loader2, DollarSign,
 import { mockData } from '../data/mock';
 
 const AdminAvailability = () => {
+  // Availability Management State
   const [selectedDate, setSelectedDate] = useState(new Date());
   const [blockedSlots, setBlockedSlots] = useState([]);
   const [availableSlots, setAvailableSlots] = useState([]);
@@ -19,6 +20,12 @@ const AdminAvailability = () => {
   const [actionLoading, setActionLoading] = useState(false);
   const [message, setMessage] = useState({ type: '', content: '' });
   const [allBlockedSlots, setAllBlockedSlots] = useState([]);
+
+  // Service Management State
+  const [services, setServices] = useState(mockData.services);
+  const [editingService, setEditingService] = useState(null);
+  const [editingArea, setEditingArea] = useState(null);
+  const [serviceLoading, setServiceLoading] = useState(false);
 
   const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
