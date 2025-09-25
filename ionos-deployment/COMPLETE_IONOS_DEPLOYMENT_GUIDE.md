@@ -89,15 +89,13 @@ yarn build
 
 ### Frontend Files Structure:
 ```
-public_html/
-├── index.html              (Main HTML file)
-├── static/                 (CSS, JS, and other assets)
-│   ├── css/
-│   ├── js/ 
-│   └── media/
-├── manifest.json
-├── robots.txt
-└── api/                    (Backend files from Phase 2)
+Your Domain Root (public_html or www)
+├── index.html                    ← Frontend main file
+├── static/                       ← Frontend assets (CSS, JS)
+│   ├── css/                     ← Compiled CSS files
+│   └── js/                      ← Compiled JS files
+├── asset-manifest.json          ← Build manifest
+└── api/                          ← Backend folder
 ```
 
 ### Step 3: Configure Frontend API URL
