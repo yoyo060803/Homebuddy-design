@@ -20,8 +20,11 @@ const AdminLogin = ({ onLogin }) => {
     setLoading(true);
     setError('');
 
-    // Check credentials
-    if (credentials.username === 'AGHA11' && credentials.password === 'tPTT05b4ne*}=re^*3Rb') {
+    // Check credentials using environment variables
+    const adminUsername = process.env.REACT_APP_ADMIN_USERNAME;
+    const adminPassword = process.env.REACT_APP_ADMIN_PASSWORD;
+    
+    if (credentials.username === adminUsername && credentials.password === adminPassword) {
       // Store authentication in localStorage
       localStorage.setItem('adminAuthenticated', 'true');
       localStorage.setItem('adminLoginTime', new Date().getTime());
