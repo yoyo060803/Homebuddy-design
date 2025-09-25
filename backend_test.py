@@ -457,20 +457,121 @@ def test_update_area_price():
         print(f"❌ ERROR: {str(e)}")
         return False
 
+def test_booking_creation_with_email():
+    """Test POST /api/bookings - Create booking with email notifications"""
+    print_test_header("Booking Creation with Email Notifications")
+    
+    url = f"{BACKEND_URL}/bookings"
+    payload = {
+        "service": "House Cleaning",
+        "customer_name": "Test Customer",
+        "customer_email": "test@example.com",
+        "customer_phone": "778-710-4574",
+        "service_address": "123 Test Street, Vancouver, BC",
+        "service_date": "2025-09-26",
+        "service_time": "10:00 AM",
+        "selected_areas": ["living-room"],
+        "selected_sizes": {"living-room": "medium"},
+        "duration": 1.0,
+        "estimated_cost": 60,
+        "notes": "Test booking for email configuration"
+    }
+    
+    print(f"POST {url}")
+    print(f"Payload: {json.dumps(payload, indent=2)}")
+    
+    try:
+        response = requests.post(url, json=payload, timeout=30)
+        response_data = print_response(response, "Booking Creation")
+        
+        if response.status_code == 200 and response_data:
+            # Verify response structure matches BookingResponse model
+            required_fields = ["booking_id", "status", "message"]
+            missing_fields = [field for field in required_fields if field not in response_data]
+            
+            if missing_fields:
+                print(f"❌ FAIL: Missing required fields: {missing_fields}")
+                return False
+            
+            if response_data.get("status") == "confirmed":
+                booking_id = response_data.get("booking_id")
+                message = response_data.get("message", "")
+                
+                print(f"✅ SUCCESS: Booking created successfully")
+                print(f"✅ Booking ID: {booking_id}")
+                print(f"✅ Status: {response_data.get('status')}")
+                
+                # Check if email notification is mentioned in the response
+                if "email" in message.lower():
+                    print(f"✅ SUCCESS: Email notification confirmed in response message")
+                    print(f"✅ Message: {message}")
+                else:
+                    print(f"⚠️  WARNING: Email notification not explicitly mentioned in response")
+                    print(f"Message: {message}")
+                
+                # Verify booking was saved by trying to retrieve it
+                get_bookings_url = f"{BACKEND_URL}/bookings"
+                try:
+                    get_response = requests.get(get_bookings_url, timeout=30)
+                    if get_response.status_code == 200:
+                        bookings = get_response.json()
+                        booking_found = False
+                        for booking in bookings:
+                            if booking.get("booking_id") == booking_id:
+                                booking_found = True
+                                print(f"✅ VERIFIED: Booking saved to database")
+                                
+                                # Verify email configuration details
+                                if booking.get("customer_email") == "test@example.com":
+                                    print(f"✅ VERIFIED: Customer email correctly stored")
+                                
+                                if booking.get("service") == "House Cleaning":
+                                    print(f"✅ VERIFIED: Service type correctly stored")
+                                
+                                if booking.get("selected_areas") == ["living-room"]:
+                                    print(f"✅ VERIFIED: Selected areas correctly stored")
+                                
+                                break
+                        
+                        if not booking_found:
+                            print(f"❌ FAIL: Booking not found in database")
+                            return False
+                    else:
+                        print(f"⚠️  WARNING: Could not verify booking in database (status: {get_response.status_code})")
+                except Exception as e:
+                    print(f"⚠️  WARNING: Could not verify booking in database: {str(e)}")
+                
+                return True
+            else:
+                print(f"❌ FAIL: Booking status is not 'confirmed': {response_data.get('status')}")
+                print(f"Message: {response_data.get('message')}")
+                return False
+        else:
+            print(f"❌ FAIL: Invalid response or status code")
+            return False
+            
+    except Exception as e:
+        print(f"❌ ERROR: {str(e)}")
+        return False
+
 def run_all_tests():
-    """Run all admin API tests"""
-    print(f"🚀 Starting Admin API Tests")
+    """Run all backend API tests including booking creation"""
+    print(f"🚀 Starting Backend API Tests")
     print(f"Backend URL: {BACKEND_URL}")
     
     test_results = []
     
-    # Service Management API Tests (NEW)
+    # Booking System Tests (NEW - HIGH PRIORITY)
+    print(f"\n📋 BOOKING SYSTEM TESTS")
+    test_results.append(("Booking Creation with Email Notifications", test_booking_creation_with_email()))
+    
+    # Service Management API Tests
     print(f"\n🔧 SERVICE MANAGEMENT API TESTS")
     test_results.append(("Get All Services API", test_get_all_services()))
     test_results.append(("Update Service API", test_update_service()))
     test_results.append(("Update Area Price API", test_update_area_price()))
     
-    # Availability Management API Tests (EXISTING)
+    # Availability Management API Tests
     print(f"\n📅 AVAILABILITY MANAGEMENT API TESTS")
     test_results.append(("Block Time Slot API", test_block_time_slot()))
     test_results.append(("Get Blocked Slots for Date", test_get_blocked_slots_for_date()))
