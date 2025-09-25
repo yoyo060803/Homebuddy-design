@@ -376,8 +376,152 @@ const AdminAvailability = () => {
   useEffect(() => {
     if (isAuthenticated) {
       fetchServices();
+      fetchCustomTimeSlots();
     }
   }, [isAuthenticated]);
+
+  // Time Management Functions
+  const fetchCustomTimeSlots = async () => {
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php?action=get_time_slots`);
+      const data = await response.json();
+      if (data.success) {
+        setCustomTimeSlots(data.time_slots);
+        setAllDefaultSlots(data.time_slots);
+      }
+    } catch (error) {
+      console.error('Error fetching time slots:', error);
+    }
+  };
+
+  const blockEntireDate = async (date) => {
+    if (!window.confirm(`Block entire date ${date}? This will block all time slots.`)) return;
+    
+    setActionLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'block_date', date })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        showMessage('success', data.message);
+        fetchBlockedSlotsForDate(date);
+        fetchAllBlockedSlots();
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      showMessage('error', 'Failed to block date');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const unblockEntireDate = async (date) => {
+    if (!window.confirm(`Unblock entire date ${date}? This will unblock all time slots.`)) return;
+    
+    setActionLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'unblock_date', date })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        showMessage('success', data.message);
+        fetchBlockedSlotsForDate(date);
+        fetchAllBlockedSlots();
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      showMessage('error', 'Failed to unblock date');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const addCustomTimeSlot = async () => {
+    if (!newTimeSlot.trim()) return;
+    
+    setActionLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'add_time_slot', time: newTimeSlot })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        showMessage('success', data.message);
+        setCustomTimeSlots(data.time_slots);
+        setAllDefaultSlots(data.time_slots);
+        setNewTimeSlot('');
+        fetchBlockedSlotsForDate(formatDate(selectedDate));
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      showMessage('error', 'Failed to add time slot');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const removeCustomTimeSlot = async (timeSlot) => {
+    if (!window.confirm(`Remove "${timeSlot}" from available time slots?`)) return;
+    
+    setActionLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'remove_time_slot', time: timeSlot })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        showMessage('success', data.message);
+        setCustomTimeSlots(data.time_slots);
+        setAllDefaultSlots(data.time_slots);
+        fetchBlockedSlotsForDate(formatDate(selectedDate));
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      showMessage('error', 'Failed to remove time slot');
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const saveAvailabilityChanges = async () => {
+    setActionLoading(true);
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'save_availability' })
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        showMessage('success', 'All availability changes have been saved and applied to the website immediately!');
+      } else {
+        showMessage('error', data.message);
+      }
+    } catch (error) {
+      showMessage('error', 'Failed to save changes');
+    } finally {
+      setActionLoading(false);
+    }
+  };
 
   const handleLogin = (authStatus) => {
     setIsAuthenticated(authStatus);
