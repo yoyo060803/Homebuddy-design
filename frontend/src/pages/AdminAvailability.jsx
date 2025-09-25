@@ -92,7 +92,7 @@ const AdminAvailability = () => {
   const blockTimeSlot = async (time) => {
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin/block-slot`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-block-slot.php`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
