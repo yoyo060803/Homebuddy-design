@@ -664,7 +664,7 @@ const AdminAvailability = () => {
         </div>
 
         <Tabs defaultValue="availability" className="w-full">
-          <TabsList className="grid w-full grid-cols-2 mb-8">
+          <TabsList className="grid w-full grid-cols-3 mb-8">
             <TabsTrigger value="availability" className="flex items-center gap-2">
               <CalendarIcon className="h-4 w-4" />
               Availability Management
@@ -672,6 +672,15 @@ const AdminAvailability = () => {
             <TabsTrigger value="services" className="flex items-center gap-2">
               <DollarSign className="h-4 w-4" />
               Service & Pricing Management
+            </TabsTrigger>
+            <TabsTrigger value="bookings" className="flex items-center gap-2">
+              <CheckCircle className="h-4 w-4" />
+              Booking Management
+              {pendingBookings.length > 0 && (
+                <Badge variant="destructive" className="ml-1 px-1 py-0 text-xs">
+                  {pendingBookings.length}
+                </Badge>
+              )}
             </TabsTrigger>
           </TabsList>
 
