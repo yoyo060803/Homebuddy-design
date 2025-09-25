@@ -9,11 +9,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
     exit();
 }
 
-// Database configuration - Updated credentials
+// Database configuration - UPDATED WITH CORRECT DATABASE
 $host = 'db5018688874.hosting-data.io';
 $username = 'dbu5179208';
 $password = 'Iam@best06';
-$database = 'dbs14795576';
+$database = 'dbs14799011';
 
 // Default available time slots
 $default_slots = [
