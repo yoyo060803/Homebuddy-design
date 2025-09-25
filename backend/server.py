@@ -507,8 +507,13 @@ async def update_area_price(area_update: AreaPriceUpdate):
                 services=[]
             )
         
-        # Get updated services
+        # Get updated services and convert ObjectId to string
         services = await db.services.find().to_list(1000)
+        
+        # Convert ObjectId to string for JSON serialization
+        for service in services:
+            if "_id" in service:
+                service["_id"] = str(service["_id"])
         
         return ServiceManagementResponse(
             success=True,
