@@ -1,7 +1,7 @@
 -- HomeBuddy Services Database Setup
 -- Execute these SQL commands in phpMyAdmin
 
-USE homebuddy_services;
+USE dbs14795576;
 
 -- 1. Bookings table
 CREATE TABLE IF NOT EXISTS `bookings` (
