@@ -11,6 +11,7 @@
 
 ### Updated Features ✅
 - ✅ "Fully Insured" replaced with "Quality Guaranteed" 
+- ✅ Phone number updated to (778) 710-4574 throughout website
 - ✅ Instagram social media link: https://instagram.com/myhomebuddy_services
 - ✅ Careers page with email contact: careers@myhomebuddy.ca
 - ✅ Pending booking approval system (no immediate emails)
