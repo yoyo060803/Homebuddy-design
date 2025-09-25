@@ -15,6 +15,8 @@ import { mockData } from '../data/mock';
 
 export default function Booking() {
   const navigate = useNavigate();
+  const [services, setServices] = useState([]);
+  const [servicesLoaded, setServicesLoaded] = useState(false);
   const [selectedService, setSelectedService] = useState('');
   const [selectedDate, setSelectedDate] = useState(null);
   const [availableSlots, setAvailableSlots] = useState([]);
