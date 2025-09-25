@@ -290,9 +290,8 @@ export default function Booking() {
     // Disable past dates
     if (date < today) return true;
     
-    // Check if date has available slots
-    const dateStr = date.toISOString().split('T')[0];
-    return !mockData.availableSlots[dateStr];
+    // Allow all future dates (availability will be checked when fetching time slots)
+    return false;
   };
 
   return (
