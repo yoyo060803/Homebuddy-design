@@ -220,6 +220,33 @@ async def block_time_slot(date: str, time: str):
     except Exception as e:
         logging.error(f"Error blocking time slot: {str(e)}")
 
+async def unblock_time_slot(date: str, time: str):
+    """
+    Unblock a time slot for a specific date
+    """
+    try:
+        # Find existing blocked slots for the date
+        existing_slots = await db.blocked_slots.find_one({"date": date})
+        
+        if existing_slots and time in existing_slots["slots"]:
+            # Remove time from blocked slots
+            updated_slots = [slot for slot in existing_slots["slots"] if slot != time]
+            
+            if updated_slots:
+                # Update with remaining slots
+                await db.blocked_slots.update_one(
+                    {"date": date},
+                    {"$set": {"slots": updated_slots, "updated_at": datetime.utcnow()}}
+                )
+            else:
+                # Remove document if no slots left
+                await db.blocked_slots.delete_one({"date": date})
+            
+            logging.info(f"Unblocked time slot {time} on {date}")
+        
+    except Exception as e:
+        logging.error(f"Error unblocking time slot: {str(e)}")
+
 # Admin API Endpoints for Availability Management
 @api_router.post("/admin/block-slot", response_model=BlockSlotResponse)
 async def admin_block_slot(request: BlockSlotRequest):
