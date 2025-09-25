@@ -257,6 +257,10 @@ test_plan:
     - "Enhanced Booking System - Duration Selection for Other Services"
   test_all: false
   test_priority: "high_first"
+  completed_focus:
+    - "Admin Get All Services API"
+    - "Admin Update Service API" 
+    - "Admin Update Area Price API"
 
 backend:
   - task: "Admin Block Time Slot API"
