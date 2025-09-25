@@ -590,6 +590,108 @@ const AdminAvailability = () => {
           <TabsContent value="services">
             {/* Service Management Content */}
             <div className="space-y-6">
+              {/* Add New Service Button */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center justify-between">
+                    <span className="flex items-center gap-2">
+                      <Settings className="h-5 w-5 text-amber-600" />
+                      Service Management
+                    </span>
+                    <Button
+                      onClick={() => setEditingService('new')}
+                      className="bg-amber-600 hover:bg-amber-700 text-white"
+                      disabled={serviceLoading}
+                    >
+                      + Add New Service
+                    </Button>
+                  </CardTitle>
+                  <CardDescription>
+                    Manage your services, pricing, and availability options
+                  </CardDescription>
+                </CardHeader>
+              </Card>
+
+              {/* New Service Form */}
+              {editingService === 'new' && (
+                <Card>
+                  <CardHeader>
+                    <CardTitle>Create New Service</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <form onSubmit={(e) => {
+                      e.preventDefault();
+                      const formData = new FormData(e.target);
+                      const serviceData = {
+                        name: formData.get('name'),
+                        description: formData.get('description'),
+                        price: formData.get('price'),
+                        duration: formData.get('duration'),
+                        min_duration: parseFloat(formData.get('min_duration')),
+                        max_duration: parseFloat(formData.get('max_duration')),
+                        base_price: parseFloat(formData.get('base_price')),
+                        category: formData.get('category'),
+                        features: formData.get('features').split('\n').filter(f => f.trim())
+                      };
+                      createNewService(serviceData);
+                    }}>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div className="space-y-2">
+                          <Label htmlFor="name">Service Name</Label>
+                          <Input name="name" placeholder="e.g., Pool Cleaning" required />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="category">Category</Label>
+                          <Input name="category" placeholder="e.g., outdoor" required />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="price">Price Display</Label>
+                          <Input name="price" placeholder="From $80" required />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="duration">Duration Display</Label>
+                          <Input name="duration" placeholder="1-3 hours" required />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="min_duration">Min Duration (hours)</Label>
+                          <Input name="min_duration" type="number" step="0.25" placeholder="1.0" required />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="max_duration">Max Duration (hours)</Label>
+                          <Input name="max_duration" type="number" step="0.25" placeholder="4.0" required />
+                        </div>
+                        <div className="space-y-2">
+                          <Label htmlFor="base_price">Base Price ($)</Label>
+                          <Input name="base_price" type="number" step="0.01" placeholder="80.00" required />
+                        </div>
+                        <div className="space-y-2 md:col-span-2">
+                          <Label htmlFor="description">Description</Label>
+                          <Input name="description" placeholder="Professional service description..." required />
+                        </div>
+                        <div className="space-y-2 md:col-span-2">
+                          <Label htmlFor="features">Features (one per line)</Label>
+                          <textarea 
+                            name="features" 
+                            className="w-full p-2 border rounded-md" 
+                            rows="3" 
+                            placeholder="Feature 1&#10;Feature 2&#10;Feature 3"
+                          ></textarea>
+                        </div>
+                      </div>
+                      <div className="flex gap-2 mt-4">
+                        <Button type="submit" disabled={serviceLoading}>
+                          {serviceLoading ? 'Creating...' : 'Create Service'}
+                        </Button>
+                        <Button type="button" variant="outline" onClick={() => setEditingService(null)}>
+                          Cancel
+                        </Button>
+                      </div>
+                    </form>
+                  </CardContent>
+                </Card>
+              )}
+
+              {/* Existing Services */}
               {services.map((service) => (
                 <Card key={service.id}>
                   <CardHeader>
@@ -598,19 +700,33 @@ const AdminAvailability = () => {
                         <CardTitle className="flex items-center gap-2">
                           <Settings className="h-5 w-5 text-amber-600" />
                           {service.name}
+                          <Badge variant="outline" className="ml-2">
+                            ID: {service.id}
+                          </Badge>
                         </CardTitle>
                         <CardDescription>{service.description}</CardDescription>
                       </div>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        onClick={() => setEditingService(service.id)}
-                        disabled={serviceLoading}
-                        className="border-amber-300 text-amber-600 hover:bg-amber-50"
-                      >
-                        <Edit3 className="h-4 w-4 mr-2" />
-                        Edit Service
-                      </Button>
+                      <div className="flex gap-2">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => setEditingService(service.id)}
+                          disabled={serviceLoading}
+                          className="border-amber-300 text-amber-600 hover:bg-amber-50"
+                        >
+                          <Edit3 className="h-4 w-4 mr-2" />
+                          Edit
+                        </Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          onClick={() => deleteService(service.id)}
+                          disabled={serviceLoading}
+                          className="border-red-300 text-red-600 hover:bg-red-50"
+                        >
+                          Delete
+                        </Button>
+                      </div>
                     </div>
                   </CardHeader>
                   <CardContent>
