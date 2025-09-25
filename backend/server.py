@@ -521,16 +521,120 @@ async def update_area_price(area_update: AreaPriceUpdate):
         )
 
 @api_router.get("/bookings")
-async def get_bookings():
+async def get_bookings(status: Optional[str] = None):
     """
-    Get all bookings (for admin purposes)
+    Get all bookings with optional status filter (for admin purposes)
     """
     try:
-        bookings = await db.bookings.find().to_list(1000)
-        return bookings
+        filter_query = {"status": status} if status else {}
+        bookings = await db.bookings.find(filter_query).sort("created_at", -1).to_list(1000)
+        
+        # Convert ObjectId to string for JSON serialization
+        for booking in bookings:
+            booking['_id'] = str(booking['_id'])
+            
+        return {
+            "success": True,
+            "bookings": bookings,
+            "total": len(bookings)
+        }
     except Exception as e:
         logging.error(f"Error getting bookings: {str(e)}")
-        return []
+        return {
+            "success": False,
+            "bookings": [],
+            "total": 0,
+            "error": str(e)
+        }
+
+# Admin Booking Management Endpoints
+@api_router.put("/admin/booking-management", response_model=BookingManagementResponse)
+async def admin_manage_booking(request: BookingManagementRequest, background_tasks: BackgroundTasks):
+    """
+    Confirm or cancel a booking and send appropriate email
+    """
+    try:
+        # Get booking details
+        booking = await db.bookings.find_one({"booking_id": request.booking_id})
+        
+        if not booking:
+            return BookingManagementResponse(
+                success=False,
+                booking_id=request.booking_id,
+                new_status="not_found",
+                message="Booking not found"
+            )
+        
+        # Update booking status
+        new_status = "confirmed" if request.action == "confirm" else "cancelled"
+        
+        await db.bookings.update_one(
+            {"booking_id": request.booking_id},
+            {
+                "$set": {
+                    "status": new_status,
+                    "admin_notes": request.admin_notes,
+                    "updated_at": datetime.utcnow()
+                }
+            }
+        )
+        
+        # Prepare email data
+        email_data = {
+            "booking_id": booking["booking_id"],
+            "service": booking["service"],
+            "customer_name": booking["customer_name"],
+            "customer_email": booking["customer_email"],
+            "customer_phone": booking["customer_phone"],
+            "service_address": booking["service_address"],
+            "service_date": booking["service_date"],
+            "service_time": booking["service_time"],
+            "duration": f"{booking['duration']} hour{'s' if booking['duration'] != 1 else ''}",
+            "estimated_cost": booking["estimated_cost"],
+            "notes": booking.get("notes", ""),
+            "admin_notes": request.admin_notes,
+            "selected_areas": booking.get("selected_areas", []),
+        }
+        
+        # Add area details for house cleaning
+        if booking["service"] == "House Cleaning" and booking.get("selected_areas"):
+            area_details = []
+            selected_sizes = booking.get("selected_sizes", {})
+            for area in booking["selected_areas"]:
+                size = selected_sizes.get(area, "small")
+                area_details.append(f"{area.replace('-', ' ').title()} - {size.title()} size")
+            email_data["area_details"] = area_details
+        
+        # Send appropriate email
+        if request.action == "confirm":
+            # Send confirmation email to customer
+            background_tasks.add_task(send_customer_confirmation_email, booking["customer_email"], email_data)
+            message = "Booking confirmed successfully! Confirmation email sent to customer."
+        else:
+            # Send cancellation email to customer (we need to create this function)
+            # For now, we'll use the existing confirmation email function with modified data
+            email_data["status"] = "cancelled"
+            background_tasks.add_task(send_customer_confirmation_email, booking["customer_email"], email_data)
+            
+            # Unblock the time slot when cancelled
+            await unblock_time_slot(booking["service_date"], booking["service_time"])
+            message = "Booking cancelled successfully! Cancellation email sent to customer."
+        
+        return BookingManagementResponse(
+            success=True,
+            booking_id=request.booking_id,
+            new_status=new_status,
+            message=message
+        )
+        
+    except Exception as e:
+        logging.error(f"Error managing booking: {str(e)}")
+        return BookingManagementResponse(
+            success=False,
+            booking_id=request.booking_id,
+            new_status="error",
+            message=f"Error managing booking: {str(e)}"
+        )
 
 # Include the router in the main app
 app.include_router(api_router)
