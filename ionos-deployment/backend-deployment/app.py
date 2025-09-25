@@ -26,7 +26,7 @@ MYSQL_CONFIG = {
     'charset': 'utf8mb4'
 }
 
-SENDGRID_API_KEY = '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'
+SENDGRID_API_KEY = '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'
 FROM_EMAIL = 'no.reply@myhomebuddy.ca'
 ADMIN_EMAIL = 'arnav@myhomebuddy.ca'
 
