@@ -261,6 +261,7 @@ test_plan:
     - "Admin Get All Services API"
     - "Admin Update Service API" 
     - "Admin Update Area Price API"
+    - "Booking Creation with Email Notifications"
 
 backend:
   - task: "Booking Creation with Email Notifications"
