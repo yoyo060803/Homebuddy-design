@@ -78,7 +78,7 @@ export default function Booking() {
     setSelectedSizes({});
     
     // Set appropriate default duration for the service
-    const serviceData = mockData.services.find(service => service.name === serviceName);
+    const serviceData = services.find(service => service.name === serviceName);
     if (serviceData && serviceName !== 'House Cleaning') {
       setSelectedDuration(serviceData.minDuration);
     }
