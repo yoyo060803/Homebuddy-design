@@ -11,7 +11,7 @@ class EmailDeliveryError(Exception):
 
 def send_booking_confirmation_email(booking_data: Dict[str, Any]):
     """
-    Send booking confirmation email to support@myhomebuddy.ca
+    Send booking confirmation email to arnav@myhomebuddy.ca
     
     Args:
         booking_data: Dictionary containing booking information
