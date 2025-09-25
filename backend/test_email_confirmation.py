@@ -60,4 +60,4 @@ def send_test_email():
         print(f"❌ Error sending test email: {str(e)}")
 
 if __name__ == "__main__":
-    asyncio.run(send_test_email())
+    send_test_email()
