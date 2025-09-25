@@ -27,7 +27,7 @@ test_booking_data = {
     "area_details": ["Kitchen - Medium size", "Bathroom - Small size", "Living Room - Large size"]
 }
 
-async def send_test_email():
+def send_test_email():
     """Send a test confirmation email"""
     try:
         print("🔄 Sending test confirmation email to arnav@myhomebuddy.ca...")
