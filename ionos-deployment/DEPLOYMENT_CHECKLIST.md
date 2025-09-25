@@ -39,10 +39,13 @@ Upload to your domain's `api/` folder:
 ### Frontend Files (`/app/ionos-deployment/ionos-upload/`)
 Upload to your domain's root folder:
 
-1. **`index.html`** ← Main application file
-2. **`static/`** folder ← All CSS, JS, and media files
-3. **`manifest.json`** ← PWA configuration
-4. **`robots.txt`** ← Search engine instructions
+1. **`index.html`** ← Main application file (MUST be in root)
+2. **`static/`** folder ← Contains CSS and JS files
+   - `static/css/` (contains main.96c71436.css and .map file)
+   - `static/js/` (contains main.3713ecc2.js, .LICENSE.txt, and .map file)
+3. **`asset-manifest.json`** ← Build manifest
+
+**Note:** No robots.txt or static/media folder in this build - that's normal for this React app.
 
 ### Database Setup (`/app/ionos-deployment/`)
 1. **`CREATE_TABLES_NEW_DB.sql`** ← Database schema with sample data
