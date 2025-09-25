@@ -25,6 +25,7 @@ function App() {
             <Route path="/reviews" element={<Reviews />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/quote" element={<Quote />} />
+            <Route path="/admin" element={<AdminAvailability />} />
           </Routes>
         </main>
         <Footer />
