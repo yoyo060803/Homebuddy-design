@@ -214,6 +214,8 @@ const AdminAvailability = () => {
   const updateService = async (serviceId, updateData) => {
     setServiceLoading(true);
     try {
+      console.log('🔄 Updating service:', serviceId, 'with data:', updateData);
+      
       const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'PUT',
         headers: {
@@ -226,6 +228,7 @@ const AdminAvailability = () => {
       });
 
       const data = await response.json();
+      console.log('📊 Service update response:', data);
       
       if (data.success) {
         showMessage('success', data.message);
@@ -236,7 +239,7 @@ const AdminAvailability = () => {
         showMessage('error', data.message);
       }
     } catch (error) {
-      console.error('Error updating service:', error);
+      console.error('❌ Service update error:', error);
       showMessage('error', 'Failed to update service');
     } finally {
       setServiceLoading(false);
