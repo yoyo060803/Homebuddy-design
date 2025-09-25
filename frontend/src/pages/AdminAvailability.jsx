@@ -295,9 +295,47 @@ const AdminAvailability = () => {
     }
   };
 
+  // Check authentication on component mount
   useEffect(() => {
-    fetchServices();
+    const checkAuth = () => {
+      const isAuth = localStorage.getItem('adminAuthenticated');
+      const loginTime = localStorage.getItem('adminLoginTime');
+      
+      if (isAuth === 'true' && loginTime) {
+        // Check if login is still valid (24 hours)
+        const currentTime = new Date().getTime();
+        const timeDiff = currentTime - parseInt(loginTime);
+        const hoursDiff = timeDiff / (1000 * 60 * 60);
+        
+        if (hoursDiff < 24) {
+          setIsAuthenticated(true);
+        } else {
+          // Session expired
+          localStorage.removeItem('adminAuthenticated');
+          localStorage.removeItem('adminLoginTime');
+          setIsAuthenticated(false);
+        }
+      }
+    };
+
+    checkAuth();
   }, []);
+
+  useEffect(() => {
+    if (isAuthenticated) {
+      fetchServices();
+    }
+  }, [isAuthenticated]);
+
+  const handleLogin = (authStatus) => {
+    setIsAuthenticated(authStatus);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem('adminAuthenticated');
+    localStorage.removeItem('adminLoginTime');
+    setIsAuthenticated(false);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 to-yellow-100 py-12 px-4">
