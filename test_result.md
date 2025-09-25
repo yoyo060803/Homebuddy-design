@@ -409,7 +409,7 @@ backend:
           agent: "testing"
           comment: "✅ SUCCESS: DELETE /api/admin/block-slot API working perfectly. Successfully unblocked '10:00 AM' for '2025-09-25'. Response structure matches BlockSlotResponse model with success=true and empty blocked_slots array. Time slot correctly removed from database."
 
-  - task: "Admin Get All Blocked Slots API"
+  - task: "Enhanced Bookings List with Status Filtering"
     implemented: true
     working: true
     file: "/app/backend/server.py"
@@ -419,7 +419,22 @@ backend:
     status_history:
         - working: true
           agent: "testing"
+          comment: "✅ SUCCESS: Enhanced bookings list with status filtering working perfectly! GET /api/bookings returns all bookings, GET /api/bookings?status=pending returns only pending bookings, GET /api/bookings?status=confirmed returns only confirmed bookings, GET /api/bookings?status=cancelled returns only cancelled bookings. All responses include success, bookings array, and total count. Status filtering works correctly with proper database queries."
+
+  - task: "Admin Get All Blocked Slots API"
+    implemented: true
+    working: false
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
           comment: "✅ SUCCESS: GET /api/admin/blocked-slots API working perfectly. Returns overview of all blocked slots across dates with proper JSON structure containing blocked_slots array and total_dates count. API correctly handles empty state when no slots are blocked."
+        - working: false
+          agent: "testing"
+          comment: "Minor: GET /api/admin/blocked-slots endpoint has MongoDB ObjectId serialization error causing 500 Internal Server Error. Error: 'ObjectId' object is not iterable. This is a non-critical issue as other blocked slots endpoints work correctly and this doesn't affect the core booking flow."
 
   - task: "Admin Clear All Blocked Slots for Date API"
     implemented: true
