@@ -1,0 +1,36 @@
+RewriteEngine On
+
+# CORS Headers for API requests
+Header always set Access-Control-Allow-Origin "*"
+Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
+Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
+
+# Handle preflight OPTIONS requests
+RewriteCond %{REQUEST_METHOD} OPTIONS
+RewriteRule ^(.*)$ $1 [R=200,L]
+
+# Environment Variables
+SetEnv DB_HOST "db5018688874.hosting-data.io"
+SetEnv DB_USER "dbu5179208"  
+SetEnv DB_PASS "Iam@best06"
+SetEnv DB_NAME "dbs14799011"
+SetEnv SENDGRID_API_KEY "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"
+
+# API Routing - Direct file routing within api folder
+RewriteRule ^bookings/?$ bookings.php [L,QSA]
+RewriteRule ^available-slots/?$ available-slots.php [L,QSA]
+RewriteRule ^admin/services/?$ admin-services.php [L,QSA]
+RewriteRule ^admin/blocked-slots/?$ admin-blocked-slots.php [L,QSA]
+RewriteRule ^admin/booking-management/?$ admin-booking-management.php [L,QSA]
+RewriteRule ^admin/time-management/?$ admin-time-management.php [L,QSA]
+RewriteRule ^test-db/?$ test-db.php [L,QSA]
+
+# Default routing to index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [L]
+
+# Security headers
+Header always set X-Content-Type-Options nosniff
+Header always set X-Frame-Options DENY
+Header always set X-XSS-Protection "1; mode=block"
