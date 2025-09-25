@@ -36,6 +36,13 @@ const AdminAvailability = () => {
   const [newTimeSlot, setNewTimeSlot] = useState('');
   const [showTimeSlotManager, setShowTimeSlotManager] = useState(false);
 
+  // Booking Management State
+  const [allBookings, setAllBookings] = useState([]);
+  const [pendingBookings, setPendingBookings] = useState([]);
+  const [bookingLoading, setBookingLoading] = useState(false);
+  const [selectedBooking, setSelectedBooking] = useState(null);
+  const [adminNotes, setAdminNotes] = useState('');
+
   const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
   useEffect(() => {
