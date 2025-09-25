@@ -1293,6 +1293,218 @@ const AdminAvailability = () => {
             </div>
           </TabsContent>
 
+          <TabsContent value="bookings">
+            {/* Booking Management Content */}
+            <div className="space-y-6">
+              {/* Pending Bookings Section */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <CheckCircle className="h-5 w-5 text-amber-600" />
+                    Pending Bookings
+                    {pendingBookings.length > 0 && (
+                      <Badge variant="destructive" className="ml-2">
+                        {pendingBookings.length} need attention
+                      </Badge>
+                    )}
+                  </CardTitle>
+                  <CardDescription>
+                    Review and confirm or cancel pending booking requests
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {bookingLoading ? (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="h-6 w-6 animate-spin text-amber-600" />
+                      <span className="ml-2 text-gray-600">Loading bookings...</span>
+                    </div>
+                  ) : pendingBookings.length === 0 ? (
+                    <div className="text-center py-8 text-gray-500">
+                      <CheckCircle className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                      <p className="text-lg font-medium">No pending bookings</p>
+                      <p className="text-sm">All current bookings have been processed</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {pendingBookings.map((booking) => (
+                        <Card key={booking.booking_id} className="border-amber-200">
+                          <CardContent className="pt-6">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                              {/* Booking Details */}
+                              <div className="space-y-3">
+                                <div className="flex items-center gap-2">
+                                  <Badge variant="outline" className="bg-yellow-50 text-yellow-800">
+                                    PENDING
+                                  </Badge>
+                                  <span className="text-sm text-gray-500">
+                                    ID: {booking.booking_id}
+                                  </span>
+                                </div>
+                                
+                                <div className="space-y-2">
+                                  <div>
+                                    <span className="font-medium text-gray-700">Service:</span>
+                                    <span className="ml-2">{booking.service}</span>
+                                  </div>
+                                  <div>
+                                    <span className="font-medium text-gray-700">Customer:</span>
+                                    <span className="ml-2">{booking.customer_name}</span>
+                                  </div>
+                                  <div>
+                                    <span className="font-medium text-gray-700">Email:</span>
+                                    <span className="ml-2">{booking.customer_email}</span>
+                                  </div>
+                                  <div>
+                                    <span className="font-medium text-gray-700">Phone:</span>
+                                    <span className="ml-2">{booking.customer_phone}</span>
+                                  </div>
+                                  <div>
+                                    <span className="font-medium text-gray-700">Address:</span>
+                                    <span className="ml-2">{booking.service_address}</span>
+                                  </div>
+                                  <div>
+                                    <span className="font-medium text-gray-700">Date & Time:</span>
+                                    <span className="ml-2">
+                                      {formatBookingDate(booking.service_date)} at {booking.service_time}
+                                    </span>
+                                  </div>
+                                  <div>
+                                    <span className="font-medium text-gray-700">Duration:</span>
+                                    <span className="ml-2">{booking.duration} hour(s)</span>
+                                  </div>
+                                  <div>
+                                    <span className="font-medium text-gray-700">Estimated Cost:</span>
+                                    <span className="ml-2 font-semibold text-green-600">${booking.estimated_cost}</span>
+                                  </div>
+                                  {booking.notes && (
+                                    <div>
+                                      <span className="font-medium text-gray-700">Customer Notes:</span>
+                                      <p className="ml-2 text-gray-600 bg-gray-50 p-2 rounded text-sm">
+                                        {booking.notes}
+                                      </p>
+                                    </div>
+                                  )}
+                                </div>
+                              </div>
+                              
+                              {/* Action Panel */}
+                              <div className="space-y-4">
+                                <div>
+                                  <Label htmlFor={`notes-${booking.booking_id}`} className="text-sm font-medium">
+                                    Admin Notes (optional)
+                                  </Label>
+                                  <textarea
+                                    id={`notes-${booking.booking_id}`}
+                                    className="w-full mt-1 p-2 border border-gray-300 rounded-md text-sm"
+                                    rows="3"
+                                    placeholder="Add any notes for the customer or internal use..."
+                                    value={selectedBooking === booking.booking_id ? adminNotes : ''}
+                                    onChange={(e) => {
+                                      setSelectedBooking(booking.booking_id);
+                                      setAdminNotes(e.target.value);
+                                    }}
+                                  />
+                                </div>
+                                
+                                <div className="flex gap-3">
+                                  <Button
+                                    onClick={() => confirmBooking(booking.booking_id, selectedBooking === booking.booking_id ? adminNotes : '')}
+                                    disabled={bookingLoading}
+                                    className="flex-1 bg-green-600 hover:bg-green-700 text-white"
+                                  >
+                                    <CheckCircle className="w-4 h-4 mr-2" />
+                                    Confirm Booking
+                                  </Button>
+                                  
+                                  <Button
+                                    variant="destructive"
+                                    onClick={() => cancelBooking(booking.booking_id, selectedBooking === booking.booking_id ? adminNotes : '')}
+                                    disabled={bookingLoading}
+                                    className="flex-1"
+                                  >
+                                    <XCircle className="w-4 h-4 mr-2" />
+                                    Cancel Booking
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+
+              {/* All Bookings Section */}
+              <Card>
+                <CardHeader>
+                  <CardTitle className="flex items-center gap-2">
+                    <Settings className="h-5 w-5 text-blue-600" />
+                    All Bookings
+                  </CardTitle>
+                  <CardDescription>
+                    View all bookings (confirmed, cancelled, and pending)
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {bookingLoading ? (
+                    <div className="flex items-center justify-center py-8">
+                      <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+                      <span className="ml-2 text-gray-600">Loading all bookings...</span>
+                    </div>
+                  ) : allBookings.length === 0 ? (
+                    <div className="text-center py-8 text-gray-500">
+                      <Settings className="h-12 w-12 mx-auto mb-4 text-gray-300" />
+                      <p className="text-lg font-medium">No bookings found</p>
+                      <p className="text-sm">Bookings will appear here once customers start booking services</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-3">
+                      {allBookings.slice(0, 10).map((booking) => (
+                        <div key={booking.booking_id} className="flex items-center justify-between p-4 border border-gray-200 rounded-lg">
+                          <div className="flex items-center gap-4">
+                            <Badge 
+                              variant={booking.status === 'confirmed' ? 'default' : 
+                                      booking.status === 'cancelled' ? 'destructive' : 'secondary'}
+                              className={
+                                booking.status === 'confirmed' ? 'bg-green-100 text-green-800' :
+                                booking.status === 'cancelled' ? '' :
+                                'bg-yellow-100 text-yellow-800'
+                              }
+                            >
+                              {booking.status.toUpperCase()}
+                            </Badge>
+                            
+                            <div className="space-y-1">
+                              <div className="font-medium text-gray-900">
+                                {booking.service} - {booking.customer_name}
+                              </div>
+                              <div className="text-sm text-gray-500">
+                                {formatBookingDate(booking.service_date)} at {booking.service_time}
+                              </div>
+                            </div>
+                          </div>
+                          
+                          <div className="text-right">
+                            <div className="font-semibold text-gray-900">${booking.estimated_cost}</div>
+                            <div className="text-sm text-gray-500">ID: {booking.booking_id}</div>
+                          </div>
+                        </div>
+                      ))}
+                      
+                      {allBookings.length > 10 && (
+                        <div className="text-center py-4 text-gray-500">
+                          <p className="text-sm">Showing latest 10 bookings</p>
+                        </div>
+                      )}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </div>
+          </TabsContent>
+
         </Tabs>
       </div>
     </div>
