@@ -194,7 +194,7 @@ export default function Booking() {
       
       if (BACKEND_URL) {
         // Try to send to backend
-        const response = await fetch(`${BACKEND_URL}/api/bookings`, {
+        const response = await fetch(`${BACKEND_URL}/api/bookings.php`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
