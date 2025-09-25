@@ -9,11 +9,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
     exit();
 }
 
-// Database configuration
-$host = 'db5018683582.hosting-data.io';
-$username = 'dbu2775995';
-$password = 'Iam@beast06';
-$database = 'dbs14795576';
+// Database configuration - Updated credentials
+$host = 'db5018688874.hosting-data.io';
+$username = 'dbu5179208';
+$password = 'Iam@best06';
+$database = 'dbs14795576'; // Keep existing database name or update if needed
 
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     // Handle booking creation
