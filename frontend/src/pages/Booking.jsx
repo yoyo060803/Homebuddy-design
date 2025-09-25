@@ -29,6 +29,7 @@ export default function Booking() {
     address: '',
     notes: ''
   });
+  const [termsAccepted, setTermsAccepted] = useState(false);
 
   const handleInputChange = (field, value) => {
     setFormData(prev => ({
