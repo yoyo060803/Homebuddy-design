@@ -78,11 +78,11 @@ Upload to your domain's root folder:
 4. **Upload `static/` folder** with all assets
 
 ### Phase 4: Testing
-1. **Homepage:** `https://yourdomain.com`
-2. **API Root:** `https://yourdomain.com/api/` (should show "Hello World")
-3. **Booking Page:** `https://yourdomain.com/booking`
-4. **Admin Panel:** `https://yourdomain.com/admin`
-5. **Careers Page:** `https://yourdomain.com/careers`
+1. **Homepage:** `https://myhomebuddy.ca`
+2. **API Root:** `https://myhomebuddy.ca/api/` (should show "Hello World")
+3. **Booking Page:** `https://myhomebuddy.ca/booking`
+4. **Admin Panel:** `https://myhomebuddy.ca/admin`
+5. **Careers Page:** `https://myhomebuddy.ca/careers`
 
 ---
 
@@ -176,11 +176,11 @@ SetEnv SENDGRID_API_KEY "SG.oOJYqoo..."
 4. **Admin login fails:** Verify environment variables are set correctly
 
 ### Test URLs After Deployment:
-- `https://yourdomain.com` → Homepage with Quality Guaranteed
-- `https://yourdomain.com/booking` → Booking form (pending system)
-- `https://yourdomain.com/admin` → Admin panel (3 tabs including Booking Management)
-- `https://yourdomain.com/careers` → Careers page
-- `https://yourdomain.com/api/` → API status (should show "Hello World")
+- `https://myhomebuddy.ca` → Homepage with Quality Guaranteed
+- `https://myhomebuddy.ca/booking` → Booking form (pending system)
+- `https://myhomebuddy.ca/admin` → Admin panel (3 tabs including Booking Management)
+- `https://myhomebuddy.ca/careers` → Careers page
+- `https://myhomebuddy.ca/api/` → API status (should show "Hello World")
 
 ---
 
