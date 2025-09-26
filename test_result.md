@@ -306,6 +306,8 @@ metadata:
 test_plan:
   current_focus:
     - "Enhanced Booking System - Duration Selection for Other Services"
+    - "Enhanced Booking System - House Cleaning Area Selection"
+    - "Admin Panel Time Management - Add/Delete Time Slots"
   stuck_tasks:
     - "PHP Backend SendGrid Email Integration"
   test_all: false
