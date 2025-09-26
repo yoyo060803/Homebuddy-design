@@ -20,16 +20,49 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
     $action = $_GET['action'] ?? '';
     
     if ($action === 'get_time_slots') {
-        $default_slots = [
-            '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', 
-            '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'
-        ];
-        
-        echo json_encode([
-            'success' => true,
-            'time_slots' => $default_slots,
-            'message' => 'Default time slots retrieved'
-        ]);
+        try {
+            $pdo = new PDO("mysql:host=$host;dbname=$database;charset=utf8mb4", $username, $password);
+            $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+            
+            // Get active time slots from database
+            $stmt = $pdo->prepare("SELECT time_slot FROM time_slots WHERE is_active = TRUE ORDER BY time_slot");
+            $stmt->execute();
+            $slots = $stmt->fetchAll(PDO::FETCH_COLUMN);
+            
+            // If no slots in database, insert defaults
+            if (empty($slots)) {
+                $default_slots = [
+                    '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', 
+                    '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'
+                ];
+                
+                $stmt = $pdo->prepare("INSERT IGNORE INTO time_slots (time_slot, is_active) VALUES (?, TRUE)");
+                foreach ($default_slots as $slot) {
+                    $stmt->execute([$slot]);
+                }
+                
+                $slots = $default_slots;
+            }
+            
+            echo json_encode([
+                'success' => true,
+                'time_slots' => $slots,
+                'message' => 'Time slots retrieved from database'
+            ]);
+            
+        } catch (Exception $e) {
+            // Fallback to default slots if database error
+            $default_slots = [
+                '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', 
+                '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'
+            ];
+            
+            echo json_encode([
+                'success' => true,
+                'time_slots' => $default_slots,
+                'message' => 'Fallback time slots (database error): ' . $e->getMessage()
+            ]);
+        }
     } else {
         http_response_code(400);
         echo json_encode(['error' => 'Invalid action']);
@@ -48,6 +81,72 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
                 $time = $input['time'] ?? '';
                 if (!$time) {
                     http_response_code(400);
+                    echo json_encode(['success' => false, 'error' => 'Time is required']);
+                    exit();
+                }
+                
+                // Insert new time slot (IGNORE prevents duplicates)
+                $stmt = $pdo->prepare("INSERT IGNORE INTO time_slots (time_slot, is_active) VALUES (?, TRUE)");
+                $result = $stmt->execute([$time]);
+                
+                if ($stmt->rowCount() > 0) {
+                    echo json_encode([
+                        'success' => true,
+                        'message' => 'Time slot added successfully',
+                        'time' => $time
+                    ]);
+                } else {
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'Time slot already exists or failed to add'
+                    ]);
+                }
+                break;
+                
+            case 'remove_time_slot':
+                $time = $input['time'] ?? '';
+                if (!$time) {
+                    http_response_code(400);
+                    echo json_encode(['success' => false, 'error' => 'Time is required']);
+                    exit();
+                }
+                
+                // Set time slot as inactive (don't delete to preserve data)
+                $stmt = $pdo->prepare("UPDATE time_slots SET is_active = FALSE WHERE time_slot = ?");
+                $result = $stmt->execute([$time]);
+                
+                if ($stmt->rowCount() > 0) {
+                    echo json_encode([
+                        'success' => true,
+                        'message' => 'Time slot removed successfully',
+                        'time' => $time
+                    ]);
+                } else {
+                    echo json_encode([
+                        'success' => false,
+                        'error' => 'Time slot not found or already inactive'
+                    ]);
+                }
+                break;
+                
+            default:
+                http_response_code(400);
+                echo json_encode(['success' => false, 'error' => 'Invalid action']);
+        }
+        
+    } catch (Exception $e) {
+        http_response_code(500);
+        echo json_encode([
+            'success' => false,
+            'error' => 'Database error: ' . $e->getMessage()
+        ]);
+    }
+    
+} else {
+    http_response_code(405);
+    echo json_encode(['error' => 'Method not allowed']);
+}
+?>
                     echo json_encode(['error' => 'Time is required']);
                     exit();
                 }
