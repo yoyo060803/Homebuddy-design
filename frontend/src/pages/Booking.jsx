@@ -192,7 +192,16 @@ export default function Booking() {
       }
       
       const duration = selectedDuration || 1;
-      return basePrice * duration;
+      const minDuration = serviceData.minDuration || serviceData.min_duration || 1;
+      
+      // Calculate per-hour rate for services with minimum duration > 1
+      if (minDuration > 1) {
+        const perHourRate = basePrice / minDuration;
+        return perHourRate * duration;
+      } else {
+        // For services with 1-hour minimum, use base price directly
+        return basePrice * duration;
+      }
     }
 
     return 0;
