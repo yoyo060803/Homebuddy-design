@@ -107,11 +107,11 @@ user_problem_statement: "Test comprehensive HomeBuddy Services enhancements: 1) 
 frontend:
   - task: "Enhanced Booking System - House Cleaning Area Selection"
     implemented: true
-    working: true
+    working: false
     file: "/app/frontend/src/pages/Booking.jsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
-    needs_retesting: false
+    needs_retesting: true
     status_history:
         - working: false
           agent: "testing"
@@ -119,6 +119,9 @@ frontend:
         - working: true
           agent: "testing"
           comment: "✅ RESOLVED: Enhanced House Cleaning area selection is now working perfectly! When House Cleaning service is selected, the area selection interface appears with all areas: Living Room, Bedroom, Bathroom, Kitchen, Full House. Each area can be selected via checkbox, and when selected, size options appear (Small, Medium, Large) with detailed pricing and duration information. Size selection works correctly with proper highlighting and price updates."
+        - working: false
+          agent: "user"
+          comment: "User reports area names are not showing for house cleaning - just shows blank with prices and size. This indicates a data fetching or rendering issue with area data."
 
   - task: "Enhanced Booking System - Size Selection for House Cleaning"
     implemented: true
