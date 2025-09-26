@@ -1,0 +1,316 @@
+====================================================================
+                    HOMEBUDDY SERVICES - MANUAL CHANGES GUIDE
+====================================================================
+
+This guide explains how to manually change prices, service hours, and time slots
+for the HomeBuddy Services website without using the admin panel.
+
+====================================================================
+                        TABLE OF CONTENTS
+====================================================================
+
+1. CHANGING SERVICE PRICES MANUALLY
+2. CHANGING SERVICE DURATION/HOURS MANUALLY  
+3. ADDING/DELETING TIME SLOTS MANUALLY
+4. BLOCKING/UNBLOCKING TIME SLOTS MANUALLY
+5. DATABASE TABLE STRUCTURES
+6. FILE LOCATIONS & ACCESS METHODS
+
+====================================================================
+1. CHANGING SERVICE PRICES MANUALLY
+====================================================================
+
+METHOD 1: Database Direct Access (Recommended)
+-----------------------------------------------
+
+ACCESS: IONOS Control Panel → Databases → phpMyAdmin → Database: dbs14799011
+
+TABLE: services
+COLUMNS TO MODIFY:
+- price (display price like "From $50")  
+- base_price (actual calculation price like 50)
+
+STEPS:
+1. Log into IONOS Control Panel
+2. Go to "Databases" → "phpMyAdmin"  
+3. Select database: dbs14799011
+4. Click on "services" table
+5. Click "Browse" to see all services
+6. Click "Edit" (pencil icon) next to the service you want to change
+7. Modify these fields:
+   - price: "From $[new_amount]" (e.g., "From $60")
+   - base_price: [new_amount] (e.g., 60)
+8. Click "Go" to save changes
+
+EXAMPLE:
+To change Lawn Mowing from $45 to $60:
+- Change price from "From $45" to "From $60"  
+- Change base_price from 45 to 60
+
+METHOD 2: PHP File Modification (Advanced)
+------------------------------------------
+
+FILE LOCATION: myhomebuddy.ca/api/admin-services.php
+
+FIND THE UPDATE SERVICE SECTION (around line 70-100):
+```php
+if (isset($input['base_price'])) {
+    $updates[] = "base_price = ?";
+    $params[] = floatval($input['base_price']);
+}
+
+if (isset($input['price'])) {
+    $updates[] = "price = ?"; 
+    $params[] = $input['price'];
+}
+```
+
+You can modify the default values in the service creation section.
+
+====================================================================
+2. CHANGING SERVICE DURATION/HOURS MANUALLY
+====================================================================
+
+ACCESS: Database → services table
+
+COLUMNS TO MODIFY:
+- min_duration (minimum hours, e.g., 1)
+- max_duration (maximum hours, e.g., 4)  
+- minDuration (alternative field name)
+- maxDuration (alternative field name)
+
+STEPS:
+1. Access phpMyAdmin (same as above)
+2. Go to "services" table
+3. Edit the service record
+4. Modify duration fields:
+   - min_duration: [minimum_hours] (e.g., 1)
+   - max_duration: [maximum_hours] (e.g., 6)
+5. Save changes
+
+EXAMPLE:
+To change Lawn Mowing from 1-4 hours to 2-8 hours:
+- Change min_duration from 1 to 2
+- Change max_duration from 4 to 8
+
+====================================================================
+3. ADDING/DELETING TIME SLOTS MANUALLY
+====================================================================
+
+METHOD 1: Database Access
+-------------------------
+
+ACCESS: Database → No specific table (time slots are managed dynamically)
+NOTE: Time slots are managed through the admin panel or backend API calls.
+
+METHOD 2: Backend Configuration (Advanced)
+------------------------------------------
+
+FILE LOCATION: Backend server files (if using original Python backend)
+FILE: /app/backend/server.py (around line 300-400)
+
+DEFAULT TIME SLOTS are typically defined as:
+```python
+default_time_slots = [
+    "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
+    "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"
+]
+```
+
+To add more slots:
+1. Add to the default_time_slots list:
+   "6:00 AM", "7:00 AM", "8:00 AM", "6:00 PM", "7:00 PM", "8:00 PM"
+
+2. Restart the backend service
+
+METHOD 3: Direct API Calls (Technical)
+---------------------------------------
+
+To add a time slot via API:
+```bash
+curl -X POST https://myhomebuddy.ca/api/admin/time-management \
+  -H "Content-Type: application/json" \
+  -d '{"action": "add_time_slot", "time": "6:00 AM"}'
+```
+
+To remove a time slot:
+```bash
+curl -X POST https://myhomebuddy.ca/api/admin/time-management \
+  -H "Content-Type: application/json" \
+  -d '{"action": "remove_time_slot", "time": "6:00 AM"}'
+```
+
+====================================================================
+4. BLOCKING/UNBLOCKING TIME SLOTS MANUALLY
+====================================================================
+
+ACCESS: Database → blocked_slots table
+
+TABLE STRUCTURE:
+- id (auto-increment)
+- date (format: YYYY-MM-DD, e.g., 2025-09-26)
+- slots (JSON array, e.g., ["10:00 AM", "2:00 PM"])
+
+TO BLOCK SPECIFIC TIME SLOTS:
+-----------------------------
+1. Access phpMyAdmin
+2. Go to "blocked_slots" table
+3. Either:
+   a) INSERT new record:
+      - date: "2025-09-26"
+      - slots: ["10:00 AM", "2:00 PM"]
+   b) UPDATE existing record:
+      - Find the date row
+      - Modify the slots JSON array
+
+EXAMPLE BLOCKING:
+To block 10:00 AM and 2:00 PM on September 26, 2025:
+```sql
+INSERT INTO blocked_slots (date, slots) 
+VALUES ('2025-09-26', '["10:00 AM", "2:00 PM"]');
+```
+
+TO UNBLOCK TIME SLOTS:
+----------------------
+1. Find the date record in blocked_slots table
+2. Either:
+   a) DELETE the entire record (unblocks all slots for that date)
+   b) EDIT the slots field to remove specific times
+
+EXAMPLE UNBLOCKING:
+To unblock all slots for September 26:
+```sql
+DELETE FROM blocked_slots WHERE date = '2025-09-26';
+```
+
+To unblock only 10:00 AM (keeping 2:00 PM blocked):
+1. Edit the record
+2. Change slots from ["10:00 AM", "2:00 PM"] to ["2:00 PM"]
+
+====================================================================
+5. DATABASE TABLE STRUCTURES
+====================================================================
+
+SERVICES TABLE:
+---------------
+- id (primary key)
+- name (service name, e.g., "Lawn Mowing")
+- price (display price, e.g., "From $45")
+- base_price (calculation price, e.g., 45)
+- min_duration (minimum hours)
+- max_duration (maximum hours)
+- areas (JSON for house cleaning areas)
+- created_at (timestamp)
+- updated_at (timestamp)
+
+BLOCKED_SLOTS TABLE:
+--------------------
+- id (primary key)
+- date (YYYY-MM-DD format)
+- slots (JSON array of blocked time slots)
+
+BOOKINGS TABLE:
+---------------
+- id (primary key)
+- booking_id (unique booking identifier)
+- service (service name)
+- customer_name (customer name)
+- customer_email (customer email)
+- customer_phone (customer phone)
+- service_address (service address)
+- service_date (YYYY-MM-DD)
+- service_time (e.g., "10:00 AM")
+- selected_areas (JSON array)
+- selected_sizes (JSON object)
+- duration (hours)
+- estimated_cost (price)
+- notes (customer notes)
+- status (pending/confirmed/cancelled)
+- admin_notes (admin notes)
+- created_at (timestamp)
+- updated_at (timestamp)
+
+====================================================================
+6. FILE LOCATIONS & ACCESS METHODS
+====================================================================
+
+FRONTEND FILES (Website Interface):
+-----------------------------------
+LOCATION: myhomebuddy.ca/ (domain root)
+FILES:
+- index.html (main page)
+- static/js/main.[hash].js (JavaScript functionality)
+- static/css/main.[hash].css (styling)
+
+BACKEND API FILES (Server Logic):
+---------------------------------
+LOCATION: myhomebuddy.ca/api/
+FILES:
+- admin-services.php (service management)
+- admin-booking-management.php (booking management)  
+- admin-blocked-slots.php (time slot blocking)
+- bookings.php (booking creation)
+- available-slots.php (available time slots)
+- send-emails.php (email functionality)
+- .htaccess (server configuration)
+
+ACCESS METHODS:
+---------------
+
+1. IONOS FILE MANAGER:
+   - Log into IONOS Control Panel
+   - Go to "Websites & Domains" → "File Manager"
+   - Navigate to your domain folder
+
+2. FTP ACCESS:
+   - Use FTP client (FileZilla, etc.)
+   - Connect using IONOS FTP credentials
+   - Navigate to domain folder
+
+3. PHPMY ADMIN (Database):
+   - IONOS Control Panel → "Databases" → "phpMyAdmin"
+   - Select database: dbs14799011
+   - Browse and edit tables
+
+4. ADMIN PANEL (Recommended for normal use):
+   - Go to: https://myhomebuddy.ca/admin
+   - Login with admin credentials
+   - Use interface for changes
+
+====================================================================
+                            IMPORTANT NOTES
+====================================================================
+
+1. BACKUP BEFORE CHANGES:
+   Always backup the database before making manual changes.
+
+2. TESTING:
+   Test changes on a staging environment first if possible.
+
+3. PERMISSIONS:
+   Ensure file permissions are set correctly (644 for files, 755 for directories).
+
+4. CACHE CLEARING:
+   Clear browser cache after making changes to see updates.
+
+5. TIME ZONE:
+   All times should be in the same time zone (Canada/Pacific for Vancouver).
+
+6. JSON FORMAT:
+   When editing JSON fields in database, ensure valid JSON syntax.
+
+7. EMERGENCY RESTORE:
+   Keep contact info for technical support in case of issues.
+
+====================================================================
+                            SUPPORT CONTACT
+====================================================================
+
+For technical issues or questions about manual changes:
+- Email: support@myhomebuddy.ca (if technical support is available)
+- Always backup before making changes
+- Test in admin panel first before manual database changes
+
+====================================================================
+                            END OF MANUAL
+====================================================================
