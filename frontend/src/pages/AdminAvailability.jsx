@@ -522,14 +522,29 @@ const AdminAvailability = () => {
     
     setActionLoading(true);
     try {
-      // For now, just remove from local state since backend doesn't support custom time slots
-      const updatedSlots = (customTimeSlots || []).filter(slot => slot !== timeSlot);
-      setCustomTimeSlots(updatedSlots);
-      setAllDefaultSlots(updatedSlots);
+      // Call backend API to remove time slot from database
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          action: 'remove_time_slot',
+          time: timeSlot
+        })
+      });
+
+      const data = await response.json();
       
-      showMessage('success', `Removed time slot: ${timeSlot}`);
-      fetchBlockedSlotsForDate(formatDate(selectedDate));
+      if (data.success) {
+        // Refresh time slots from database
+        await fetchCustomTimeSlots();
+        showMessage('success', `Time slot "${timeSlot}" removed successfully`);
+      } else {
+        showMessage('error', data.error || 'Failed to remove time slot');
+      }
     } catch (error) {
+      console.error('Error removing time slot:', error);
       showMessage('error', 'Failed to remove time slot');
     } finally {
       setActionLoading(false);
