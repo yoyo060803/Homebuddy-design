@@ -61,7 +61,7 @@ export const Navigation = () => {
           <div className="hidden lg:flex items-center space-x-6">
             <div className="flex items-center space-x-2 text-sm text-gray-700 bg-white/70 px-4 py-2 rounded-full shadow-sm">
               <Phone size={18} />
-              <span className="font-medium">(778) 710-4574</span>
+              <span className="font-medium">(672) 667-5355</span>
             </div>
             <Button 
               onClick={() => navigate('/quote')}
