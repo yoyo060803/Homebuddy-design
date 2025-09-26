@@ -238,7 +238,7 @@ export default function Booking() {
       
       if (BACKEND_URL) {
         // Try to send to backend
-        const response = await fetch(`${BACKEND_URL}/api/bookings.php`, {
+        const response = await fetch(`${BACKEND_URL}/api/bookings`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
@@ -248,7 +248,7 @@ export default function Booking() {
 
         if (response.ok) {
           const result = await response.json();
-          toast.success(`Booking confirmed! Booking ID: ${result.booking_id}. Confirmation emails have been sent.`);
+          toast.success(`Booking request submitted successfully! Booking ID: ${result.booking_id}. We will review and confirm your booking shortly.`);
         } else {
           throw new Error('Backend booking failed');
         }
