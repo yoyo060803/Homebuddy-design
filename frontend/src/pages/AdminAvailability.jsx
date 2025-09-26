@@ -457,10 +457,8 @@ const AdminAvailability = () => {
     
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'unblock_date', date })
+      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots/${date}`, {
+        method: 'DELETE'
       });
 
       const data = await response.json();
