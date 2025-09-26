@@ -180,28 +180,21 @@ export default function Booking() {
       }, 0);
     }
 
-    // For other services, use base price multiplied by duration
+    // For other services, use base price multiplied by duration  
     if (selectedService !== 'House Cleaning') {
       // Use base_price if available, otherwise extract price more carefully
       let basePrice = serviceData.base_price;
       if (!basePrice) {
-        // Extract price from string like "From $45" or "From $60.00"
+        // Extract price from string like "From $45" or "From $120"
         const priceStr = serviceData?.price || 'From $50';
         const matches = priceStr.match(/\$(\d+)(?:\.(\d+))?/);
         basePrice = matches ? parseFloat(matches[1] + (matches[2] ? '.' + matches[2] : '')) : 50;
       }
       
       const duration = selectedDuration || 1;
-      const minDuration = serviceData.minDuration || serviceData.min_duration || 1;
       
-      // Calculate per-hour rate for services with minimum duration > 1
-      if (minDuration > 1) {
-        const perHourRate = basePrice / minDuration;
-        return perHourRate * duration;
-      } else {
-        // For services with 1-hour minimum, use base price directly
-        return basePrice * duration;
-      }
+      // Simple multiplication since all services now have 1-hour minimum
+      return basePrice * duration;
     }
 
     return 0;
