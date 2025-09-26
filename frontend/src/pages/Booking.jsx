@@ -446,8 +446,16 @@ export default function Booking() {
                               const serviceData = getSelectedServiceData();
                               const minDuration = serviceData?.minDuration || serviceData?.min_duration || 1;
                               const hours = minDuration + i;
-                              // Use base_price if available, otherwise extract from price string
-                              const basePrice = serviceData?.base_price || parseInt((serviceData?.price || 'From $50').replace(/[^0-9]/g, '')) || 50;
+                              
+                              // Use base_price if available, otherwise extract price more carefully
+                              let basePrice = serviceData?.base_price;
+                              if (!basePrice) {
+                                // Extract price from string like "From $45" or "From $60.00"
+                                const priceStr = serviceData?.price || 'From $50';
+                                const matches = priceStr.match(/\$(\d+)(?:\.(\d+))?/);
+                                basePrice = matches ? parseFloat(matches[1] + (matches[2] ? '.' + matches[2] : '')) : 50;
+                              }
+                              
                               const price = basePrice * hours;
                               
                               return (
