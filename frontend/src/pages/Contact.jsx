@@ -209,7 +209,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900">Address</h3>
-                      <p className="text-gray-600">123 Service Street<br />City, State 12345</p>
+                      <p className="text-gray-600">Vancouver, BC</p>
                     </div>
                   </div>
 
