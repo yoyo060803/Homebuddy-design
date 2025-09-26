@@ -139,13 +139,13 @@ export default function Booking() {
 
     if (selectedService === 'House Cleaning' && selectedAreas.length > 0) {
       return selectedAreas.reduce((total, areaId) => {
-        const area = serviceData.areas.find(a => a.id === areaId);
+        const area = serviceData.areas?.find(a => a.id === areaId);
         const size = selectedSizes[areaId] || 'small';
-        return total + (area ? area.sizes[size].duration : 0);
+        return total + (area?.sizes?.[size]?.duration || 0);
       }, 0);
     }
 
-    return selectedDuration;
+    return selectedDuration || 1;
   };
 
   useEffect(() => {
