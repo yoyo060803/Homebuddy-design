@@ -30,7 +30,7 @@ function sendBookingEmails($bookingData) {
                 <p><strong>Booking ID:</strong> {$bookingData['booking_id']}</p>
             </div>
             
-            <p>Our professional team will arrive at the scheduled time. If you have any questions or need to reschedule, please contact us at support@myhomebuddy.ca or call (778) 710-4574.</p>
+            <p>Our professional team will arrive at the scheduled time. If you have any questions or need to reschedule, please contact us at support@myhomebuddy.ca or call (672) 667-5355.</p>
             
             <p>Thank you for choosing HomeBuddy Services!</p>
             
