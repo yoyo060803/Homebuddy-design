@@ -72,7 +72,7 @@ export const Footer = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone size={18} className="text-emerald-400 flex-shrink-0" />
-                <span className="text-gray-400">(778) 710-4574</span>
+                <span className="text-gray-400">(672) 667-5355</span>
               </div>
               <div className="flex items-center space-x-3">
                 <Mail size={18} className="text-emerald-400 flex-shrink-0" />
