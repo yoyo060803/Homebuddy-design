@@ -173,7 +173,7 @@ function sendConfirmationEmail($bookingData) {
                 </ul>
             </div>
             
-            <p>If you need to make any changes or have questions, please contact us at support@myhomebuddy.ca or call (778) 710-4574 as soon as possible.</p>
+            <p>If you need to make any changes or have questions, please contact us at support@myhomebuddy.ca or call (672) 667-5355 as soon as possible.</p>
             
             <p><strong>Thank you for choosing HomeBuddy Services! We look forward to serving you.</strong></p>
             
