@@ -815,7 +815,7 @@ const AdminAvailability = () => {
                             </Button>
                           </div>
                           <div className="flex flex-wrap gap-2">
-                            {customTimeSlots.map((slot) => (
+                            {Array.isArray(customTimeSlots) && customTimeSlots.map((slot) => (
                               <div key={slot} className="flex items-center gap-1 bg-gray-100 px-3 py-1 rounded">
                                 <span className="text-sm">{slot}</span>
                                 <button
