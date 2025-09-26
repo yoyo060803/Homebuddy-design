@@ -128,7 +128,7 @@ const AdminAvailability = () => {
   const unblockTimeSlot = async (time) => {
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-block-slot.php`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin/block-slot`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
