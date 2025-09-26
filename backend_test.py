@@ -824,6 +824,141 @@ def test_enhanced_bookings_list():
         print(f"❌ ERROR: {str(e)}")
         return False
 
+def test_house_cleaning_area_data_structure():
+    """Test House Cleaning area data structure for frontend compatibility (Review Request)"""
+    print_test_header("House Cleaning Area Data Structure Check")
+    
+    try:
+        # Step 1: Get current services from database
+        print(f"\n--- Step 1: Check Current House Cleaning Area Structure ---")
+        url = f"{BACKEND_URL}/admin/services"
+        print(f"GET {url}")
+        
+        response = requests.get(url, timeout=30)
+        response_data = print_response(response, "Get Services for Area Structure Check")
+        
+        if response.status_code != 200 or not response_data:
+            print(f"❌ FAIL: Could not retrieve services")
+            return False
+        
+        services = response_data.get("services", [])
+        house_cleaning_service = None
+        
+        # Find House Cleaning service
+        for service in services:
+            if "house cleaning" in service.get("name", "").lower():
+                house_cleaning_service = service
+                break
+        
+        if not house_cleaning_service:
+            print(f"❌ FAIL: House Cleaning service not found in database")
+            return False
+        
+        print(f"✅ SUCCESS: Found House Cleaning service (ID: {house_cleaning_service.get('id')})")
+        
+        # Step 2: Check area data structure
+        print(f"\n--- Step 2: Validate Area Data Structure ---")
+        areas = house_cleaning_service.get("areas", [])
+        
+        if not areas:
+            print(f"❌ FAIL: No areas found in House Cleaning service")
+            return False
+        
+        print(f"✅ SUCCESS: Found {len(areas)} areas in House Cleaning service")
+        
+        # Required areas as per review request
+        required_areas = [
+            {"id": "living-room", "name": "Living Room"},
+            {"id": "bedroom", "name": "Bedroom"},
+            {"id": "bathroom", "name": "Bathroom"},
+            {"id": "kitchen", "name": "Kitchen"},
+            {"id": "full-house", "name": "Full House"}
+        ]
+        
+        # Check each area structure
+        area_structure_valid = True
+        found_areas = []
+        
+        for area in areas:
+            area_id = area.get("id")
+            area_name = area.get("name")
+            
+            print(f"\n   Checking area: {area_id}")
+            
+            # Check if area has both 'id' and 'name' fields (as required by frontend)
+            if not area_id:
+                print(f"   ❌ FAIL: Area missing 'id' field")
+                area_structure_valid = False
+                continue
+            
+            if not area_name:
+                print(f"   ❌ FAIL: Area '{area_id}' missing 'name' field")
+                area_structure_valid = False
+                continue
+            
+            # Check if it's using old structure (area field instead of id)
+            if "area" in area and "id" not in area:
+                print(f"   ❌ FAIL: Area using old structure with 'area' field instead of 'id'")
+                area_structure_valid = False
+                continue
+            
+            print(f"   ✅ SUCCESS: Area '{area_id}' has correct structure (id: '{area_id}', name: '{area_name}')")
+            found_areas.append({"id": area_id, "name": area_name})
+            
+            # Check sizes structure
+            sizes = area.get("sizes", {})
+            if not sizes:
+                print(f"   ⚠️  WARNING: Area '{area_id}' has no sizes")
+            else:
+                print(f"   ✅ SUCCESS: Area '{area_id}' has {len(sizes)} size options: {list(sizes.keys())}")
+        
+        # Step 3: Check if all required areas are present
+        print(f"\n--- Step 3: Check Required Areas ---")
+        
+        missing_areas = []
+        for required_area in required_areas:
+            found = False
+            for found_area in found_areas:
+                if found_area["id"] == required_area["id"] and found_area["name"] == required_area["name"]:
+                    found = True
+                    break
+            
+            if not found:
+                missing_areas.append(required_area)
+        
+        if missing_areas:
+            print(f"❌ FAIL: Missing required areas:")
+            for missing in missing_areas:
+                print(f"   - id: '{missing['id']}', name: '{missing['name']}'")
+            area_structure_valid = False
+        else:
+            print(f"✅ SUCCESS: All 5 required areas found with correct id and name structure")
+        
+        # Step 4: Test frontend compatibility
+        print(f"\n--- Step 4: Frontend Compatibility Test ---")
+        
+        if area_structure_valid:
+            print(f"✅ SUCCESS: Area data structure is compatible with frontend requirements")
+            print(f"   - All areas have 'id' field (not 'area')")
+            print(f"   - All areas have 'name' field for display")
+            print(f"   - Frontend can properly display area names in booking form")
+            
+            # Show the correct structure
+            print(f"\n📋 CORRECT AREA STRUCTURE FOUND:")
+            for area in found_areas:
+                print(f"   - id: '{area['id']}', name: '{area['name']}'")
+            
+            return True
+        else:
+            print(f"❌ FAIL: Area data structure is NOT compatible with frontend")
+            print(f"   - Frontend expects: {{\"id\": \"living-room\", \"name\": \"Living Room\", \"sizes\": {{...}}}}")
+            print(f"   - Current structure has issues as noted above")
+            return False
+        
+    except Exception as e:
+        print(f"❌ ERROR: {str(e)}")
+        return False
+
 def test_database_services_and_areas():
     """Test current database state and add missing services and areas as per review request"""
     print_test_header("Database Services and Areas Check")
