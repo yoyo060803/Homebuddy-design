@@ -531,7 +531,7 @@ export default function Booking() {
                     {selectedService && selectedService !== 'House Cleaning' && (
                       <div className="space-y-2" key={`duration-${selectedService}-${services.find(s => s.name === selectedService)?.base_price || 'default'}`}>
                         <div className="flex items-center justify-between">
-                          <Label htmlFor="duration" className="text-base font-medium">Service Duration *</Label>
+                          <Label htmlFor="duration-select" className="text-base font-medium">Service Duration *</Label>
                           <Button
                             type="button"
                             variant="outline"
@@ -551,7 +551,7 @@ export default function Booking() {
                           onValueChange={(value) => setSelectedDuration(parseInt(value) || 1)}
                           key={`duration-select-${services.find(s => s.name === selectedService)?.base_price || 'default'}`}
                         >
-                          <SelectTrigger className="h-12">
+                          <SelectTrigger id="duration-select" className="h-12">
                             <SelectValue placeholder="Select duration" />
                           </SelectTrigger>
                           <SelectContent>
