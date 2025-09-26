@@ -38,8 +38,8 @@ export default function Booking() {
   // Fetch services from database
   const fetchServices = async () => {
     try {
-      console.log('🔄 Booking form fetching services from:', `${BACKEND_URL}/api/admin-services.php`);
-      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`);
+      console.log('🔄 Booking form fetching services from:', `${BACKEND_URL}/api/admin/services`);
+      const response = await fetch(`${BACKEND_URL}/api/admin/services`);
       const data = await response.json();
       
       console.log('📊 Booking form services response:', data);
