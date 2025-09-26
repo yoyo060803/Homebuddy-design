@@ -90,6 +90,27 @@ INSERT INTO `services` (`name`, `description`, `price`, `duration`, `base_price`
 
 ('Packers', 'Professional packing services to help you move. We provide packing materials and help with loading, unloading, and unpacking your belongings.', 120.00, 2.0, NULL, NULL);
 
+-- Time Slots Table for storing available time slots
+CREATE TABLE IF NOT EXISTS time_slots (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    time_slot VARCHAR(20) NOT NULL UNIQUE,
+    is_active BOOLEAN DEFAULT TRUE,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+-- Insert default time slots
+INSERT IGNORE INTO time_slots (time_slot, is_active) VALUES
+('9:00 AM', TRUE),
+('10:00 AM', TRUE), 
+('11:00 AM', TRUE),
+('12:00 PM', TRUE),
+('1:00 PM', TRUE),
+('2:00 PM', TRUE),
+('3:00 PM', TRUE),
+('4:00 PM', TRUE),
+('5:00 PM', TRUE);
+
 -- Verify tables were created
 SHOW TABLES;
 
