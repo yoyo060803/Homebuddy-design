@@ -284,7 +284,7 @@ const AdminAvailability = () => {
     
     setServiceLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin/services`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
