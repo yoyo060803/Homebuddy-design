@@ -75,7 +75,99 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             }
         }
         
-        // No immediate email sending - waiting for admin confirmation
+        // Send immediate notification email to admin
+        try {
+            // Prepare admin notification email
+            $admin_email = 'arnav@myhomebuddy.ca';
+            $service_areas = '';
+            
+            if (!empty($input['selected_areas'])) {
+                $areas = $input['selected_areas'];
+                $sizes = $input['selected_sizes'] ?? [];
+                
+                $area_details = [];
+                foreach ($areas as $area_id) {
+                    $size = $sizes[$area_id] ?? 'Not specified';
+                    $area_name = ucwords(str_replace('-', ' ', $area_id));
+                    $area_details[] = "$area_name ($size)";
+                }
+                $service_areas = implode(', ', $area_details);
+            }
+            
+            $admin_subject = "🔔 New Booking Received - Action Required";
+            $admin_body = "
+                <h2 style='color: #1e40af;'>New Booking Notification</h2>
+                <p>A new booking has been received and requires your review:</p>
+                
+                <div style='background: #f3f4f6; padding: 20px; margin: 15px 0; border-radius: 8px;'>
+                    <h3 style='margin-top: 0;'>Booking Details:</h3>
+                    <p><strong>Booking ID:</strong> $booking_id</p>
+                    <p><strong>Service:</strong> {$input['service']}</p>
+                    <p><strong>Customer:</strong> {$input['customer_name']}</p>
+                    <p><strong>Email:</strong> {$input['customer_email']}</p>
+                    <p><strong>Phone:</strong> {$input['customer_phone']}</p>
+                    <p><strong>Address:</strong> {$input['service_address']}</p>
+                    <p><strong>Date & Time:</strong> {$input['service_date']} at {$input['service_time']}</p>
+                    " . (!empty($service_areas) ? "<p><strong>Areas:</strong> $service_areas</p>" : "") . "
+                    <p><strong>Duration:</strong> {$input['duration']} hours</p>
+                    <p><strong>Estimated Cost:</strong> $" . number_format($input['estimated_cost'], 2) . "</p>
+                    " . (!empty($input['notes']) ? "<p><strong>Customer Notes:</strong> {$input['notes']}</p>" : "") . "
+                </div>
+                
+                <div style='background: #fef3c7; padding: 15px; margin: 15px 0; border-radius: 8px; border-left: 4px solid #f59e0b;'>
+                    <h3 style='color: #92400e; margin-top: 0;'>Action Required:</h3>
+                    <p style='color: #92400e;'>Please log into the admin panel to <strong>confirm or cancel</strong> this booking.</p>
+                    <p style='color: #92400e;'>The customer is waiting for your confirmation.</p>
+                </div>
+                
+                <p style='margin-top: 20px;'>
+                    <a href='https://myhomebuddy.ca/admin' style='background: #1e40af; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px;'>
+                        Go to Admin Panel
+                    </a>
+                </p>
+                
+                <hr style='margin: 20px 0;'>
+                <p style='color: #6b7280; font-size: 12px;'>
+                    This is an automated notification from HomeBuddy Services.<br>
+                    Admin Panel: <a href='https://myhomebuddy.ca/admin'>https://myhomebuddy.ca/admin</a>
+                </p>
+            ";
+            
+            // Send admin notification using SendGrid
+            $ch = curl_init();
+            curl_setopt($ch, CURLOPT_URL, 'https://api.sendgrid.com/v3/mail/send');
+            curl_setopt($ch, CURLOPT_POST, 1);
+            curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
+                'personalizations' => [[
+                    'to' => [['email' => $admin_email]],
+                    'subject' => $admin_subject
+                ]],
+                'from' => ['email' => 'no.reply@myhomebuddy.ca', 'name' => 'HomeBuddy Services'],
+                'content' => [[
+                    'type' => 'text/html',
+                    'value' => $admin_body
+                ]]
+            ]));
+            curl_setopt($ch, CURLOPT_HTTPHEADER, [
+                'Authorization: Bearer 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',
+                'Content-Type: application/json'
+            ]);
+            curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+            
+            $response = curl_exec($ch);
+            $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            curl_close($ch);
+            
+            if ($httpCode == 202) {
+                error_log("✅ Admin notification sent successfully for booking: $booking_id");
+            } else {
+                error_log("❌ Failed to send admin notification for booking: $booking_id. Response: $response");
+            }
+            
+        } catch (Exception $e) {
+            error_log("❌ Error sending admin notification: " . $e->getMessage());
+        }
+        
         echo json_encode([
             'booking_id' => $booking_id,
             'status' => 'pending',
