@@ -332,6 +332,18 @@ test_plan:
     - "Enhanced Bookings List with Status Filtering"
 
 backend:
+  - task: "Frontend-Backend API Endpoint Connectivity"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: All backend API endpoints tested and working correctly. GET /api/admin/services returns proper service data with House Cleaning areas. GET /api/admin/blocked-slots/{date} returns proper arrays (blocked_slots, available_slots, all_default_slots) preventing frontend 'map' errors. GET /api/available-slots/{date} returns proper time slots array. POST /api/bookings creates bookings with pending status correctly. All endpoints return proper JSON responses with required fields. Backend connectivity confirmed working."
+
   - task: "Booking Creation with Email Notifications"
     implemented: true
     working: true
