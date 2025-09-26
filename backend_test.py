@@ -1256,6 +1256,7 @@ def run_all_tests():
     
     # Separate high priority tests
     high_priority_tests = [
+        "House Cleaning Area Data Structure Check",
         "Database Services and Areas Check",
         "Pending Booking Creation (New Flow)",
         "Admin Booking Confirmation", 
