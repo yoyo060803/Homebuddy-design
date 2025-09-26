@@ -181,7 +181,7 @@ function sendConfirmationEmail($bookingData) {
                 HomeBuddy Services - Your Home's Buddy<br>
                 Vancouver, BC<br>
                 support@myhomebuddy.ca<br>
-                (778) 710-4574
+                (672) 667-5355
             </p>
         </div>
     </body>
