@@ -337,6 +337,18 @@ test_plan:
     - "Frontend-Backend API Endpoint Connectivity"
 
 backend:
+  - task: "House Cleaning Area Data Structure Fix"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ RESOLVED: House Cleaning area data structure issue COMPLETELY FIXED! Comprehensive testing confirms the database now has the correct structure that frontend expects. All 5 areas (Living Room, Bedroom, Bathroom, Kitchen, Full House) have proper 'id' and 'name' fields as required. Structure verified: {'id': 'living-room', 'name': 'Living Room'} format with complete size options (small, medium, large) and pricing. Frontend can now properly display area names in booking form. The user-reported issue of blank area names is resolved - areas now show proper names like 'Living Room', 'Bedroom', etc. GET /api/admin/services returns correct area structure for frontend compatibility."
+
   - task: "Database Services and Areas Population"
     implemented: true
     working: true
