@@ -1,27 +1,47 @@
 ====================================================================
                     HOMEBUDDY SERVICES - MANUAL CHANGES GUIDE
+                              UPDATED VERSION 2.0
 ====================================================================
 
 This guide explains how to manually change prices, service hours, and time slots
 for the HomeBuddy Services website without using the admin panel.
 
+*** UPDATED: Contains latest fixes for price synchronization, database-backed 
+    time slots, and auto-blocking features ***
+
 ====================================================================
                         TABLE OF CONTENTS
 ====================================================================
 
-1. CHANGING SERVICE PRICES MANUALLY
+1. CHANGING SERVICE PRICES MANUALLY (UPDATED)
 2. CHANGING SERVICE DURATION/HOURS MANUALLY  
-3. ADDING/DELETING TIME SLOTS MANUALLY
+3. ADDING/DELETING TIME SLOTS MANUALLY (COMPLETELY UPDATED)
 4. BLOCKING/UNBLOCKING TIME SLOTS MANUALLY
-5. DATABASE TABLE STRUCTURES
+5. DATABASE TABLE STRUCTURES (UPDATED - NEW TIME_SLOTS TABLE)
 6. FILE LOCATIONS & ACCESS METHODS
+7. AUTO-BLOCKING FEATURE (NEW)
+8. RECENT UPDATES & FIXES (NEW SECTION)
 
 ====================================================================
-1. CHANGING SERVICE PRICES MANUALLY
+1. CHANGING SERVICE PRICES MANUALLY (UPDATED)
 ====================================================================
 
-METHOD 1: Database Direct Access (Recommended)
+⚠️ IMPORTANT UPDATE: As of the latest version, when you change prices through
+the admin panel, both 'price' and 'base_price' are automatically synchronized.
+This fixes the issue where duration prices weren't updating.
+
+METHOD 1: Admin Panel (Recommended - Now Fixed)
 -----------------------------------------------
+
+1. Go to: https://myhomebuddy.ca/admin
+2. Login with admin credentials
+3. Go to "Service & Pricing Management" tab
+4. Edit service price
+5. **NEW:** Both display price AND calculation price update automatically
+6. Duration prices now update immediately
+
+METHOD 2: Database Direct Access
+--------------------------------
 
 ACCESS: IONOS Control Panel → Databases → phpMyAdmin → Database: dbs14799011
 
@@ -30,6 +50,8 @@ COLUMNS TO MODIFY:
 - price (display price like "From $50")  
 - base_price (actual calculation price like 50)
 
+**IMPORTANT:** Both fields must match for proper functionality.
+
 STEPS:
 1. Log into IONOS Control Panel
 2. Go to "Databases" → "phpMyAdmin"  
@@ -37,7 +59,7 @@ STEPS:
 4. Click on "services" table
 5. Click "Browse" to see all services
 6. Click "Edit" (pencil icon) next to the service you want to change
-7. Modify these fields:
+7. Modify BOTH fields:
    - price: "From $[new_amount]" (e.g., "From $60")
    - base_price: [new_amount] (e.g., 60)
 8. Click "Go" to save changes
@@ -46,26 +68,32 @@ EXAMPLE:
 To change Lawn Mowing from $45 to $60:
 - Change price from "From $45" to "From $60"  
 - Change base_price from 45 to 60
+- Duration prices will now show: $60 (1h), $120 (2h), $180 (3h), etc.
 
-METHOD 2: PHP File Modification (Advanced)
-------------------------------------------
+METHOD 3: PHP File Automatic Sync (Technical Details)
+-----------------------------------------------------
 
 FILE LOCATION: myhomebuddy.ca/api/admin-services.php
 
-FIND THE UPDATE SERVICE SECTION (around line 70-100):
-```php
-if (isset($input['base_price'])) {
-    $updates[] = "base_price = ?";
-    $params[] = floatval($input['base_price']);
-}
+The system now automatically extracts numeric values from the price field
+and updates base_price. This happens in the admin-services.php file around line 69-81:
 
+```php
 if (isset($input['price'])) {
-    $updates[] = "price = ?"; 
+    // Update display price
+    $updates[] = "price = ?";
     $params[] = $input['price'];
+    
+    // Extract numeric value and update base_price automatically
+    $numeric_price = 0;
+    if (preg_match('/\$?(\d+(?:\.\d+)?)/', $input['price'], $matches)) {
+        $numeric_price = floatval($matches[1]);
+    }
+    
+    $updates[] = "base_price = ?";
+    $params[] = $numeric_price;
 }
 ```
-
-You can modify the default values in the service creation section.
 
 ====================================================================
 2. CHANGING SERVICE DURATION/HOURS MANUALLY
@@ -94,48 +122,65 @@ To change Lawn Mowing from 1-4 hours to 2-8 hours:
 - Change max_duration from 4 to 8
 
 ====================================================================
-3. ADDING/DELETING TIME SLOTS MANUALLY
+3. ADDING/DELETING TIME SLOTS MANUALLY (COMPLETELY UPDATED)
 ====================================================================
 
-METHOD 1: Database Access
--------------------------
+⚠️ MAJOR UPDATE: Time slots are now stored in a dedicated database table
+called 'time_slots'. This ensures changes persist permanently.
 
-ACCESS: Database → No specific table (time slots are managed dynamically)
-NOTE: Time slots are managed through the admin panel or backend API calls.
+METHOD 1: Database Access (Most Reliable)
+-----------------------------------------
 
-METHOD 2: Backend Configuration (Advanced)
-------------------------------------------
+ACCESS: Database → time_slots table
 
-FILE LOCATION: Backend server files (if using original Python backend)
-FILE: /app/backend/server.py (around line 300-400)
+TABLE STRUCTURE:
+- id (auto-increment primary key)
+- time_slot (e.g., "9:00 AM")
+- is_active (TRUE/FALSE)
+- created_at (timestamp)
+- updated_at (timestamp)
 
-DEFAULT TIME SLOTS are typically defined as:
-```python
-default_time_slots = [
-    "9:00 AM", "10:00 AM", "11:00 AM", "12:00 PM",
-    "1:00 PM", "2:00 PM", "3:00 PM", "4:00 PM", "5:00 PM"
-]
+TO ADD A TIME SLOT:
+```sql
+INSERT INTO time_slots (time_slot, is_active) VALUES ('6:00 AM', TRUE);
+INSERT INTO time_slots (time_slot, is_active) VALUES ('7:00 AM', TRUE);
+INSERT INTO time_slots (time_slot, is_active) VALUES ('8:00 PM', TRUE);
 ```
 
-To add more slots:
-1. Add to the default_time_slots list:
-   "6:00 AM", "7:00 AM", "8:00 AM", "6:00 PM", "7:00 PM", "8:00 PM"
+TO DELETE/DEACTIVATE A TIME SLOT:
+```sql
+UPDATE time_slots SET is_active = FALSE WHERE time_slot = '5:00 PM';
+```
 
-2. Restart the backend service
+TO REACTIVATE A TIME SLOT:
+```sql
+UPDATE time_slots SET is_active = TRUE WHERE time_slot = '5:00 PM';
+```
+
+METHOD 2: Admin Panel (Now Database-Backed)
+-------------------------------------------
+
+1. Go to: https://myhomebuddy.ca/admin
+2. Login and go to "Availability Management"
+3. Click "Manage Time Slots"
+4. **NEW:** Changes now save permanently to database
+5. Add/remove time slots using the interface
 
 METHOD 3: Direct API Calls (Technical)
----------------------------------------
+--------------------------------------
 
-To add a time slot via API:
+The API endpoints now interact with the database:
+
+Add time slot:
 ```bash
-curl -X POST https://myhomebuddy.ca/api/admin/time-management \
+curl -X POST https://myhomebuddy.ca/api/admin-time-management.php \
   -H "Content-Type: application/json" \
   -d '{"action": "add_time_slot", "time": "6:00 AM"}'
 ```
 
-To remove a time slot:
+Remove time slot:
 ```bash
-curl -X POST https://myhomebuddy.ca/api/admin/time-management \
+curl -X POST https://myhomebuddy.ca/api/admin-time-management.php \
   -H "Content-Type: application/json" \
   -d '{"action": "remove_time_slot", "time": "6:00 AM"}'
 ```
@@ -188,7 +233,7 @@ To unblock only 10:00 AM (keeping 2:00 PM blocked):
 2. Change slots from ["10:00 AM", "2:00 PM"] to ["2:00 PM"]
 
 ====================================================================
-5. DATABASE TABLE STRUCTURES
+5. DATABASE TABLE STRUCTURES (UPDATED - NEW TIME_SLOTS TABLE)
 ====================================================================
 
 SERVICES TABLE:
@@ -196,10 +241,18 @@ SERVICES TABLE:
 - id (primary key)
 - name (service name, e.g., "Lawn Mowing")
 - price (display price, e.g., "From $45")
-- base_price (calculation price, e.g., 45)
+- base_price (calculation price, e.g., 45) *** AUTOMATICALLY SYNCED ***
 - min_duration (minimum hours)
 - max_duration (maximum hours)
 - areas (JSON for house cleaning areas)
+- created_at (timestamp)
+- updated_at (timestamp)
+
+TIME_SLOTS TABLE (NEW):
+-----------------------
+- id (primary key, auto-increment)
+- time_slot (time string, e.g., "9:00 AM")
+- is_active (boolean, TRUE/FALSE)
 - created_at (timestamp)
 - updated_at (timestamp)
 
@@ -222,7 +275,7 @@ BOOKINGS TABLE:
 - service_time (e.g., "10:00 AM")
 - selected_areas (JSON array)
 - selected_sizes (JSON object)
-- duration (hours)
+- duration (hours) *** NOW USED FOR AUTO-BLOCKING ***
 - estimated_cost (price)
 - notes (customer notes)
 - status (pending/confirmed/cancelled)
@@ -246,11 +299,12 @@ BACKEND API FILES (Server Logic):
 ---------------------------------
 LOCATION: myhomebuddy.ca/api/
 FILES:
-- admin-services.php (service management)
+- admin-services.php (service management) *** UPDATED FOR PRICE SYNC ***
 - admin-booking-management.php (booking management)  
 - admin-blocked-slots.php (time slot blocking)
-- bookings.php (booking creation)
-- available-slots.php (available time slots)
+- admin-time-management.php (time slot CRUD) *** COMPLETELY REWRITTEN ***
+- bookings.php (booking creation) *** UPDATED WITH AUTO-BLOCKING ***
+- available-slots.php (available time slots) *** UPDATED TO READ FROM DB ***
 - send-emails.php (email functionality)
 - .htaccess (server configuration)
 
@@ -275,7 +329,118 @@ ACCESS METHODS:
 4. ADMIN PANEL (Recommended for normal use):
    - Go to: https://myhomebuddy.ca/admin
    - Login with admin credentials
-   - Use interface for changes
+   - Use interface for changes *** NOW MORE RELIABLE ***
+
+====================================================================
+7. AUTO-BLOCKING FEATURE (NEW)
+====================================================================
+
+⚠️ NEW FEATURE: The system now automatically blocks consecutive time slots
+for multi-hour bookings to prevent overlapping appointments.
+
+HOW IT WORKS:
+-------------
+- Customer books 2-hour service at 9:00 AM
+- System automatically blocks: 9:00 AM AND 10:00 AM
+- Customer books 3-hour service at 1:00 PM  
+- System automatically blocks: 1:00 PM, 2:00 PM, AND 3:00 PM
+
+TECHNICAL DETAILS:
+------------------
+The auto-blocking logic is implemented in bookings.php around line 52-95:
+
+```php
+// Smart time slot blocking for multi-hour bookings
+$duration = floatval($input['duration'] ?? 1.0);
+$slots_to_block = max(1, ceil($duration)); // Round up for partial hours
+
+// Block consecutive time slots based on duration
+for ($i = 0; $i < $slots_to_block; $i++) {
+    $slot_index = $start_index + $i;
+    if ($slot_index < count($all_time_slots)) {
+        $time_slot = $all_time_slots[$slot_index];
+        if (!in_array($time_slot, $blocked_slots)) {
+            $blocked_slots[] = $time_slot;
+        }
+    }
+}
+```
+
+MANUAL OVERRIDE:
+----------------
+To manually unblock auto-blocked slots:
+1. Go to admin panel → Availability Management
+2. Select the date
+3. Click "Unblock" on specific time slots
+4. Or use database method described in Section 4
+
+====================================================================
+8. RECENT UPDATES & FIXES (NEW SECTION)
+====================================================================
+
+VERSION 2.0 UPDATES:
+--------------------
+
+✅ **PRICE SYNCHRONIZATION FIX:**
+   - Fixed issue where changing service prices didn't update duration pricing
+   - admin-services.php now automatically syncs 'price' and 'base_price' fields
+   - Duration dropdown now shows correct prices immediately after admin changes
+
+✅ **DATABASE-BACKED TIME SLOTS:**
+   - Created new 'time_slots' table for persistent storage
+   - Completely rewrote admin-time-management.php to use database
+   - Time slot changes now persist across server restarts and page refreshes
+   - available-slots.php now reads from time_slots table instead of hardcoded arrays
+
+✅ **AUTO-BLOCKING FOR MULTI-HOUR SERVICES:**
+   - Added smart consecutive hour blocking in bookings.php
+   - Prevents double-booking during multi-hour services
+   - Automatically blocks appropriate number of consecutive slots based on service duration
+
+✅ **IMMEDIATE EMAIL NOTIFICATIONS:**
+   - bookings.php now sends instant notification to arnav@myhomebuddy.ca
+   - Admin gets notified immediately when any booking is made
+   - Email includes full booking details and direct link to admin panel
+
+✅ **DOMAIN CONSISTENCY:**
+   - All files now use correct domain: myhomebuddy.ca
+   - Email templates, admin panel links, and API references updated
+
+UPGRADE REQUIREMENTS:
+---------------------
+To get these fixes working, you need to:
+
+1. **Create time_slots table in database:**
+   ```sql
+   CREATE TABLE IF NOT EXISTS time_slots (
+       id INT AUTO_INCREMENT PRIMARY KEY,
+       time_slot VARCHAR(20) NOT NULL UNIQUE,
+       is_active BOOLEAN DEFAULT TRUE,
+       created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+       updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+   );
+   
+   INSERT IGNORE INTO time_slots (time_slot, is_active) VALUES
+   ('9:00 AM', TRUE), ('10:00 AM', TRUE), ('11:00 AM', TRUE),
+   ('12:00 PM', TRUE), ('1:00 PM', TRUE), ('2:00 PM', TRUE),
+   ('3:00 PM', TRUE), ('4:00 PM', TRUE), ('5:00 PM', TRUE);
+   ```
+
+2. **Upload updated PHP files:**
+   - admin-services.php
+   - admin-time-management.php  
+   - bookings.php
+   - available-slots.php
+
+TESTING CHECKLIST:
+------------------
+After applying updates:
+
+□ Change service price in admin panel → Check duration prices update
+□ Add/remove time slots in admin panel → Check changes persist after refresh
+□ Book multi-hour service → Check consecutive slots get blocked automatically  
+□ Make test booking → Check arnav@myhomebuddy.ca receives immediate email
+□ Check all admin panel functions work without "Failed to fetch" errors
 
 ====================================================================
                             IMPORTANT NOTES
@@ -284,32 +449,61 @@ ACCESS METHODS:
 1. BACKUP BEFORE CHANGES:
    Always backup the database before making manual changes.
 
-2. TESTING:
+2. DATABASE SCHEMA UPDATES:
+   The new time_slots table MUST be created before the updated PHP files will work.
+
+3. TESTING:
    Test changes on a staging environment first if possible.
 
-3. PERMISSIONS:
+4. PERMISSIONS:
    Ensure file permissions are set correctly (644 for files, 755 for directories).
 
-4. CACHE CLEARING:
+5. CACHE CLEARING:
    Clear browser cache after making changes to see updates.
 
-5. TIME ZONE:
+6. TIME ZONE:
    All times should be in the same time zone (Canada/Pacific for Vancouver).
 
-6. JSON FORMAT:
+7. JSON FORMAT:
    When editing JSON fields in database, ensure valid JSON syntax.
 
-7. EMERGENCY RESTORE:
-   Keep contact info for technical support in case of issues.
+8. AUTO-BLOCKING LOGIC:
+   The system rounds UP partial hours (e.g., 1.5 hours = 2 slots blocked).
+
+9. EMAIL NOTIFICATIONS:
+   All booking notifications go to arnav@myhomebuddy.ca immediately upon booking creation.
+
+10. PRICE SYNC:
+    Both 'price' and 'base_price' fields must stay synchronized for proper functionality.
 
 ====================================================================
                             SUPPORT CONTACT
 ====================================================================
 
 For technical issues or questions about manual changes:
-- Email: support@myhomebuddy.ca (if technical support is available)
 - Always backup before making changes
 - Test in admin panel first before manual database changes
+- Check console errors in browser developer tools for troubleshooting
+
+For email issues:
+- Admin notifications: arnav@myhomebuddy.ca
+- Customer support: support@myhomebuddy.ca (reference)
+
+====================================================================
+                            VERSION HISTORY
+====================================================================
+
+Version 2.0 (Current):
+- Added price synchronization fixes
+- Implemented database-backed time slots  
+- Added auto-blocking for multi-hour bookings
+- Added immediate email notifications
+- Updated all domain references to myhomebuddy.ca
+
+Version 1.0:
+- Initial manual guide with basic database operations
+- Hardcoded time slot management
+- Manual price field updates required
 
 ====================================================================
                             END OF MANUAL
