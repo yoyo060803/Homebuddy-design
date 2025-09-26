@@ -457,7 +457,7 @@ const AdminAvailability = () => {
     
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots/${date}`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${date}`, {
         method: 'DELETE'
       });
 
