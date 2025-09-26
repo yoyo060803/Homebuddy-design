@@ -1,6 +1,3 @@
-# IONOS Shared Hosting Configuration for HomeBuddy Services
-# This .htaccess file configures URL rewriting, CORS, and environment variables
-
 RewriteEngine On
 
 # CORS Headers for API requests
@@ -12,26 +9,23 @@ Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
 RewriteCond %{REQUEST_METHOD} OPTIONS
 RewriteRule ^(.*)$ $1 [R=200,L]
 
-# Environment Variables - UPDATED WITH CORRECT DATABASE
-# Database Configuration - Correct credentials
+# Environment Variables
 SetEnv DB_HOST "db5018688874.hosting-data.io"
 SetEnv DB_USER "dbu5179208"  
 SetEnv DB_PASS "Iam@best06"
 SetEnv DB_NAME "dbs14799011"
-
-# SendGrid Configuration - Updated API key
 SetEnv SENDGRID_API_KEY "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"
 
-# API Routing - Route requests to appropriate PHP files (we're already in /api/ folder)
-RewriteRule ^bookings/?$ bookings.php [L]
-RewriteRule ^available-slots/?$ available-slots.php [L]
-RewriteRule ^admin/services/?$ admin-services.php [L]
-RewriteRule ^admin/blocked-slots/?$ admin-blocked-slots.php [L]
-RewriteRule ^admin/booking-management/?$ admin-booking-management.php [L]
-RewriteRule ^admin/time-management/?$ admin-time-management.php [L]
-RewriteRule ^test-db/?$ test-db.php [L]
+# API Routing - Direct file routing within api folder
+RewriteRule ^bookings/?$ bookings.php [L,QSA]
+RewriteRule ^available-slots/?$ available-slots.php [L,QSA]
+RewriteRule ^admin/services/?$ admin-services.php [L,QSA]
+RewriteRule ^admin/blocked-slots/?$ admin-blocked-slots.php [L,QSA]
+RewriteRule ^admin/booking-management/?$ admin-booking-management.php [L,QSA]
+RewriteRule ^admin/time-management/?$ admin-time-management.php [L,QSA]
+RewriteRule ^test-db/?$ test-db.php [L,QSA]
 
-# Default routing
+# Default routing to index.php
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule ^(.*)$ index.php [L]
@@ -40,27 +34,3 @@ RewriteRule ^(.*)$ index.php [L]
 Header always set X-Content-Type-Options nosniff
 Header always set X-Frame-Options DENY
 Header always set X-XSS-Protection "1; mode=block"
-
-# Enable gzip compression
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/plain
-    AddOutputFilterByType DEFLATE text/html
-    AddOutputFilterByType DEFLATE text/xml
-    AddOutputFilterByType DEFLATE text/css
-    AddOutputFilterByType DEFLATE application/xml
-    AddOutputFilterByType DEFLATE application/xhtml+xml
-    AddOutputFilterByType DEFLATE application/rss+xml
-    AddOutputFilterByType DEFLATE application/javascript
-    AddOutputFilterByType DEFLATE application/x-javascript
-    AddOutputFilterByType DEFLATE application/json
-</IfModule>
-
-# Cache control for static files
-<IfModule mod_expires.c>
-    ExpiresActive on
-    ExpiresByType text/css "access plus 1 month"
-    ExpiresByType application/javascript "access plus 1 month"
-    ExpiresByType image/png "access plus 1 month"
-    ExpiresByType image/jpg "access plus 1 month"
-    ExpiresByType image/jpeg "access plus 1 month"
-</IfModule>
