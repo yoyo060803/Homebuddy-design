@@ -573,14 +573,8 @@ export default function Booking() {
                                 basePrice = matches ? parseFloat(matches[1] + (matches[2] ? '.' + matches[2] : '')) : 50;
                               }
                               
-                              // Calculate per-hour rate for services with minimum duration > 1
-                              let price;
-                              if (minDuration > 1) {
-                                const perHourRate = basePrice / minDuration;
-                                price = perHourRate * hours;
-                              } else {
-                                price = basePrice * hours;
-                              }
+                              // Simple multiplication since all services now have 1-hour minimum
+                              const price = basePrice * hours;
                               
                               return (
                                 <SelectItem key={`${hours}-${basePrice}`} value={hours.toString()}>
