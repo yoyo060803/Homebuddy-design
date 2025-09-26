@@ -189,7 +189,7 @@ export default function Booking() {
       const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
       
       if (BACKEND_URL) {
-        const response = await fetch(`${BACKEND_URL}/api/available-slots/${dateStr}`);
+        const response = await fetch(`${BACKEND_URL}/api/available-slots.php?date=${dateStr}`);
         if (response.ok) {
           const data = await response.json();
           return data.available_slots || [];
