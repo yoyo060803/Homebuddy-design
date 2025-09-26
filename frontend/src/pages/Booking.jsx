@@ -258,20 +258,39 @@ export default function Booking() {
       const dateStr = selectedDate.toISOString().split('T')[0];
       const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
       
+      console.log('🔍 Fetching time slots for date:', dateStr);
+      console.log('🔗 Backend URL:', BACKEND_URL);
+      
       if (BACKEND_URL) {
-        const response = await fetch(`${BACKEND_URL}/api/available-slots.php?date=${dateStr}`);
+        const url = `${BACKEND_URL}/api/available-slots.php?date=${dateStr}`;
+        console.log('📞 Calling API:', url);
+        
+        const response = await fetch(url);
+        console.log('📡 API Response status:', response.status, response.statusText);
+        
         if (response.ok) {
           const data = await response.json();
-          return data.available_slots || [];
+          console.log('✅ API Response data:', data);
+          
+          if (data.success && data.available_slots) {
+            console.log('🎯 Using API slots:', data.available_slots.length, 'slots');
+            return data.available_slots;
+          }
         }
+      } else {
+        console.log('⚠️ No BACKEND_URL found, using mock data');
       }
       
       // Fallback to mock data
-      return mockData.availableSlots[dateStr] || [];
+      const mockSlots = mockData.availableSlots[dateStr] || [];
+      console.log('🔄 Using mock slots:', mockSlots.length, 'slots');
+      return mockSlots;
+      
     } catch (error) {
-      console.error('Error fetching available slots:', error);
-      const dateStr = selectedDate.toISOString().split('T')[0];
-      return mockData.availableSlots[dateStr] || [];
+      console.error('❌ Error fetching time slots:', error);
+      const mockSlots = mockData.availableSlots[selectedDate.toISOString().split('T')[0]] || [];
+      console.log('🔄 Using mock slots after error:', mockSlots.length, 'slots');
+      return mockSlots;
     }
   };
 
