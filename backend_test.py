@@ -824,9 +824,241 @@ def test_enhanced_bookings_list():
         print(f"❌ ERROR: {str(e)}")
         return False
 
+def test_database_services_and_areas():
+    """Test current database state and add missing services and areas as per review request"""
+    print_test_header("Database Services and Areas Check")
+    
+    try:
+        # Step 1: Check current database content via GET /api/admin/services
+        print(f"\n--- Step 1: Check Current Database Content ---")
+        url = f"{BACKEND_URL}/admin/services"
+        print(f"GET {url}")
+        
+        response = requests.get(url, timeout=30)
+        response_data = print_response(response, "Current Database Services")
+        
+        if response.status_code != 200 or not response_data:
+            print(f"❌ FAIL: Could not retrieve current services")
+            return False
+        
+        current_services = response_data.get("services", [])
+        print(f"\n📊 CURRENT DATABASE STATE:")
+        print(f"   - Total services in database: {len(current_services)}")
+        
+        # Analyze current services
+        service_names = []
+        house_cleaning_service = None
+        
+        for service in current_services:
+            service_name = service.get("name", "Unknown")
+            service_names.append(service_name)
+            print(f"   - Service: {service_name} (ID: {service.get('id')})")
+            
+            if "house cleaning" in service_name.lower():
+                house_cleaning_service = service
+                areas = service.get("areas", [])
+                print(f"     └─ Areas: {len(areas)} found")
+                for area in areas:
+                    area_name = area.get("name", area.get("id", "Unknown"))
+                    sizes = area.get("sizes", {})
+                    print(f"       └─ {area_name}: {list(sizes.keys())} sizes")
+        
+        # Step 2: Check what's missing and add required services
+        print(f"\n--- Step 2: Add Missing Services ---")
+        required_services = [
+            {
+                "service_id": 1,
+                "name": "House Cleaning",
+                "description": "Professional house cleaning services",
+                "price": "From $45",
+                "duration": "45min-6 hours",
+                "min_duration": 0.75,
+                "max_duration": 6.0,
+                "base_price": 45.0,
+                "areas": [
+                    {
+                        "id": "living-room",
+                        "name": "Living Room",
+                        "sizes": {
+                            "small": {"price": 45, "duration": 0.75, "sqft": "< 100 sq ft"},
+                            "medium": {"price": 60, "duration": 1.0, "sqft": "100-200 sq ft"},
+                            "large": {"price": 90, "duration": 1.5, "sqft": "200-300 sq ft"}
+                        }
+                    },
+                    {
+                        "id": "bedroom",
+                        "name": "Bedroom",
+                        "sizes": {
+                            "small": {"price": 40, "duration": 0.5, "sqft": "< 80 sq ft"},
+                            "medium": {"price": 55, "duration": 0.75, "sqft": "80-150 sq ft"},
+                            "large": {"price": 80, "duration": 1.0, "sqft": "150-250 sq ft"}
+                        }
+                    },
+                    {
+                        "id": "bathroom",
+                        "name": "Bathroom",
+                        "sizes": {
+                            "small": {"price": 35, "duration": 0.5, "sqft": "< 50 sq ft"},
+                            "medium": {"price": 50, "duration": 0.75, "sqft": "50-80 sq ft"},
+                            "large": {"price": 70, "duration": 1.0, "sqft": "80-120 sq ft"}
+                        }
+                    },
+                    {
+                        "id": "kitchen",
+                        "name": "Kitchen",
+                        "sizes": {
+                            "small": {"price": 50, "duration": 0.75, "sqft": "< 100 sq ft"},
+                            "medium": {"price": 70, "duration": 1.0, "sqft": "100-180 sq ft"},
+                            "large": {"price": 100, "duration": 1.5, "sqft": "180-300 sq ft"}
+                        }
+                    },
+                    {
+                        "id": "full-house",
+                        "name": "Full House",
+                        "sizes": {
+                            "small": {"price": 150, "duration": 3.0, "sqft": "< 1000 sq ft"},
+                            "medium": {"price": 250, "duration": 4.5, "sqft": "1000-2000 sq ft"},
+                            "large": {"price": 400, "duration": 6.0, "sqft": "2000+ sq ft"}
+                        }
+                    }
+                ]
+            },
+            {
+                "service_id": 2,
+                "name": "Lawn Mowing",
+                "description": "Professional lawn mowing and yard maintenance",
+                "price": "From $45",
+                "duration": "1-4 hours",
+                "min_duration": 1.0,
+                "max_duration": 4.0,
+                "base_price": 45.0
+            },
+            {
+                "service_id": 3,
+                "name": "Packers",
+                "description": "Professional packing and moving services",
+                "price": "From $80",
+                "duration": "2-8 hours",
+                "min_duration": 2.0,
+                "max_duration": 8.0,
+                "base_price": 80.0
+            }
+        ]
+        
+        # Add/Update each required service
+        services_added = 0
+        for service_data in required_services:
+            service_name = service_data["name"]
+            service_id = service_data["service_id"]
+            
+            print(f"\n   Adding/Updating {service_name} (ID: {service_id})...")
+            
+            update_url = f"{BACKEND_URL}/admin/services"
+            update_response = requests.put(update_url, json=service_data, timeout=30)
+            
+            if update_response.status_code == 200:
+                update_data = update_response.json()
+                if update_data.get("success"):
+                    print(f"   ✅ SUCCESS: {service_name} added/updated")
+                    services_added += 1
+                else:
+                    print(f"   ❌ FAIL: {service_name} update failed: {update_data.get('message')}")
+            else:
+                print(f"   ❌ FAIL: {service_name} HTTP error: {update_response.status_code}")
+        
+        # Step 3: Verify the updated database state
+        print(f"\n--- Step 3: Verify Updated Database State ---")
+        verify_response = requests.get(url, timeout=30)
+        verify_data = print_response(verify_response, "Updated Database Services")
+        
+        if verify_response.status_code != 200 or not verify_data:
+            print(f"❌ FAIL: Could not verify updated services")
+            return False
+        
+        updated_services = verify_data.get("services", [])
+        print(f"\n📊 UPDATED DATABASE STATE:")
+        print(f"   - Total services in database: {len(updated_services)}")
+        
+        # Check for required services
+        found_services = {"House Cleaning": False, "Lawn Mowing": False, "Packers": False}
+        house_cleaning_areas = []
+        
+        for service in updated_services:
+            service_name = service.get("name", "")
+            print(f"   - Service: {service_name}")
+            
+            if "house cleaning" in service_name.lower():
+                found_services["House Cleaning"] = True
+                areas = service.get("areas", [])
+                print(f"     └─ Areas: {len(areas)} found")
+                
+                for area in areas:
+                    area_name = area.get("name", area.get("id", "Unknown"))
+                    house_cleaning_areas.append(area_name)
+                    sizes = area.get("sizes", {})
+                    print(f"       └─ {area_name}: {list(sizes.keys())} sizes")
+            
+            elif "lawn mowing" in service_name.lower():
+                found_services["Lawn Mowing"] = True
+                
+            elif "packers" in service_name.lower():
+                found_services["Packers"] = True
+        
+        # Step 4: Validate results
+        print(f"\n--- Step 4: Validation Results ---")
+        
+        # Check services
+        missing_services = [name for name, found in found_services.items() if not found]
+        if missing_services:
+            print(f"❌ FAIL: Missing services: {missing_services}")
+            return False
+        else:
+            print(f"✅ SUCCESS: All required services found: {list(found_services.keys())}")
+        
+        # Check House Cleaning areas
+        required_areas = ["Living Room", "Bedroom", "Bathroom", "Kitchen", "Full House"]
+        missing_areas = [area for area in required_areas if area not in house_cleaning_areas]
+        
+        if missing_areas:
+            print(f"❌ FAIL: Missing House Cleaning areas: {missing_areas}")
+            print(f"   Found areas: {house_cleaning_areas}")
+            return False
+        else:
+            print(f"✅ SUCCESS: All required House Cleaning areas found: {house_cleaning_areas}")
+        
+        # Step 5: Test frontend can fetch services
+        print(f"\n--- Step 5: Test Frontend Service Fetching ---")
+        
+        # Test the endpoint that frontend uses
+        frontend_url = f"{BACKEND_URL}/admin/services"
+        frontend_response = requests.get(frontend_url, timeout=30)
+        
+        if frontend_response.status_code == 200:
+            frontend_data = frontend_response.json()
+            if frontend_data.get("success") and len(frontend_data.get("services", [])) >= 3:
+                print(f"✅ SUCCESS: Frontend can fetch all services ({len(frontend_data.get('services', []))} services)")
+            else:
+                print(f"❌ FAIL: Frontend service fetch issue: {frontend_data}")
+                return False
+        else:
+            print(f"❌ FAIL: Frontend cannot fetch services: HTTP {frontend_response.status_code}")
+            return False
+        
+        print(f"\n🎉 DATABASE SERVICES AND AREAS CHECK COMPLETE!")
+        print(f"   - Services added/updated: {services_added}")
+        print(f"   - Total services available: {len(updated_services)}")
+        print(f"   - House Cleaning areas: {len(house_cleaning_areas)}")
+        print(f"   - Frontend compatibility: ✅ Verified")
+        
+        return True
+        
+    except Exception as e:
+        print(f"❌ ERROR: {str(e)}")
+        return False
+
 def run_all_tests():
     """Run all backend API tests including new pending booking flow and admin management"""
-    print(f"🚀 Starting Backend API Tests - HomeBuddy Pending Booking Flow")
+    print(f"🚀 Starting Backend API Tests - HomeBuddy Services Database Check")
     print(f"Backend URL: {BACKEND_URL}")
     
     test_results = []
