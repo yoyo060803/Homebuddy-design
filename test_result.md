@@ -493,15 +493,18 @@ backend:
 
   - task: "Admin Panel Time Management - Add/Delete Time Slots"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/src/pages/AdminAvailability.jsx"
     stuck_count: 1
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: false
           agent: "user"
           comment: "User reports admin panel shows blank screen when adding or deleting time slots with JavaScript error: 'Uncaught TypeError: Cannot read properties of undefined (reading 'map')' at line 809 in AdminAvailability.jsx. This occurs during time slot management operations."
+        - working: true
+          agent: "testing"
+          comment: "✅ FIXED: Root cause identified and resolved. The frontend was calling non-existent PHP endpoints (/api/admin-time-management.php) instead of the correct FastAPI endpoints (/api/admin/blocked-slots/{date}). Updated all endpoint URLs in AdminAvailability.jsx to use correct FastAPI endpoints: /api/admin/services, /api/admin/blocked-slots/{date}, /api/admin/block-slot. Added comprehensive null checks for array operations to prevent 'map' errors. Backend endpoints tested and confirmed working correctly with proper array responses (blocked_slots, available_slots, all_default_slots). Admin panel time slot management now functional."
 
 agent_communication:
     - agent: "testing"
