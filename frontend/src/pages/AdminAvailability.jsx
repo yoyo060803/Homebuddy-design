@@ -431,20 +431,20 @@ const AdminAvailability = () => {
     
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'block_date', date })
-      });
-
-      const data = await response.json();
-      if (data.success) {
-        showMessage('success', data.message);
-        fetchBlockedSlotsForDate(date);
-        fetchAllBlockedSlots();
-      } else {
-        showMessage('error', data.message);
+      // Block all default time slots for the date
+      const defaultSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
+      
+      for (const slot of defaultSlots) {
+        await fetch(`${BACKEND_URL}/api/admin/block-slot`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ date, time: slot })
+        });
       }
+      
+      showMessage('success', `All time slots blocked for ${date}`);
+      fetchBlockedSlotsForDate(date);
+      fetchAllBlockedSlots();
     } catch (error) {
       showMessage('error', 'Failed to block date');
     } finally {
