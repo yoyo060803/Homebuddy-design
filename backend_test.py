@@ -12,8 +12,8 @@ import json
 import sys
 from datetime import datetime
 
-# Backend URL from frontend/.env
-BACKEND_URL = "https://myhomebuddy.ca/api"
+# Backend URL - use internal localhost for testing
+BACKEND_URL = "http://localhost:8001/api"
 
 def print_test_header(test_name):
     print(f"\n{'='*60}")
