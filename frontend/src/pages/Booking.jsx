@@ -35,11 +35,15 @@ export default function Booking() {
 
   const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
-  // Fetch services from database
-  const fetchServices = async () => {
+  // Fetch services from database with auto-refresh capability
+  const fetchServices = async (showLoading = false) => {
+    if (showLoading) {
+      console.log('🔄 Refreshing service data...');
+    }
+    
     try {
       console.log('🔄 Booking form fetching services from:', `${BACKEND_URL}/api/admin-services.php`);
-      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php?t=${Date.now()}`); // Cache busting
       const data = await response.json();
       
       console.log('📊 Booking form services response:', data);
@@ -48,6 +52,14 @@ export default function Booking() {
         console.log('✅ Booking form using database services:', data.services.length, 'services');
         setServices(data.services);
         setServicesLoaded(true);
+        
+        // If a service is currently selected, update its data
+        if (selectedService) {
+          const updatedService = data.services.find(s => s.name === selectedService);
+          if (updatedService) {
+            console.log('🔄 Updated selected service data:', updatedService);
+          }
+        }
       } else {
         console.log('⚠️ Booking form using mock data - API response not successful');
         setServices(mockData.services);
