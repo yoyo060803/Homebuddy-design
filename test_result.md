@@ -335,6 +335,7 @@ test_plan:
     - "Admin Booking Management Backend APIs"
     - "Enhanced Bookings List with Status Filtering"
     - "Frontend-Backend API Endpoint Connectivity"
+    - "Packers Service Pricing Update"
 
 backend:
   - task: "House Cleaning Area Data Structure Fix"
