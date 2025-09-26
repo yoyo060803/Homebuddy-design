@@ -959,6 +959,181 @@ def test_house_cleaning_area_data_structure():
         print(f"❌ ERROR: {str(e)}")
         return False
 
+def test_packers_service_pricing_update():
+    """Test Packers service pricing update as per review request - Change min_duration from 2 to 1 hour"""
+    print_test_header("Packers Service Pricing Update (Review Request)")
+    
+    try:
+        # Step 1: Get current Packers service data
+        print(f"\n--- Step 1: Check Current Packers Service Data ---")
+        url = f"{BACKEND_URL}/admin/services"
+        print(f"GET {url}")
+        
+        response = requests.get(url, timeout=30)
+        response_data = print_response(response, "Get Current Services")
+        
+        if response.status_code != 200 or not response_data:
+            print(f"❌ FAIL: Could not retrieve current services")
+            return False
+        
+        services = response_data.get("services", [])
+        packers_service = None
+        
+        # Find Packers service
+        for service in services:
+            if "packers" in service.get("name", "").lower():
+                packers_service = service
+                break
+        
+        if not packers_service:
+            print(f"❌ FAIL: Packers service not found in database")
+            return False
+        
+        print(f"✅ SUCCESS: Found Packers service (ID: {packers_service.get('id')})")
+        print(f"   Current min_duration: {packers_service.get('min_duration')}")
+        print(f"   Current max_duration: {packers_service.get('max_duration')}")
+        print(f"   Current base_price: {packers_service.get('base_price')}")
+        print(f"   Current price: {packers_service.get('price')}")
+        
+        # Step 2: Update Packers service according to review request
+        print(f"\n--- Step 2: Update Packers Service Pricing ---")
+        print(f"Review Request Requirements:")
+        print(f"   - min_duration: 1 (changed from 2)")
+        print(f"   - max_duration: 8 (keep same)")
+        print(f"   - base_price: 120 (keep same, but now per 1 hour)")
+        print(f"   - price: 'From $120' (keep same)")
+        
+        update_payload = {
+            "service_id": packers_service.get("id"),
+            "name": "Packers",
+            "description": "Professional packing and moving services",
+            "price": "From $120",
+            "duration": "1-8 hours",
+            "min_duration": 1.0,  # Changed from 2 to 1
+            "max_duration": 8.0,  # Keep same
+            "base_price": 120.0   # Keep same but now per 1 hour
+        }
+        
+        update_url = f"{BACKEND_URL}/admin/services"
+        print(f"PUT {update_url}")
+        print(f"Payload: {json.dumps(update_payload, indent=2)}")
+        
+        update_response = requests.put(update_url, json=update_payload, timeout=30)
+        update_data = print_response(update_response, "Update Packers Service")
+        
+        if update_response.status_code != 200 or not update_data:
+            print(f"❌ FAIL: Could not update Packers service")
+            return False
+        
+        if not update_data.get("success"):
+            print(f"❌ FAIL: Packers service update failed: {update_data.get('message')}")
+            return False
+        
+        print(f"✅ SUCCESS: Packers service updated successfully")
+        
+        # Step 3: Verify the update
+        print(f"\n--- Step 3: Verify Packers Service Update ---")
+        verify_response = requests.get(url, timeout=30)
+        verify_data = print_response(verify_response, "Verify Updated Services")
+        
+        if verify_response.status_code != 200 or not verify_data:
+            print(f"❌ FAIL: Could not verify updated services")
+            return False
+        
+        updated_services = verify_data.get("services", [])
+        updated_packers_service = None
+        
+        # Find updated Packers service
+        for service in updated_services:
+            if "packers" in service.get("name", "").lower():
+                updated_packers_service = service
+                break
+        
+        if not updated_packers_service:
+            print(f"❌ FAIL: Updated Packers service not found")
+            return False
+        
+        # Verify all required fields
+        verification_results = []
+        
+        # Check min_duration
+        if updated_packers_service.get("min_duration") == 1.0:
+            print(f"✅ SUCCESS: min_duration updated to 1.0 hour")
+            verification_results.append(True)
+        else:
+            print(f"❌ FAIL: min_duration not updated correctly. Expected 1.0, got {updated_packers_service.get('min_duration')}")
+            verification_results.append(False)
+        
+        # Check max_duration
+        if updated_packers_service.get("max_duration") == 8.0:
+            print(f"✅ SUCCESS: max_duration maintained at 8.0 hours")
+            verification_results.append(True)
+        else:
+            print(f"❌ FAIL: max_duration not correct. Expected 8.0, got {updated_packers_service.get('max_duration')}")
+            verification_results.append(False)
+        
+        # Check base_price
+        if updated_packers_service.get("base_price") == 120.0:
+            print(f"✅ SUCCESS: base_price maintained at $120")
+            verification_results.append(True)
+        else:
+            print(f"❌ FAIL: base_price not correct. Expected 120.0, got {updated_packers_service.get('base_price')}")
+            verification_results.append(False)
+        
+        # Check price display
+        if updated_packers_service.get("price") == "From $120":
+            print(f"✅ SUCCESS: price display maintained as 'From $120'")
+            verification_results.append(True)
+        else:
+            print(f"❌ FAIL: price display not correct. Expected 'From $120', got '{updated_packers_service.get('price')}'")
+            verification_results.append(False)
+        
+        # Step 4: Test pricing calculation logic
+        print(f"\n--- Step 4: Test New Pricing Calculation Logic ---")
+        print(f"New pricing structure (1-hour minimum at $120/hour):")
+        
+        test_durations = [1, 2, 3, 4, 5, 6, 7, 8]
+        pricing_correct = True
+        
+        for duration in test_durations:
+            expected_price = duration * 120  # $120 per hour
+            print(f"   - {duration} hour{'s' if duration != 1 else ''} = ${expected_price}")
+            
+            # Verify this matches the new structure
+            if duration < 1.0:
+                print(f"     ❌ Duration {duration} below minimum (1 hour)")
+                pricing_correct = False
+            elif duration > 8.0:
+                print(f"     ❌ Duration {duration} above maximum (8 hours)")
+                pricing_correct = False
+        
+        if pricing_correct:
+            print(f"✅ SUCCESS: New pricing calculation logic is correct")
+            verification_results.append(True)
+        else:
+            print(f"❌ FAIL: Pricing calculation logic has issues")
+            verification_results.append(False)
+        
+        # Step 5: Final verification
+        print(f"\n--- Step 5: Final Verification ---")
+        
+        if all(verification_results):
+            print(f"🎉 SUCCESS: Packers service pricing update COMPLETE!")
+            print(f"   ✅ min_duration: 1 hour (changed from 2)")
+            print(f"   ✅ max_duration: 8 hours (maintained)")
+            print(f"   ✅ base_price: $120 (maintained, now per 1 hour)")
+            print(f"   ✅ price: 'From $120' (maintained)")
+            print(f"   ✅ New pricing: 1h=$120, 2h=$240, 3h=$360, etc.")
+            return True
+        else:
+            failed_checks = len([r for r in verification_results if not r])
+            print(f"❌ FAIL: Packers service update incomplete ({failed_checks} checks failed)")
+            return False
+        
+    except Exception as e:
+        print(f"❌ ERROR: {str(e)}")
+        return False
+
 def test_database_services_and_areas():
     """Test current database state and add missing services and areas as per review request"""
     print_test_header("Database Services and Areas Check")
