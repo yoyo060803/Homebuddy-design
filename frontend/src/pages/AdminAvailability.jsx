@@ -481,22 +481,14 @@ const AdminAvailability = () => {
     
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'add_time_slot', time: newTimeSlot })
-      });
-
-      const data = await response.json();
-      if (data.success) {
-        showMessage('success', data.message);
-        setCustomTimeSlots(data.time_slots);
-        setAllDefaultSlots(data.time_slots);
-        setNewTimeSlot('');
-        fetchBlockedSlotsForDate(formatDate(selectedDate));
-      } else {
-        showMessage('error', data.message);
-      }
+      // For now, just add to local state since backend doesn't support custom time slots
+      const updatedSlots = [...(customTimeSlots || []), newTimeSlot];
+      setCustomTimeSlots(updatedSlots);
+      setAllDefaultSlots(updatedSlots);
+      setNewTimeSlot('');
+      
+      showMessage('success', `Added time slot: ${newTimeSlot}`);
+      fetchBlockedSlotsForDate(formatDate(selectedDate));
     } catch (error) {
       showMessage('error', 'Failed to add time slot');
     } finally {
