@@ -457,8 +457,14 @@ const AdminAvailability = () => {
     
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${date}`, {
-        method: 'DELETE'
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php`, {
+        method: 'DELETE',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          date: date
+        })
       });
 
       const data = await response.json();
