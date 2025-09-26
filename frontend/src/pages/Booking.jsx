@@ -145,6 +145,7 @@ export default function Booking() {
       }, 0);
     }
 
+    // Add null check for selectedDuration to prevent toString error
     return selectedDuration || 1;
   };
 
