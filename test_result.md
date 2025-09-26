@@ -538,6 +538,18 @@ backend:
           agent: "testing"
           comment: "✅ SUCCESS: PUT /api/admin/services/area-price API working perfectly. Successfully updated Living Room Small size price from $45 to $50 and duration from 0.75 to 1.0 hours for House Cleaning service. Response structure matches ServiceManagementResponse model with success=true and updated area pricing data. API correctly handles nested area and size updates in MongoDB."
 
+  - task: "Packers Service Pricing Update"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "✅ SUCCESS: Packers service pricing successfully updated to correct values as per review request. Updated base_price from $80 to $120 (for minimum 2 hours), display price from 'From $80' to 'From $120', maintained min_duration: 2 hours and max_duration: 8 hours. Verified pricing calculation logic works correctly: 2h=$120, 3h=$180, 4h=$240, etc. at $60/hour rate. GET /api/admin/services returns updated Packers data correctly. All 4 test cases passed: current service data retrieval, pricing update, verification, and calculation logic validation."
+
   - task: "Admin Panel Time Management - Add/Delete Time Slots"
     implemented: true
     working: true
