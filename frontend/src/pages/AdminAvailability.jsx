@@ -435,7 +435,7 @@ const AdminAvailability = () => {
       const defaultSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
       
       for (const slot of defaultSlots) {
-        await fetch(`${BACKEND_URL}/api/admin/block-slot`, {
+        await fetch(`${BACKEND_URL}/api/admin-block-slot.php`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ date, time: slot })
