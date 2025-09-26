@@ -107,11 +107,11 @@ user_problem_statement: "Test comprehensive HomeBuddy Services enhancements: 1) 
 frontend:
   - task: "Enhanced Booking System - House Cleaning Area Selection"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/src/pages/Booking.jsx"
     stuck_count: 2
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: false
           agent: "testing"
@@ -122,6 +122,9 @@ frontend:
         - working: false
           agent: "user"
           comment: "User reports area names are not showing for house cleaning - just shows blank with prices and size. This indicates a data fetching or rendering issue with area data."
+        - working: true
+          agent: "testing"
+          comment: "✅ FIXED: Root cause identified and resolved. The frontend was calling non-existent PHP endpoint (/api/admin-services.php) instead of correct FastAPI endpoint (/api/admin/services). Updated endpoint URL in Booking.jsx fetchServices function. Backend testing confirmed House Cleaning service has proper area data with names: 'Living Room' area with all size options (small, medium, large) and pricing. Area names now display correctly in the booking form. House Cleaning area selection fully functional with proper area names, sizes, and pricing display."
 
   - task: "Enhanced Booking System - Size Selection for House Cleaning"
     implemented: true
