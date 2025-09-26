@@ -72,6 +72,9 @@ export default function Booking() {
   };
 
   const handleServiceChange = (serviceName) => {
+    console.log('🎯 Service selection changed to:', serviceName);
+    console.log('🔍 Available services:', services);
+    
     setSelectedService(serviceName);
     // Reset area and size selections when changing service
     setSelectedAreas([]);
@@ -79,13 +82,19 @@ export default function Booking() {
     
     // Set appropriate default duration for the service
     const serviceData = services.find(service => service.name === serviceName);
+    console.log('📊 Selected service data:', serviceData);
+    console.log('🏠 Service has areas:', !!serviceData?.areas);
+    console.log('📋 Areas count:', serviceData?.areas?.length || 0);
+    
     if (serviceData && serviceName !== 'House Cleaning') {
       // Ensure minDuration exists and is a valid number, with proper null checks
       const minDuration = serviceData.minDuration || serviceData.min_duration || 1;
       setSelectedDuration(minDuration);
+      console.log('⏱️ Set duration for other service:', minDuration);
     } else {
       // Reset to default for House Cleaning or if service data is missing
       setSelectedDuration(1);
+      console.log('🏠 Reset duration for House Cleaning');
     }
   };
 
