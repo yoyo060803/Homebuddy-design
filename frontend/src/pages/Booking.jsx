@@ -420,20 +420,30 @@ export default function Booking() {
                     {selectedService && selectedService !== 'House Cleaning' && (
                       <div className="space-y-2">
                         <Label htmlFor="duration" className="text-base font-medium">Service Duration *</Label>
-                        <Select value={selectedDuration.toString()} onValueChange={(value) => setSelectedDuration(parseInt(value))}>
+                        <Select 
+                          value={(selectedDuration || 1).toString()} 
+                          onValueChange={(value) => setSelectedDuration(parseInt(value) || 1)}
+                        >
                           <SelectTrigger className="h-12">
                             <SelectValue placeholder="Select duration" />
                           </SelectTrigger>
                           <SelectContent>
-                            {Array.from({ length: getSelectedServiceData()?.maxDuration - getSelectedServiceData()?.minDuration + 1 }, (_, i) => {
-                              const hours = getSelectedServiceData()?.minDuration + i;
-                              const price = calculatePrice();
+                            {Array.from({ 
+                              length: (getSelectedServiceData()?.maxDuration || 3) - (getSelectedServiceData()?.minDuration || 1) + 1 
+                            }, (_, i) => {
+                              const serviceData = getSelectedServiceData();
+                              const minDuration = serviceData?.minDuration || 1;
+                              const hours = minDuration + i;
+                              const basePrice = parseInt((serviceData?.price || 'From $50').replace(/[^0-9]/g, '')) || 50;
+                              const currentDuration = selectedDuration || 1;
+                              const price = basePrice * hours;
+                              
                               return (
                                 <SelectItem key={hours} value={hours.toString()}>
                                   <div className="flex justify-between items-center w-full">
                                     <span>{hours} hour{hours > 1 ? 's' : ''}</span>
                                     <Badge variant="secondary" className="ml-2">
-                                      ${Math.round(price * hours / selectedDuration)}
+                                      ${price}
                                     </Badge>
                                   </div>
                                 </SelectItem>
@@ -441,10 +451,10 @@ export default function Booking() {
                             })}
                           </SelectContent>
                         </Select>
-                        {selectedDuration > 0 && (
+                        {(selectedDuration || 0) > 0 && (
                           <div className="bg-blue-50 p-3 rounded-lg">
                             <p className="text-blue-800 font-medium">
-                              Duration: {selectedDuration} hour{selectedDuration > 1 ? 's' : ''} | Estimated Cost: ${calculatePrice()}
+                              Duration: {selectedDuration || 1} hour{(selectedDuration || 1) > 1 ? 's' : ''} | Estimated Cost: ${calculatePrice()}
                             </p>
                           </div>
                         )}
