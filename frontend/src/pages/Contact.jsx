@@ -187,7 +187,7 @@ export default function Contact() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-gray-900">Phone</h3>
-                      <p className="text-gray-600">(778) 710-4574</p>
+                      <p className="text-gray-600">(672) 667-5355</p>
                       <p className="text-sm text-gray-500">Mon-Fri 8AM-8PM</p>
                     </div>
                   </div>
