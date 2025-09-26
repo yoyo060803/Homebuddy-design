@@ -1199,8 +1199,13 @@ def run_all_tests():
     test_results = []
     booking_id = None
     
-    # PRIORITY 1: DATABASE SERVICES AND AREAS CHECK (Review Request)
-    print(f"\n🎯 PRIORITY 1: DATABASE SERVICES AND AREAS CHECK")
+    # PRIORITY 1: HOUSE CLEANING AREA DATA STRUCTURE CHECK (Review Request)
+    print(f"\n🎯 PRIORITY 1: HOUSE CLEANING AREA DATA STRUCTURE CHECK")
+    area_structure_result = test_house_cleaning_area_data_structure()
+    test_results.append(("House Cleaning Area Data Structure Check", area_structure_result))
+    
+    # PRIORITY 2: DATABASE SERVICES AND AREAS CHECK (Review Request)
+    print(f"\n🎯 PRIORITY 2: DATABASE SERVICES AND AREAS CHECK")
     database_result = test_database_services_and_areas()
     test_results.append(("Database Services and Areas Check", database_result))
     
