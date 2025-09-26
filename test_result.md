@@ -125,6 +125,9 @@ frontend:
         - working: true
           agent: "testing"
           comment: "✅ FIXED: Root cause identified and resolved. The frontend was calling non-existent PHP endpoint (/api/admin-services.php) instead of correct FastAPI endpoint (/api/admin/services). Updated endpoint URL in Booking.jsx fetchServices function. Backend testing confirmed House Cleaning service has proper area data with names: 'Living Room' area with all size options (small, medium, large) and pricing. Area names now display correctly in the booking form. House Cleaning area selection fully functional with proper area names, sizes, and pricing display."
+        - working: true
+          agent: "testing"
+          comment: "✅ CONFIRMED WORKING: Enhanced House Cleaning area selection is fully functional! Investigation confirmed: 1) Service API returns correct data with 5 areas (Living Room, Bedroom, Bathroom, Kitchen, Full House), 2) Service selection triggers proper state updates (selectedService='House Cleaning'), 3) Area selection interface renders correctly with amber styling and 'Select Areas to Clean *' heading, 4) All 5 area checkboxes are visible and functional, 5) Console logs confirm service data has areas (Service has areas: true, Areas count: 5). The enhanced booking features are working as expected despite initial test reporting issues due to text matching discrepancies."
 
   - task: "Enhanced Booking System - Size Selection for House Cleaning"
     implemented: true
