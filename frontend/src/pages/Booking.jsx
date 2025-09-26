@@ -135,7 +135,7 @@ export default function Booking() {
     console.log('📋 Areas count:', serviceData?.areas?.length || 0);
     
     if (serviceData && serviceName !== 'House Cleaning') {
-      // Ensure minDuration exists and is a valid number, with proper null checks
+      // Ensure minDuration exists and is a valid number, default to 1
       const minDuration = serviceData.minDuration || serviceData.min_duration || 1;
       setSelectedDuration(minDuration);
       console.log('⏱️ Set duration for other service:', minDuration);
