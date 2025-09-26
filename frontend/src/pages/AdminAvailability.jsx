@@ -405,7 +405,7 @@ const AdminAvailability = () => {
   const fetchCustomTimeSlots = async () => {
     try {
       // Use the correct FastAPI endpoint for getting blocked slots which includes all_default_slots
-      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots/${formatDate(selectedDate)}`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${formatDate(selectedDate)}`);
       const data = await response.json();
       
       if (data && Array.isArray(data.all_default_slots)) {
