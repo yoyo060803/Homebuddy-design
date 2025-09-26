@@ -110,7 +110,7 @@ export const Navigation = () => {
                 <div className="pt-4 border-t border-amber-200">
                   <div className="flex items-center space-x-2 text-gray-700 mb-4 bg-white/70 px-3 py-2 rounded-lg">
                     <Phone size={16} />
-                    <span>(778) 710-4574</span>
+                    <span>(672) 667-5355</span>
                   </div>
                   <Button 
                     onClick={() => {
