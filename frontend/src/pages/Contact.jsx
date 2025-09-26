@@ -29,7 +29,7 @@ export default function Contact() {
     }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!formData.name || !formData.email || !formData.message) {
@@ -37,17 +37,38 @@ export default function Contact() {
       return;
     }
 
-    console.log('Contact form submitted:', formData);
-    toast.success("Message sent successfully! We'll get back to you within 24 hours.");
-    
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    });
+    try {
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      
+      const response = await fetch(`${BACKEND_URL}/api/contact-form.php`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        toast.success(result.message || "Message sent successfully! We'll get back to you within 24 hours.");
+        
+        // Reset form
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          subject: '',
+          message: ''
+        });
+      } else {
+        toast.error(result.error || "Failed to send message. Please try again.");
+      }
+      
+    } catch (error) {
+      console.error('Contact form error:', error);
+      toast.error("Failed to send message. Please try again or contact us directly at (672) 667-5355.");
+    }
   };
 
   const handleChatSubmit = (e) => {
