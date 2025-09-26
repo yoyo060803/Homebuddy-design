@@ -401,12 +401,21 @@ const AdminAvailability = () => {
     try {
       const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php?action=get_time_slots`);
       const data = await response.json();
-      if (data.success) {
+      if (data.success && Array.isArray(data.time_slots)) {
         setCustomTimeSlots(data.time_slots);
         setAllDefaultSlots(data.time_slots);
+      } else {
+        // Set default time slots if API fails or returns invalid data
+        const defaultSlots = ['9:00 AM', '12:00 PM', '2:00 PM', '5:00 PM'];
+        setCustomTimeSlots(defaultSlots);
+        setAllDefaultSlots(defaultSlots);
       }
     } catch (error) {
       console.error('Error fetching time slots:', error);
+      // Set default time slots if API fails
+      const defaultSlots = ['9:00 AM', '12:00 PM', '2:00 PM', '5:00 PM'];
+      setCustomTimeSlots(defaultSlots);
+      setAllDefaultSlots(defaultSlots);
     }
   };
 
