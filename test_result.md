@@ -136,7 +136,7 @@ frontend:
     implemented: true
     working: false
     file: "/app/frontend/src/pages/Booking.jsx"
-    stuck_count: 1
+    stuck_count: 2
     priority: "high"
     needs_retesting: true
     status_history:
@@ -146,6 +146,9 @@ frontend:
         - working: false
           agent: "testing"
           comment: "Duration selection for other services (Lawn Mowing, Packers) is not appearing in the UI. When these services are selected, the duration selection interface does not show up. The code contains the logic but it's not being triggered properly."
+        - working: false
+          agent: "user"
+          comment: "User reports JavaScript error when selecting other services: 'Uncaught TypeError: Cannot read properties of undefined (reading 'toString')' at line 418 in Booking.jsx. Issue occurs when clicking on other services like lawn mowing or packers - causes blank screen."
 
   - task: "Booking Form Basic Functionality"
     implemented: true
