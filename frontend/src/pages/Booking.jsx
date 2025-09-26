@@ -713,10 +713,25 @@ export default function Booking() {
               {selectedDate && (
                 <Card className="shadow-lg border-0">
                   <CardHeader>
-                    <CardTitle className="flex items-center space-x-2">
-                      <Clock size={20} />
-                      <span>Available Times</span>
-                    </CardTitle>
+                    <div className="flex items-center justify-between">
+                      <CardTitle className="flex items-center space-x-2">
+                        <Clock size={20} />
+                        <span>Available Times</span>
+                      </CardTitle>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        onClick={async () => {
+                          console.log('🔄 Manually refreshing time slots...');
+                          const slots = await getAvailableSlots();
+                          setAvailableSlots(slots);
+                        }}
+                        className="text-xs"
+                      >
+                        🔄 Refresh Time Slots
+                      </Button>
+                    </div>
                     <CardDescription>
                       {selectedDate.toDateString()}
                     </CardDescription>
