@@ -489,6 +489,18 @@ backend:
           agent: "testing"
           comment: "✅ SUCCESS: PUT /api/admin/services/area-price API working perfectly. Successfully updated Living Room Small size price from $45 to $50 and duration from 0.75 to 1.0 hours for House Cleaning service. Response structure matches ServiceManagementResponse model with success=true and updated area pricing data. API correctly handles nested area and size updates in MongoDB."
 
+  - task: "Admin Panel Time Management - Add/Delete Time Slots"
+    implemented: true
+    working: false
+    file: "/app/frontend/src/pages/AdminAvailability.jsx"
+    stuck_count: 1
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+          agent: "user"
+          comment: "User reports admin panel shows blank screen when adding or deleting time slots with JavaScript error: 'Uncaught TypeError: Cannot read properties of undefined (reading 'map')' at line 809 in AdminAvailability.jsx. This occurs during time slot management operations."
+
 agent_communication:
     - agent: "testing"
       message: "CRITICAL FINDING: There is a major discrepancy between the enhanced booking system code in Booking.jsx and the actual UI being served. The code contains sophisticated area selection for House Cleaning, duration selection for other services, and dynamic price calculation, but the live interface shows only a basic booking form. This suggests either: 1) Build/compilation issues preventing the enhanced code from being served, 2) Caching issues, 3) Wrong component being imported/served, or 4) JavaScript errors preventing the enhanced features from rendering. The main agent needs to investigate why the enhanced Booking.jsx component is not being properly served to users. Frontend service restart did not resolve the issue."
