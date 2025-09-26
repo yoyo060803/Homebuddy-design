@@ -65,7 +65,7 @@ const AdminAvailability = () => {
   const fetchBlockedSlotsForDate = async (date) => {
     setLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots/${date}`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${date}`);
       const data = await response.json();
       
       setBlockedSlots(data.blocked_slots || []);
