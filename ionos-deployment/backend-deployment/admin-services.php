@@ -67,8 +67,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
             $params[] = $input['description'];
         }
         if (isset($input['price'])) {
+            // Update display price
             $updates[] = "price = ?";
             $params[] = $input['price'];
+            
+            // Extract numeric value and update base_price automatically
+            $numeric_price = 0;
+            if (preg_match('/\$?(\d+(?:\.\d+)?)/', $input['price'], $matches)) {
+                $numeric_price = floatval($matches[1]);
+            }
+            
+            $updates[] = "base_price = ?";
+            $params[] = $numeric_price;
+            
+            error_log("Price update: display='{$input['price']}', base_price=$numeric_price");
         }
         if (isset($input['duration'])) {
             $updates[] = "duration = ?";
