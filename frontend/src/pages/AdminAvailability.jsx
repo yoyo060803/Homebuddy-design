@@ -404,21 +404,23 @@ const AdminAvailability = () => {
   // Time Management Functions
   const fetchCustomTimeSlots = async () => {
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php?action=get_time_slots`);
+      // Use the correct FastAPI endpoint for getting blocked slots which includes all_default_slots
+      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots/${formatDate(selectedDate)}`);
       const data = await response.json();
-      if (data.success && Array.isArray(data.time_slots)) {
-        setCustomTimeSlots(data.time_slots);
-        setAllDefaultSlots(data.time_slots);
+      
+      if (data && Array.isArray(data.all_default_slots)) {
+        setCustomTimeSlots(data.all_default_slots);
+        setAllDefaultSlots(data.all_default_slots);
       } else {
         // Set default time slots if API fails or returns invalid data
-        const defaultSlots = ['9:00 AM', '12:00 PM', '2:00 PM', '5:00 PM'];
+        const defaultSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
         setCustomTimeSlots(defaultSlots);
         setAllDefaultSlots(defaultSlots);
       }
     } catch (error) {
       console.error('Error fetching time slots:', error);
       // Set default time slots if API fails
-      const defaultSlots = ['9:00 AM', '12:00 PM', '2:00 PM', '5:00 PM'];
+      const defaultSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
       setCustomTimeSlots(defaultSlots);
       setAllDefaultSlots(defaultSlots);
     }
