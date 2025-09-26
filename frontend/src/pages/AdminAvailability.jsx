@@ -532,21 +532,25 @@ const AdminAvailability = () => {
     setBookingLoading(true);
     try {
       const url = status 
-        ? `${BACKEND_URL}/api/admin-booking-management.php?status=${status}`
-        : `${BACKEND_URL}/api/admin-booking-management.php`;
+        ? `${BACKEND_URL}/api/bookings?status=${status}`
+        : `${BACKEND_URL}/api/bookings`;
       
       const response = await fetch(url);
       const data = await response.json();
       
       if (data.success) {
-        setAllBookings(data.bookings);
-        const pending = data.bookings.filter(booking => booking.status === 'pending');
+        setAllBookings(data.bookings || []);
+        const pending = (data.bookings || []).filter(booking => booking.status === 'pending');
         setPendingBookings(pending);
       } else {
         showMessage('error', 'Failed to fetch bookings');
+        setAllBookings([]);
+        setPendingBookings([]);
       }
     } catch (error) {
       showMessage('error', 'Error fetching bookings');
+      setAllBookings([]);
+      setPendingBookings([]);
     } finally {
       setBookingLoading(false);
     }
