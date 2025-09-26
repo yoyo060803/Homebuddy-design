@@ -363,7 +363,18 @@ export default function Booking() {
                   <form onSubmit={handleSubmit} className="space-y-6">
                     {/* Service Selection */}
                     <div className="space-y-2">
-                      <Label htmlFor="service" className="text-base font-medium">Select Service *</Label>
+                      <div className="flex items-center justify-between">
+                        <Label htmlFor="service" className="text-base font-medium">Select Service *</Label>
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="sm"
+                          onClick={() => fetchServices(true)}
+                          className="text-xs"
+                        >
+                          🔄 Refresh Prices
+                        </Button>
+                      </div>
                       <Select value={selectedService} onValueChange={handleServiceChange}>
                         <SelectTrigger className="h-12">
                           <SelectValue placeholder="Choose a service" />
