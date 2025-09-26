@@ -117,16 +117,17 @@ export default function Booking() {
 
     if (selectedService === 'House Cleaning' && selectedAreas.length > 0) {
       return selectedAreas.reduce((total, areaId) => {
-        const area = serviceData.areas.find(a => a.id === areaId);
+        const area = serviceData.areas?.find(a => a.id === areaId);
         const size = selectedSizes[areaId] || 'small';
-        return total + (area ? area.sizes[size].price : 0);
+        return total + (area?.sizes?.[size]?.price || 0);
       }, 0);
     }
 
     // For other services, use base price multiplied by duration
     if (selectedService !== 'House Cleaning') {
-      const basePrice = parseInt(serviceData.price.replace(/[^0-9]/g, ''));
-      return basePrice * selectedDuration;
+      const basePrice = parseInt((serviceData.price || 'From $50').replace(/[^0-9]/g, '')) || 50;
+      const duration = selectedDuration || 1;
+      return basePrice * duration;
     }
 
     return 0;
