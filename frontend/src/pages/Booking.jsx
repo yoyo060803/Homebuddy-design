@@ -217,13 +217,20 @@ export default function Booking() {
   useEffect(() => {
     fetchServices();
     
-    // Set up periodic refresh every 30 seconds to get updated prices
-    const refreshInterval = setInterval(() => {
-      fetchServices(false); // Silent refresh
+    // Set up periodic refresh every 30 seconds to get updated prices and time slots
+    const refreshInterval = setInterval(async () => {
+      fetchServices(false); // Silent refresh for services
+      
+      // Also refresh time slots if a date is selected
+      if (selectedDate) {
+        const slots = await getAvailableSlots();
+        setAvailableSlots(slots);
+        console.log('🔄 Auto-refreshed time slots:', slots.length, 'slots available');
+      }
     }, 30000);
     
     return () => clearInterval(refreshInterval);
-  }, []);
+  }, [selectedDate]); // Add selectedDate dependency
 
   useEffect(() => {
     fetchServices();
