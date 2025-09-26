@@ -80,7 +80,12 @@ export default function Booking() {
     // Set appropriate default duration for the service
     const serviceData = services.find(service => service.name === serviceName);
     if (serviceData && serviceName !== 'House Cleaning') {
-      setSelectedDuration(serviceData.minDuration);
+      // Ensure minDuration exists and is a valid number
+      const minDuration = serviceData.minDuration || 1;
+      setSelectedDuration(minDuration);
+    } else {
+      // Reset to default for House Cleaning or if service data is missing
+      setSelectedDuration(1);
     }
   };
 
