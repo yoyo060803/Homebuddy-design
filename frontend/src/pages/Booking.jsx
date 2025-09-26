@@ -431,10 +431,10 @@ export default function Booking() {
                           </SelectTrigger>
                           <SelectContent>
                             {Array.from({ 
-                              length: (getSelectedServiceData()?.maxDuration || 3) - (getSelectedServiceData()?.minDuration || 1) + 1 
+                              length: Math.max(1, (getSelectedServiceData()?.maxDuration || getSelectedServiceData()?.max_duration || 3) - (getSelectedServiceData()?.minDuration || getSelectedServiceData()?.min_duration || 1) + 1)
                             }, (_, i) => {
                               const serviceData = getSelectedServiceData();
-                              const minDuration = serviceData?.minDuration || 1;
+                              const minDuration = serviceData?.minDuration || serviceData?.min_duration || 1;
                               const hours = minDuration + i;
                               const basePrice = parseInt((serviceData?.price || 'From $50').replace(/[^0-9]/g, '')) || 50;
                               const currentDuration = selectedDuration || 1;
