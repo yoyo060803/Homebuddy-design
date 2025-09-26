@@ -28,6 +28,16 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
         $pdo = new PDO("mysql:host=$host;dbname=$database;charset=utf8mb4", $username, $password);
         $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
         
+        // Get active time slots from database
+        $stmt = $pdo->prepare("SELECT time_slot FROM time_slots WHERE is_active = TRUE ORDER BY time_slot");
+        $stmt->execute();
+        $active_time_slots = $stmt->fetchAll(PDO::FETCH_COLUMN);
+        
+        // If no time slots in database, use defaults
+        if (empty($active_time_slots)) {
+            $active_time_slots = $default_slots;
+        }
+        
         // Get blocked slots for the date
         $stmt = $pdo->prepare("SELECT slots FROM blocked_slots WHERE date = ?");
         $stmt->execute([$date]);
@@ -39,14 +49,14 @@ if ($_SERVER['REQUEST_METHOD'] == 'GET') {
         }
         
         // Calculate available slots
-        $available_slots = array_values(array_diff($default_slots, $blocked_slots));
+        $available_slots = array_values(array_diff($active_time_slots, $blocked_slots));
         
         echo json_encode([
             'success' => true,
             'date' => $date,
             'available_slots' => $available_slots,
             'blocked_slots' => $blocked_slots,
-            'all_slots' => $default_slots
+            'all_slots' => $active_time_slots
         ]);
         
     } catch (Exception $e) {
