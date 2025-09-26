@@ -1064,6 +1064,11 @@ def run_all_tests():
     test_results = []
     booking_id = None
     
+    # PRIORITY 1: DATABASE SERVICES AND AREAS CHECK (Review Request)
+    print(f"\n🎯 PRIORITY 1: DATABASE SERVICES AND AREAS CHECK")
+    database_result = test_database_services_and_areas()
+    test_results.append(("Database Services and Areas Check", database_result))
+    
     # NEW PENDING BOOKING FLOW TESTS (HIGH PRIORITY)
     print(f"\n📋 NEW PENDING BOOKING FLOW TESTS")
     
