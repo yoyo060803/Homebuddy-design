@@ -180,6 +180,13 @@ export default function Booking() {
 
   useEffect(() => {
     fetchServices();
+    
+    // Set up periodic refresh every 30 seconds to get updated prices
+    const refreshInterval = setInterval(() => {
+      fetchServices(false); // Silent refresh
+    }, 30000);
+    
+    return () => clearInterval(refreshInterval);
   }, []);
 
   useEffect(() => {
