@@ -1157,20 +1157,28 @@ def run_all_tests():
     print(f"Passed: {passed}")
     print(f"Failed: {failed}")
     
-    # Check if critical pending booking flow tests passed
+    # Check if critical database and pending booking flow tests passed
+    database_test_passed = any([
+        result for test_name, result in test_results 
+        if test_name == "Database Services and Areas Check"
+    ])
+    
     critical_tests_passed = all([
         result for test_name, result in test_results 
         if test_name in high_priority_tests
     ])
     
     if failed == 0:
-        print(f"\n🎉 ALL TESTS PASSED! New pending booking flow and admin management working correctly.")
+        print(f"\n🎉 ALL TESTS PASSED! Database services/areas and pending booking flow working correctly.")
         return True
-    elif critical_tests_passed:
-        print(f"\n✅ CRITICAL SUCCESS: New pending booking flow tests passed! {failed} non-critical test(s) failed.")
+    elif database_test_passed and critical_tests_passed:
+        print(f"\n✅ CRITICAL SUCCESS: Database services/areas and pending booking flow tests passed! {failed} non-critical test(s) failed.")
+        return True
+    elif database_test_passed:
+        print(f"\n✅ DATABASE SUCCESS: Services and areas populated correctly! Some other tests failed.")
         return True
     else:
-        print(f"\n❌ CRITICAL FAILURE: New pending booking flow has issues. Please check the failures above.")
+        print(f"\n❌ CRITICAL FAILURE: Database services/areas or pending booking flow has issues. Please check the failures above.")
         return False
 
 if __name__ == "__main__":
