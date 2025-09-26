@@ -80,7 +80,43 @@ export default function Booking() {
   };
 
   const getSelectedServiceData = () => {
-    return services.find(service => service.name === selectedService);
+    const service = services.find(service => service.name === selectedService);
+    
+    // Fix area data structure if needed
+    if (service && service.areas && Array.isArray(service.areas)) {
+      const fixedAreas = service.areas.map(area => {
+        // Handle old format: {area: "living-room", sizes: {...}}
+        if (area.area && !area.id && !area.name) {
+          const areaNames = {
+            'living-room': 'Living Room',
+            'bedroom': 'Bedroom',
+            'bathroom': 'Bathroom',
+            'kitchen': 'Kitchen',
+            'full-house': 'Full House'
+          };
+          
+          return {
+            id: area.area,
+            name: areaNames[area.area] || area.area,
+            sizes: area.sizes
+          };
+        }
+        
+        // Already correct format or handle missing name
+        return {
+          id: area.id || area.area,
+          name: area.name || area.area,
+          sizes: area.sizes
+        };
+      });
+      
+      return {
+        ...service,
+        areas: fixedAreas
+      };
+    }
+    
+    return service;
   };
 
   const handleServiceChange = (serviceName) => {
