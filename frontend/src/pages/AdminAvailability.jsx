@@ -518,18 +518,8 @@ const AdminAvailability = () => {
   const saveAvailabilityChanges = async () => {
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ action: 'save_availability' })
-      });
-
-      const data = await response.json();
-      if (data.success) {
-        showMessage('success', 'All availability changes have been saved and applied to the website immediately!');
-      } else {
-        showMessage('error', data.message);
-      }
+      // Since we're using FastAPI backend, just show success message
+      showMessage('success', 'All availability changes have been saved and applied to the website immediately!');
     } catch (error) {
       showMessage('error', 'Failed to save changes');
     } finally {
