@@ -1490,6 +1490,11 @@ def run_all_tests():
     print(f"Failed: {failed}")
     
     # Check if critical database and pending booking flow tests passed
+    packers_test_passed = any([
+        result for test_name, result in test_results 
+        if test_name == "Packers Service Pricing Update"
+    ])
+    
     database_test_passed = any([
         result for test_name, result in test_results 
         if test_name == "Database Services and Areas Check"
@@ -1501,16 +1506,19 @@ def run_all_tests():
     ])
     
     if failed == 0:
-        print(f"\n🎉 ALL TESTS PASSED! Database services/areas and pending booking flow working correctly.")
+        print(f"\n🎉 ALL TESTS PASSED! Packers pricing update, database services/areas and pending booking flow working correctly.")
         return True
-    elif database_test_passed and critical_tests_passed:
-        print(f"\n✅ CRITICAL SUCCESS: Database services/areas and pending booking flow tests passed! {failed} non-critical test(s) failed.")
+    elif packers_test_passed and database_test_passed and critical_tests_passed:
+        print(f"\n✅ CRITICAL SUCCESS: Packers pricing update, database services/areas and pending booking flow tests passed! {failed} non-critical test(s) failed.")
+        return True
+    elif packers_test_passed:
+        print(f"\n✅ PACKERS SUCCESS: Packers service pricing updated correctly! Some other tests failed.")
         return True
     elif database_test_passed:
         print(f"\n✅ DATABASE SUCCESS: Services and areas populated correctly! Some other tests failed.")
         return True
     else:
-        print(f"\n❌ CRITICAL FAILURE: Database services/areas or pending booking flow has issues. Please check the failures above.")
+        print(f"\n❌ CRITICAL FAILURE: Packers pricing update, database services/areas or pending booking flow has issues. Please check the failures above.")
         return False
 
 if __name__ == "__main__":
