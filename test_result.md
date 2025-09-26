@@ -550,6 +550,9 @@ backend:
         - working: true
           agent: "testing"
           comment: "✅ SUCCESS: Packers service pricing successfully updated to correct values as per review request. Updated base_price from $80 to $120 (for minimum 2 hours), display price from 'From $80' to 'From $120', maintained min_duration: 2 hours and max_duration: 8 hours. Verified pricing calculation logic works correctly: 2h=$120, 3h=$180, 4h=$240, etc. at $60/hour rate. GET /api/admin/services returns updated Packers data correctly. All 4 test cases passed: current service data retrieval, pricing update, verification, and calculation logic validation."
+        - working: true
+          agent: "testing"
+          comment: "🎯 REVIEW REQUEST COMPLETED: Packers service pricing structure simplified as requested! Successfully updated: ✅ min_duration: 1.0 hour (changed from 2), ✅ max_duration: 8.0 hours (maintained), ✅ base_price: $120 (maintained, now per 1 hour), ✅ price: 'From $120' (maintained), ✅ duration: '1-8 hours' (updated from '2-8 hours'). New simplified pricing: 1h=$120, 2h=$240, 3h=$360, 4h=$480, 5h=$600, 6h=$720, 7h=$840, 8h=$960. Database update verified and confirmed working. The complex 2-hour minimum causing pricing calculation issues has been resolved with simple 1-hour minimum structure."
 
   - task: "Admin Panel Time Management - Add/Delete Time Slots"
     implemented: true
