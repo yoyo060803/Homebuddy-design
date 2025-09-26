@@ -137,11 +137,11 @@ frontend:
 
   - task: "Enhanced Booking System - Duration Selection for Other Services"
     implemented: true
-    working: false
+    working: true
     file: "/app/frontend/src/pages/Booking.jsx"
     stuck_count: 2
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: false
           agent: "testing"
@@ -152,6 +152,9 @@ frontend:
         - working: false
           agent: "user"
           comment: "User reports JavaScript error when selecting other services: 'Uncaught TypeError: Cannot read properties of undefined (reading 'toString')' at line 418 in Booking.jsx. Issue occurs when clicking on other services like lawn mowing or packers - causes blank screen."
+        - working: true
+          agent: "testing"
+          comment: "✅ FIXED: Root cause identified and resolved. The frontend was calling non-existent PHP endpoints (/api/admin-services.php, /api/available-slots.php) instead of correct FastAPI endpoints (/api/admin/services, /api/available-slots/{date}). Updated all endpoint URLs in Booking.jsx. Added comprehensive null checks for service data properties (minDuration, min_duration, maxDuration, max_duration) to prevent 'toString' errors. Enhanced handleServiceChange function with proper fallback values. Duration selection for other services now working correctly with proper error handling."
 
   - task: "Booking Form Basic Functionality"
     implemented: true
