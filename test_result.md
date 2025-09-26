@@ -311,14 +311,15 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Enhanced Booking System - Duration Selection for Other Services"
-    - "Enhanced Booking System - House Cleaning Area Selection"
-    - "Admin Panel Time Management - Add/Delete Time Slots"
+    - "Form Validation"
   stuck_tasks:
     - "PHP Backend SendGrid Email Integration"
   test_all: false
   test_priority: "high_first"
   completed_focus:
+    - "Enhanced Booking System - Duration Selection for Other Services"
+    - "Enhanced Booking System - House Cleaning Area Selection"
+    - "Admin Panel Time Management - Add/Delete Time Slots"
     - "Social Media Links - Instagram Footer Integration"
     - "Careers Page Functionality"
     - "Admin Panel Three-Tab Structure"
@@ -330,6 +331,7 @@ test_plan:
     - "Modified Booking Flow - Pending Status Implementation"
     - "Admin Booking Management Backend APIs"
     - "Enhanced Bookings List with Status Filtering"
+    - "Frontend-Backend API Endpoint Connectivity"
 
 backend:
   - task: "Frontend-Backend API Endpoint Connectivity"
