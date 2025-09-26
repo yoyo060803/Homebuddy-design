@@ -134,7 +134,8 @@ export default function Booking() {
 
     // For other services, use base price multiplied by duration
     if (selectedService !== 'House Cleaning') {
-      const basePrice = parseInt((serviceData.price || 'From $50').replace(/[^0-9]/g, '')) || 50;
+      // Use base_price if available, otherwise extract from price string
+      const basePrice = serviceData.base_price || parseInt((serviceData.price || 'From $50').replace(/[^0-9]/g, '')) || 50;
       const duration = selectedDuration || 1;
       return basePrice * duration;
     }
