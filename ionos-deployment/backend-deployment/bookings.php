@@ -49,9 +49,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             'pending'
         ]);
         
-        // Block the time slot
+        // Smart time slot blocking for multi-hour bookings
         $date = $input['service_date'];
-        $time = $input['service_time'];
+        $start_time = $input['service_time'];
+        $duration = floatval($input['duration'] ?? 1.0);
         
         // Get existing blocked slots
         $stmt = $pdo->prepare("SELECT slots FROM blocked_slots WHERE date = ?");
@@ -63,9 +64,38 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $blocked_slots = json_decode($result['slots'], true) ?: [];
         }
         
-        if (!in_array($time, $blocked_slots)) {
-            $blocked_slots[] = $time;
+        // Get all available time slots to calculate consecutive blocking
+        $all_time_slots = [
+            '9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', 
+            '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM',
+            '6:00 PM', '7:00 PM', '8:00 PM'  // Extended hours
+        ];
+        
+        // Find the starting time index
+        $start_index = array_search($start_time, $all_time_slots);
+        
+        if ($start_index !== false) {
+            // Calculate how many consecutive slots to block based on duration
+            $slots_to_block = max(1, ceil($duration)); // At least 1 slot, round up for partial hours
             
+            $slots_blocked = [];
+            
+            // Block consecutive time slots
+            for ($i = 0; $i < $slots_to_block; $i++) {
+                $slot_index = $start_index + $i;
+                
+                // Make sure we don't go beyond available slots
+                if ($slot_index < count($all_time_slots)) {
+                    $time_slot = $all_time_slots[$slot_index];
+                    
+                    if (!in_array($time_slot, $blocked_slots)) {
+                        $blocked_slots[] = $time_slot;
+                        $slots_blocked[] = $time_slot;
+                    }
+                }
+            }
+            
+            // Update blocked slots in database
             if ($result) {
                 $stmt = $pdo->prepare("UPDATE blocked_slots SET slots = ? WHERE date = ?");
                 $stmt->execute([json_encode($blocked_slots), $date]);
@@ -73,6 +103,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 $stmt = $pdo->prepare("INSERT INTO blocked_slots (date, slots) VALUES (?, ?)");
                 $stmt->execute([$date, json_encode($blocked_slots)]);
             }
+            
+            error_log("Auto-blocked slots for {$duration}h booking starting at {$start_time}: " . implode(', ', $slots_blocked));
         }
         
         // Send immediate notification email to admin
