@@ -65,7 +65,7 @@ const AdminAvailability = () => {
   const fetchBlockedSlotsForDate = async (date) => {
     setLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${date}`);
+      const response = await fetch(`${BACKEND_URL}/api/admin/blocked-slots/${date}`);
       const data = await response.json();
       
       setBlockedSlots(data.blocked_slots || []);
@@ -74,6 +74,10 @@ const AdminAvailability = () => {
     } catch (error) {
       console.error('Error fetching blocked slots:', error);
       showMessage('error', 'Failed to fetch blocked slots');
+      // Set fallback values to prevent map errors
+      setBlockedSlots([]);
+      setAvailableSlots([]);
+      setAllDefaultSlots(['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM']);
     } finally {
       setLoading(false);
     }
