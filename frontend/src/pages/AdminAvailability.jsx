@@ -592,7 +592,7 @@ const AdminAvailability = () => {
 
     setBookingLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin/booking-management`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-booking-management.php`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
