@@ -574,13 +574,20 @@ export default function Booking() {
                               // Use base_price if available, otherwise extract price more carefully
                               let basePrice = serviceData?.base_price;
                               if (!basePrice) {
-                                // Extract price from string like "From $45" or "From $60.00"
+                                // Extract price from string like "From $45" or "From $120"
                                 const priceStr = serviceData?.price || 'From $50';
                                 const matches = priceStr.match(/\$(\d+)(?:\.(\d+))?/);
                                 basePrice = matches ? parseFloat(matches[1] + (matches[2] ? '.' + matches[2] : '')) : 50;
                               }
                               
-                              const price = basePrice * hours;
+                              // Calculate per-hour rate for services with minimum duration > 1
+                              let price;
+                              if (minDuration > 1) {
+                                const perHourRate = basePrice / minDuration;
+                                price = perHourRate * hours;
+                              } else {
+                                price = basePrice * hours;
+                              }
                               
                               return (
                                 <SelectItem key={`${hours}-${basePrice}`} value={hours.toString()}>
