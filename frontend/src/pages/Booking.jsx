@@ -510,11 +510,27 @@ export default function Booking() {
 
                     {/* Duration Selection for Other Services */}
                     {selectedService && selectedService !== 'House Cleaning' && (
-                      <div className="space-y-2">
-                        <Label htmlFor="duration" className="text-base font-medium">Service Duration *</Label>
+                      <div className="space-y-2" key={`duration-${selectedService}-${services.find(s => s.name === selectedService)?.base_price || 'default'}`}>
+                        <div className="flex items-center justify-between">
+                          <Label htmlFor="duration" className="text-base font-medium">Service Duration *</Label>
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              fetchServices(true);
+                              // Force re-render of duration section
+                              setSelectedDuration(1);
+                            }}
+                            className="text-xs"
+                          >
+                            🔄 Refresh Duration Prices
+                          </Button>
+                        </div>
                         <Select 
                           value={(selectedDuration || 1).toString()} 
                           onValueChange={(value) => setSelectedDuration(parseInt(value) || 1)}
+                          key={`duration-select-${services.find(s => s.name === selectedService)?.base_price || 'default'}`}
                         >
                           <SelectTrigger className="h-12">
                             <SelectValue placeholder="Select duration" />
@@ -539,7 +555,7 @@ export default function Booking() {
                               const price = basePrice * hours;
                               
                               return (
-                                <SelectItem key={hours} value={hours.toString()}>
+                                <SelectItem key={`${hours}-${basePrice}`} value={hours.toString()}>
                                   <div className="flex justify-between items-center w-full">
                                     <span>{hours} hour{hours > 1 ? 's' : ''}</span>
                                     <Badge variant="secondary" className="ml-2">
