@@ -238,7 +238,7 @@ function sendCancellationEmail($bookingData) {
                 </a>
             </div>
             
-            <p>For any questions or concerns, please contact us at support@myhomebuddy.ca or call (778) 710-4574.</p>
+            <p>For any questions or concerns, please contact us at support@myhomebuddy.ca or call (672) 667-5355.</p>
             
             <p><strong>Thank you for your understanding, and we hope to serve you in the future.</strong></p>
             
