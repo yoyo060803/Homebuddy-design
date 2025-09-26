@@ -426,7 +426,7 @@ export default function Booking() {
                     {/* Service Selection */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <Label htmlFor="service" className="text-base font-medium">Select Service *</Label>
+                        <Label htmlFor="service-select" className="text-base font-medium">Select Service *</Label>
                         <Button
                           type="button"
                           variant="outline"
@@ -438,7 +438,7 @@ export default function Booking() {
                         </Button>
                       </div>
                       <Select value={selectedService} onValueChange={handleServiceChange}>
-                        <SelectTrigger className="h-12">
+                        <SelectTrigger id="service-select" className="h-12">
                           <SelectValue placeholder="Choose a service" />
                         </SelectTrigger>
                         <SelectContent>
