@@ -3,56 +3,56 @@ export const mockData = {
     {
       id: 1,
       name: "House Cleaning",
-      description: "Professional deep cleaning services for your home. We handle everything from bathrooms to kitchens, ensuring every corner sparkles.",
-      price: "From $60",
-      duration: "45min-6 hours",
-      minDuration: 0.75, // 45 minutes
-      maxDuration: 8,
-      basePrice: 60, // $60 per hour
+      description: "Professional deep cleaning services for your home with eco-friendly products.",
+      price: "From $20",
+      duration: "30min-6 hours",
+      minDuration: 0.5, // 30 minutes
+      maxDuration: 6,
+      basePrice: 20, // $20 per hour
       areas: [
         { 
           id: "living-room", 
           name: "Living Room", 
           sizes: {
-            small: { price: 45, duration: 0.75, sqft: "< 100 sq ft" },
-            medium: { price: 60, duration: 1, sqft: "< 200 sq ft" },
-            large: { price: 90, duration: 1.5, sqft: "200-300 sq ft" }
+            small: { price: 30, duration: 0.5, sqft: "less than 100 sq ft." },
+            medium: { price: 42, duration: 0.75, sqft: "101-200 sq ft." },
+            large: { price: 54, duration: 1.0, sqft: "more than 200-300 sq ft." }
           }
         },
         { 
           id: "bedroom", 
           name: "Bedroom", 
           sizes: {
-            small: { price: 45, duration: 0.75, sqft: "< 100 sq ft" },
-            medium: { price: 60, duration: 1, sqft: "< 200 sq ft" },
-            large: { price: 90, duration: 1.5, sqft: "200-300 sq ft" }
+            small: { price: 25, duration: 0.5, sqft: "less than 100 sq ft." },
+            medium: { price: 32, duration: 0.75, sqft: "101-200 sq ft." },
+            large: { price: 39, duration: 1.0, sqft: "more than 200-300 sq ft." }
           }
         },
         { 
           id: "bathroom", 
-          name: "Bathroom", 
+          name: "Washroom", 
           sizes: {
-            small: { price: 45, duration: 0.75, sqft: "< 100 sq ft" },
-            medium: { price: 60, duration: 1, sqft: "< 200 sq ft" },
-            large: { price: 90, duration: 1.5, sqft: "200-300 sq ft" }
+            small: { price: 40, duration: 0.5, sqft: "less than 50 sq ft." },
+            medium: { price: 50, duration: 0.75, sqft: "50-100 sq ft." },
+            large: { price: 60, duration: 1.0, sqft: "more than 100-200 sq ft." }
           }
         },
         { 
           id: "kitchen", 
           name: "Kitchen", 
           sizes: {
-            small: { price: 45, duration: 0.75, sqft: "< 100 sq ft" },
-            medium: { price: 60, duration: 1, sqft: "< 200 sq ft" },
-            large: { price: 90, duration: 1.5, sqft: "200-300 sq ft" }
+            small: { price: 23, duration: 0.5, sqft: "less than 100 sq ft." },
+            medium: { price: 36, duration: 0.75, sqft: "101-200 sq ft." },
+            large: { price: 49, duration: 1.0, sqft: "more than 200-300 sq ft." }
           }
         },
         { 
           id: "full-house", 
           name: "Full House", 
           sizes: {
-            small: { price: 120, duration: 2, sqft: "< 500 sq ft" },
-            medium: { price: 240, duration: 4, sqft: "< 1000 sq ft" },
-            large: { price: 360, duration: 6, sqft: "1000-2000 sq ft" }
+            small: { price: 175, duration: 3.0, sqft: "1 bed bath" },
+            medium: { price: 250, duration: 4.5, sqft: "2 bed bath" },
+            large: { price: 400, duration: 6.0, sqft: "2-5 bed bath" }
           }
         }
       ],
