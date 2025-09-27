@@ -1366,6 +1366,162 @@ def test_database_services_and_areas():
         print(f"❌ ERROR: {str(e)}")
         return False
 
+def test_house_cleaning_pricing_review_request():
+    """Test House Cleaning pricing structure matches exact review request requirements"""
+    print_test_header("House Cleaning Pricing Structure - Review Request Verification")
+    
+    try:
+        # Step 1: Get current House Cleaning service data
+        print(f"\n--- Step 1: Get Current House Cleaning Service Data ---")
+        url = f"{BACKEND_URL}/admin/services"
+        print(f"GET {url}")
+        
+        response = requests.get(url, timeout=30)
+        response_data = print_response(response, "Get House Cleaning Service")
+        
+        if response.status_code != 200 or not response_data:
+            print(f"❌ FAIL: Could not retrieve services")
+            return False
+        
+        services = response_data.get("services", [])
+        house_cleaning_service = None
+        
+        # Find House Cleaning service
+        for service in services:
+            if "house cleaning" in service.get("name", "").lower():
+                house_cleaning_service = service
+                break
+        
+        if not house_cleaning_service:
+            print(f"❌ FAIL: House Cleaning service not found in database")
+            return False
+        
+        print(f"✅ SUCCESS: Found House Cleaning service (ID: {house_cleaning_service.get('id')})")
+        
+        # Step 2: Verify main service pricing
+        print(f"\n--- Step 2: Verify Main Service Pricing ---")
+        current_price = house_cleaning_service.get("price", "")
+        current_base_price = house_cleaning_service.get("base_price", 0)
+        
+        print(f"Current price: '{current_price}'")
+        print(f"Current base_price: {current_base_price}")
+        
+        # Review request requirements
+        expected_price = "From $20"
+        expected_base_price = 20.0
+        
+        price_correct = current_price == expected_price
+        base_price_correct = current_base_price == expected_base_price
+        
+        if price_correct:
+            print(f"✅ SUCCESS: Main service price is correct: '{current_price}'")
+        else:
+            print(f"❌ FAIL: Main service price incorrect. Expected '{expected_price}', got '{current_price}'")
+        
+        if base_price_correct:
+            print(f"✅ SUCCESS: Base price is correct: {current_base_price}")
+        else:
+            print(f"❌ FAIL: Base price incorrect. Expected {expected_base_price}, got {current_base_price}")
+        
+        # Step 3: Verify area pricing structure
+        print(f"\n--- Step 3: Verify Area Pricing Structure ---")
+        areas = house_cleaning_service.get("areas", [])
+        
+        if not areas:
+            print(f"❌ FAIL: No areas found in House Cleaning service")
+            return False
+        
+        print(f"Found {len(areas)} areas in House Cleaning service")
+        
+        # Expected pricing as per review request
+        expected_pricing = {
+            "bedroom": {
+                "small": {"price": 25, "sqft": "less than 100 sq ft."},
+                "medium": {"price": 32, "sqft": "101-200 sq ft."},
+                "large": {"price": 39, "sqft": "more than 200-300 sq ft."}
+            },
+            "kitchen": {
+                "small": {"price": 23, "sqft": "less than 100 sq ft."},
+                "medium": {"price": 36, "sqft": "101-200 sq ft."},
+                "large": {"price": 49, "sqft": "more than 200-300 sq ft."}
+            },
+            "living-room": {
+                "small": {"price": 30, "sqft": "less than 100 sq ft."},
+                "medium": {"price": 42, "sqft": "101-200 sq ft."},
+                "large": {"price": 54, "sqft": "more than 200-300 sq ft."}
+            },
+            "bathroom": {  # Note: Review request calls this "WASHROOM"
+                "small": {"price": 40, "sqft": "less than 50 sq ft."},
+                "medium": {"price": 50, "sqft": "50-100 sq ft."},
+                "large": {"price": 60, "sqft": "more than 100-200 sq ft."}
+            },
+            "full-house": {
+                "small": {"price": 175, "sqft": "1 bed bath"},
+                "medium": {"price": 250, "sqft": "2 bed bath"},
+                "large": {"price": 400, "sqft": "2-5 bed bath"}
+            }
+        }
+        
+        # Check each area's pricing
+        pricing_results = []
+        
+        for area in areas:
+            area_id = area.get("id", "")
+            area_name = area.get("name", "")
+            sizes = area.get("sizes", {})
+            
+            print(f"\n   Checking area: {area_name} (id: {area_id})")
+            
+            if area_id in expected_pricing:
+                expected_area_pricing = expected_pricing[area_id]
+                
+                for size, expected_data in expected_area_pricing.items():
+                    expected_price = expected_data["price"]
+                    expected_sqft = expected_data["sqft"]
+                    
+                    if size in sizes:
+                        actual_price = sizes[size].get("price", 0)
+                        actual_sqft = sizes[size].get("sqft", "")
+                        
+                        price_match = actual_price == expected_price
+                        
+                        if price_match:
+                            print(f"     ✅ {size.title()}: ${actual_price} (correct)")
+                        else:
+                            print(f"     ❌ {size.title()}: ${actual_price} (expected ${expected_price})")
+                        
+                        pricing_results.append(price_match)
+                    else:
+                        print(f"     ❌ {size.title()}: Missing size option")
+                        pricing_results.append(False)
+            else:
+                print(f"   ⚠️  Area '{area_id}' not in expected pricing structure")
+        
+        # Step 4: Summary of pricing verification
+        print(f"\n--- Step 4: Pricing Verification Summary ---")
+        
+        total_checks = len(pricing_results) + 2  # +2 for main price and base_price
+        passed_checks = sum(pricing_results) + (1 if price_correct else 0) + (1 if base_price_correct else 0)
+        
+        print(f"Total pricing checks: {total_checks}")
+        print(f"Passed checks: {passed_checks}")
+        print(f"Failed checks: {total_checks - passed_checks}")
+        
+        if passed_checks == total_checks:
+            print(f"🎉 SUCCESS: All House Cleaning pricing matches review request exactly!")
+            print(f"   ✅ Main service price: 'From $20'")
+            print(f"   ✅ Base price: $20")
+            print(f"   ✅ All area pricing correct as per review request")
+            return True
+        else:
+            print(f"❌ FAIL: House Cleaning pricing does not match review request")
+            print(f"   - {total_checks - passed_checks} pricing discrepancies found")
+            return False
+        
+    except Exception as e:
+        print(f"❌ ERROR: {str(e)}")
+        return False
+
 def run_all_tests():
     """Run all backend API tests including new pending booking flow and admin management"""
     print(f"🚀 Starting Backend API Tests - HomeBuddy Services Database Check")
