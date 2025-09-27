@@ -1597,6 +1597,7 @@ def run_all_tests():
     
     # Separate high priority tests
     high_priority_tests = [
+        "House Cleaning Pricing Structure Update",
         "Packers Service Pricing Update",
         "House Cleaning Area Data Structure Check",
         "Database Services and Areas Check",
@@ -1606,7 +1607,17 @@ def run_all_tests():
         "Enhanced Bookings List with Status Filtering"
     ]
     
-    print(f"\n🎯 PRIORITY 1 - PACKERS SERVICE PRICING UPDATE:")
+    print(f"\n🎯 PRIORITY 1 - HOUSE CLEANING PRICING STRUCTURE UPDATE:")
+    for test_name, result in test_results:
+        if test_name == "House Cleaning Pricing Structure Update":
+            status = "✅ PASS" if result else "❌ FAIL"
+            print(f"{status}: {test_name}")
+            if result:
+                passed += 1
+            else:
+                failed += 1
+    
+    print(f"\n🎯 PRIORITY 2 - PACKERS SERVICE PRICING UPDATE:")
     for test_name, result in test_results:
         if test_name == "Packers Service Pricing Update":
             status = "✅ PASS" if result else "❌ FAIL"
