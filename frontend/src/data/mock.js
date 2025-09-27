@@ -8,7 +8,7 @@ export const mockData = {
       duration: "30min-6 hours",
       minDuration: 0.5, // 30 minutes
       maxDuration: 6,
-      basePrice: 20, // $20 per hour
+      base_price: 20, // $20 per hour
       areas: [
         { 
           id: "living-room", 
