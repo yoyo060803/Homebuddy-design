@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Update House Cleaning service pricing structure with new prices and detailed size descriptions as per review request: 1) Main service price: From $20, 2) Bedroom pricing: Small $25, Medium $32, Large $39, 3) Kitchen pricing: Small $23, Medium $36, Large $49, 4) Living Room pricing: Small $30, Medium $42, Large $54, 5) Washroom pricing: Small $40, Medium $50, Large $60, 6) Full House pricing: Small $175, Medium $250, Large $400"
+user_problem_statement: "Fix critical domain issue and verify House Cleaning pricing structure: 1) CRITICAL: Fix REACT_APP_BACKEND_URL in .env to use https://myhomebuddy.ca instead of preview domain, 2) Verify House Cleaning pricing in frontend build: Bedroom $25/$32/$39, Kitchen $23/$36/$49, Living Room $30/$42/$54, Washroom $40/$50/$60, Full House $175/$250/$400, 3) Ensure all size descriptions are correct with square footage, 4) Perform clean build and comprehensive domain verification"
 
 frontend:
   - task: "Enhanced Booking System - House Cleaning Area Selection"
