@@ -314,7 +314,8 @@ metadata:
 
 test_plan:
   current_focus:
-    - "House Cleaning Pricing Structure Update"
+    - "Frontend Domain Fix and Clean Build Verification"
+    - "House Cleaning Pricing Structure Verification"
   stuck_tasks:
     - "PHP Backend SendGrid Email Integration"
   test_all: false
