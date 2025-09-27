@@ -102,7 +102,7 @@
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
 
-user_problem_statement: "Test comprehensive HomeBuddy Services enhancements: 1) SendGrid email integration completion 2) Social media links (Instagram) 3) Careers page functionality 4) Modified booking flow (pending status, no immediate emails) 5) Admin booking management (confirm/cancel with emails) 6) Secured admin credentials"
+user_problem_statement: "Update House Cleaning service pricing structure with new prices and detailed size descriptions as per review request: 1) Main service price: From $20, 2) Bedroom pricing: Small $25, Medium $32, Large $39, 3) Kitchen pricing: Small $23, Medium $36, Large $49, 4) Living Room pricing: Small $30, Medium $42, Large $54, 5) Washroom pricing: Small $40, Medium $50, Large $60, 6) Full House pricing: Small $175, Medium $250, Large $400"
 
 frontend:
   - task: "Enhanced Booking System - House Cleaning Area Selection"
