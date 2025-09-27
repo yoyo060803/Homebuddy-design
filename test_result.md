@@ -314,7 +314,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Form Validation"
+    - "House Cleaning Pricing Structure Update"
   stuck_tasks:
     - "PHP Backend SendGrid Email Integration"
   test_all: false
@@ -336,6 +336,8 @@ test_plan:
     - "Enhanced Bookings List with Status Filtering"
     - "Frontend-Backend API Endpoint Connectivity"
     - "Packers Service Pricing Update"
+    - "House Cleaning Area Data Structure Fix"
+    - "Database Services and Areas Population"
 
 backend:
   - task: "House Cleaning Pricing Structure Update"
