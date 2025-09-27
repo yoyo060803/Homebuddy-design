@@ -1530,8 +1530,13 @@ def run_all_tests():
     test_results = []
     booking_id = None
     
-    # PRIORITY 1: PACKERS SERVICE PRICING UPDATE (Review Request)
-    print(f"\n🎯 PRIORITY 1: PACKERS SERVICE PRICING UPDATE (REVIEW REQUEST)")
+    # PRIORITY 1: HOUSE CLEANING PRICING STRUCTURE UPDATE (Review Request)
+    print(f"\n🎯 PRIORITY 1: HOUSE CLEANING PRICING STRUCTURE UPDATE (REVIEW REQUEST)")
+    house_cleaning_pricing_result = test_house_cleaning_pricing_review_request()
+    test_results.append(("House Cleaning Pricing Structure Update", house_cleaning_pricing_result))
+    
+    # PRIORITY 2: PACKERS SERVICE PRICING UPDATE (Review Request)
+    print(f"\n🎯 PRIORITY 2: PACKERS SERVICE PRICING UPDATE (REVIEW REQUEST)")
     packers_result = test_packers_service_pricing_update()
     test_results.append(("Packers Service Pricing Update", packers_result))
     
