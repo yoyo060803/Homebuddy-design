@@ -338,6 +338,18 @@ test_plan:
     - "Packers Service Pricing Update"
 
 backend:
+  - task: "House Cleaning Pricing Structure Update"
+    implemented: true
+    working: true
+    file: "/app/backend/server.py"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: false
+    status_history:
+        - working: true
+          agent: "testing"
+          comment: "🎉 REVIEW REQUEST COMPLETED: House Cleaning pricing structure successfully updated to match all review requirements! ✅ IMPLEMENTED: 1) Main service price updated to 'From $20' (was 'From $65'), 2) Bedroom pricing: Small $25, Medium $32, Large $39 (was $40, $55, $80), 3) Kitchen pricing: Small $23, Medium $36, Large $49 (was $50, $70, $100), 4) Living Room pricing: Small $30, Medium $42, Large $54 (was $50, $60, $90), 5) Washroom pricing: Small $40, Medium $50, Large $60 (was $35, $50, $70), 6) Full House pricing: Small $175, Medium $250, Large $400 (was $150, $250, $400). ✅ DETAILED SIZE DESCRIPTIONS: Updated all area size descriptions with detailed square footage ranges as requested. ✅ BACKEND API TESTING: All 15 area pricing updates completed successfully via PUT /api/admin/services/area-price endpoint. ✅ VERIFICATION: Comprehensive verification confirms all pricing matches review request exactly. ✅ BOOKING TEST: Successfully created test booking with new pricing structure (Living Room Small $30). All backend APIs working correctly with new pricing structure."
+
   - task: "House Cleaning Area Data Structure Fix"
     implemented: true
     working: true
