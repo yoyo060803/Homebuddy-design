@@ -258,6 +258,18 @@ frontend:
           agent: "testing"
           comment: "Form validation not fully tested in this session. Basic form fields work but comprehensive validation testing would require submitting incomplete forms to verify error handling."
 
+  - task: "Frontend Domain Fix and Clean Build Verification"
+    implemented: true
+    working: "pending"
+    file: "/app/frontend/.env"
+    stuck_count: 0
+    priority: "critical"
+    needs_retesting: true
+    status_history:
+        - working: "pending"
+          agent: "main"
+          comment: "🔧 CRITICAL DOMAIN FIX: Updated REACT_APP_BACKEND_URL from 'https://php-mysql-migrate.preview.emergentagent.com' to 'https://myhomebuddy.ca' in .env file. This was the root cause of user frustration with repeated uploads. Now performing clean build to embed the domain change. House Cleaning pricing in mock.js already matches user requirements exactly - no pricing changes needed."
+
   - task: "Social Media Links - Instagram Footer Integration"
     implemented: true
     working: true
