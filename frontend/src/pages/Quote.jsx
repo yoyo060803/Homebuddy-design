@@ -47,7 +47,7 @@ export default function Quote() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     
     if (!formData.name || !formData.email || !formData.phone || formData.services.length === 0) {
@@ -55,31 +55,44 @@ export default function Quote() {
       return;
     }
 
-    // Mock quote submission
-    const quoteData = {
-      id: Date.now(),
-      ...formData,
-      status: 'pending',
-      date: new Date().toISOString().split('T')[0]
-    };
+    try {
+      const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
+      
+      const response = await fetch(`${BACKEND_URL}/api/quote-request.php`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
 
-    console.log('Quote request submitted:', quoteData);
-    toast.success("Quote request submitted! We'll get back to you within 24 hours with a detailed estimate.");
-    
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      address: '',
-      services: [],
-      propertyType: '',
-      propertySize: '',
-      frequency: '',
-      urgency: '',
-      budget: '',
-      message: ''
-    });
+      const result = await response.json();
+
+      if (result.success) {
+        toast.success(result.message || "Quote request submitted! We'll get back to you within 24 hours with a detailed estimate.");
+        
+        // Reset form
+        setFormData({
+          name: '',
+          email: '',
+          phone: '',
+          address: '',
+          services: [],
+          propertyType: '',
+          propertySize: '',
+          frequency: '',
+          urgency: '',
+          budget: '',
+          message: ''
+        });
+      } else {
+        toast.error(result.error || "Failed to submit quote request. Please try again.");
+      }
+      
+    } catch (error) {
+      console.error('Quote request error:', error);
+      toast.error("Failed to submit quote request. Please try again or contact us directly at (672) 667-5355.");
+    }
   };
 
   const getEstimatedPrice = () => {
