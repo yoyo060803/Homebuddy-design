@@ -402,8 +402,37 @@ export default function Booking() {
     return false;
   };
 
+  const bookingStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Book Home Services",
+    "description": "Book professional home services online including house cleaning, lawn care, and moving assistance in Vancouver BC",
+    "url": "https://myhomebuddy.ca/booking",
+    "mainEntity": {
+      "@type": "Service",
+      "name": "Home Service Booking",
+      "provider": {
+        "@type": "LocalBusiness",
+        "name": "HomeBuddy Services"
+      },
+      "areaServed": "Vancouver, BC",
+      "availableChannel": {
+        "@type": "ServiceChannel",
+        "serviceUrl": "https://myhomebuddy.ca/booking",
+        "serviceName": "Online Booking System"
+      }
+    }
+  };
+
   return (
     <div className="min-h-screen bg-gray-50 py-12">
+      <SEO 
+        title="Book Home Services Online Vancouver BC - House Cleaning, Lawn Care | HomeBuddy"
+        description="Book professional home services online in Vancouver BC. Schedule house cleaning from $20, lawn care, moving assistance. Same-day availability. Trusted local professionals."
+        keywords="book home services Vancouver, online home service booking Vancouver BC, schedule house cleaning Vancouver, book lawn care Vancouver, home service appointment booking"
+        url="https://myhomebuddy.ca/booking"
+        structuredData={bookingStructuredData}
+      />
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto">
           {/* Header */}
