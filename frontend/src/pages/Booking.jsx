@@ -429,7 +429,7 @@ export default function Booking() {
       <SEO 
         title="Book Home Services Online Vancouver BC - House Cleaning, Lawn Care | HomeBuddy"
         description="Book professional home services online in Vancouver BC. Schedule house cleaning from $20, lawn care, moving assistance. Same-day availability. Trusted local professionals."
-        keywords="book home services Vancouver, online home service booking Vancouver BC, schedule house cleaning Vancouver, book lawn care Vancouver, home service appointment booking"
+        keywords="book homebuddy services, homebuddy booking vancouver, home buddy appointment, book home buddy services, book home services Vancouver, online home service booking Vancouver BC, schedule house cleaning Vancouver, book lawn care Vancouver, home service appointment booking"
         url="https://myhomebuddy.ca/booking"
         structuredData={bookingStructuredData}
       />
