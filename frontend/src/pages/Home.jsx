@@ -6,6 +6,7 @@ import { Badge } from '../components/ui/badge';
 import { Star, CheckCircle, Users, Clock, Shield, ArrowRight, Sparkles, Scissors, Package } from 'lucide-react';
 import { ScrollAnimation, StaggeredAnimation } from '../components/ScrollAnimation';
 import { mockData } from '../data/mock';
+import SEO from '../components/SEO';
 
 export default function Home() {
   const navigate = useNavigate();
