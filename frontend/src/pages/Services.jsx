@@ -5,6 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../co
 import { Badge } from '../components/ui/badge';
 import { CheckCircle, Sparkles, Scissors, Package, Clock, Users, Shield } from 'lucide-react';
 import { mockData } from '../data/mock';
+import SEO from '../components/SEO';
 
 export default function Services() {
   const navigate = useNavigate();
