@@ -5,8 +5,41 @@ import { Home, Users, MapPin, Mail, Award, Clock, Shield, Heart } from 'lucide-r
 import SEO from '../components/SEO';
 
 const About = () => {
+  const aboutStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "HomeBuddy Services",
+    "description": "HomeBuddy is a Canadian platform connecting homeowners with trusted local professionals for home services including cleaning, handyman tasks, lawn care, and moving assistance.",
+    "url": "https://myhomebuddy.ca",
+    "logo": "https://myhomebuddy.ca/logo.png",
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "telephone": "+1-604-XXX-XXXX",
+      "contactType": "customer service",
+      "email": "support@myhomebuddy.ca",
+      "areaServed": "CA",
+      "availableLanguage": "English"
+    },
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Vancouver",
+      "addressRegion": "BC",
+      "addressCountry": "CA"
+    },
+    "foundingLocation": "Vancouver, BC",
+    "knowsAbout": ["Home Cleaning", "Lawn Care", "Moving Services", "Handyman Services", "Snow Removal"],
+    "slogan": "Your Home's Buddy"
+  };
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-amber-50 to-yellow-100 py-12 px-4">
+      <SEO 
+        title="About HomeBuddy Services - Trusted Home Services Platform Vancouver BC"
+        description="Learn about HomeBuddy Services, Vancouver BC's trusted home services platform. Connecting homeowners with vetted professionals for cleaning, lawn care, moving, and handyman services since our founding."
+        keywords="about HomeBuddy Services, Vancouver home services company, trusted local professionals BC, home service platform Vancouver, Canadian home services"
+        url="https://myhomebuddy.ca/about"
+        structuredData={aboutStructuredData}
+      />
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
