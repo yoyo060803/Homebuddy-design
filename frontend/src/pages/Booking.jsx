@@ -12,6 +12,7 @@ import { Checkbox } from '../components/ui/checkbox';
 import { toast } from 'sonner';
 import { Calendar as CalendarIcon, Clock, MapPin, User } from 'lucide-react';
 import { mockData } from '../data/mock';
+import SEO from '../components/SEO';
 
 export default function Booking() {
   const navigate = useNavigate();
