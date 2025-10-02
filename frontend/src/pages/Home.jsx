@@ -11,8 +11,65 @@ import SEO from '../components/SEO';
 export default function Home() {
   const navigate = useNavigate();
 
+  const homeStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "HomeBuddy Services",
+    "description": "Professional home services including house cleaning, lawn care, moving assistance, and handyman services in Vancouver BC",
+    "url": "https://myhomebuddy.ca",
+    "telephone": "+1-604-XXX-XXXX",
+    "email": "support@myhomebuddy.ca",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Vancouver",
+      "addressRegion": "BC",
+      "addressCountry": "CA"
+    },
+    "areaServed": "Vancouver, British Columbia, Canada",
+    "serviceType": ["House Cleaning", "Lawn Care", "Moving Services", "Handyman Services"],
+    "priceRange": "$20-$200",
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "500"
+    },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Home Services",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "House Cleaning Service",
+            "description": "Professional house cleaning with pricing based on room count and home size"
+          },
+          "price": "20",
+          "priceCurrency": "CAD"
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Lawn Care Service",
+            "description": "Professional lawn maintenance and care services"
+          },
+          "price": "40",
+          "priceCurrency": "CAD"
+        }
+      ]
+    }
+  };
+
   return (
     <div className="min-h-screen">
+      <SEO 
+        title="HomeBuddy Services - Professional Home Cleaning, Lawn Care & Moving Services Vancouver BC"
+        description="Professional home services in Vancouver BC. House cleaning from $20, lawn care, moving assistance, handyman services. Book online with trusted local professionals. Same-day availability."
+        keywords="home services Vancouver, house cleaning Vancouver BC, lawn care Vancouver, moving services Vancouver, handyman services British Columbia, professional home cleaning, residential services Vancouver, trusted home services BC"
+        url="https://myhomebuddy.ca"
+        structuredData={homeStructuredData}
+      />
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-yellow-100 via-amber-50 to-orange-100 py-20 lg:py-32">
         <div className="absolute inset-0 bg-gradient-to-r from-yellow-200/20 to-amber-200/20"></div>
