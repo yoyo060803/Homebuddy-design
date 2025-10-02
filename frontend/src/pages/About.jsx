@@ -2,6 +2,7 @@ import React from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
 import { Badge } from '../components/ui/badge';
 import { Home, Users, MapPin, Mail, Award, Clock, Shield, Heart } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const About = () => {
   return (
