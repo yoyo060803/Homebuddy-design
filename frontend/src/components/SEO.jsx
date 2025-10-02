@@ -24,6 +24,9 @@ const SEO = ({
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:image" content={image} />
+      <meta property="og:image:width" content="1200" />
+      <meta property="og:image:height" content="630" />
+      <meta property="og:image:alt" content={title} />
       
       {/* Twitter */}
       <meta property="twitter:card" content="summary_large_image" />
@@ -31,6 +34,7 @@ const SEO = ({
       <meta property="twitter:title" content={title} />
       <meta property="twitter:description" content={description} />
       <meta property="twitter:image" content={image} />
+      <meta property="twitter:image:alt" content={title} />
       
       {/* Canonical URL */}
       <link rel="canonical" href={url} />
