@@ -37,6 +37,7 @@ export default function Services() {
         "@type": "Service",
         "name": "Lawn Care Service",
         "description": "Professional lawn maintenance and landscaping services",
+        "image": "https://images.unsplash.com/photo-1689728318937-17d24bc0a65c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxsYXduJTIwY2FyZXxlbnwwfHx8fDE3NTk0NDg4MDl8MA&ixlib=rb-4.1.0&q=85",
         "provider": {
           "@type": "LocalBusiness",
           "name": "HomeBuddy Services"
