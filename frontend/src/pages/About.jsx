@@ -36,7 +36,7 @@ const About = () => {
       <SEO 
         title="About HomeBuddy Services - Trusted Home Services Platform Vancouver BC"
         description="Learn about HomeBuddy Services, Vancouver BC's trusted home services platform. Connecting homeowners with vetted professionals for cleaning, lawn care, moving, and handyman services since our founding."
-        keywords="about HomeBuddy Services, Vancouver home services company, trusted local professionals BC, home service platform Vancouver, Canadian home services"
+        keywords="about homebuddy services, homebuddy vancouver, home buddy company, homebuddy team, about home buddy services, Vancouver home services company, trusted local professionals BC, home service platform Vancouver, Canadian home services"
         url="https://myhomebuddy.ca/about"
         structuredData={aboutStructuredData}
       />
