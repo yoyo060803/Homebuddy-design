@@ -66,7 +66,7 @@ export default function Home() {
       <SEO 
         title="HomeBuddy Services - Professional Home Cleaning, Lawn Care & Moving Services Vancouver BC"
         description="Professional home services in Vancouver BC. House cleaning from $20, lawn care, moving assistance, handyman services. Book online with trusted local professionals. Same-day availability."
-        keywords="home services Vancouver, house cleaning Vancouver BC, lawn care Vancouver, moving services Vancouver, handyman services British Columbia, professional home cleaning, residential services Vancouver, trusted home services BC"
+        keywords="homebuddy, homebuddy services, home buddy vancouver, home buddy services, home buddy BC, homebuddy cleaning, homebuddy lawn care, home services Vancouver, house cleaning Vancouver BC, lawn care Vancouver, moving services Vancouver, handyman services British Columbia, professional home cleaning, residential services Vancouver, trusted home services BC"
         url="https://myhomebuddy.ca"
         structuredData={homeStructuredData}
       />
