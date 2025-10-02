@@ -146,6 +146,16 @@ export default function Home() {
 
             <ScrollAnimation animationType="fadeInRight" delay={300}>
               <div className="relative">
+                {/* Hero Image for Google Image Preview */}
+                <div className="mb-6 rounded-2xl overflow-hidden shadow-2xl">
+                  <img 
+                    src="https://images.unsplash.com/photo-1686178827149-6d55c72d81df?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxob21lJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzU5NDQ4ODA0fDA&ixlib=rb-4.1.0&q=85"
+                    alt="Professional HomeBuddy cleaning service - woman vacuuming home in Vancouver BC"
+                    className="w-full h-48 object-cover"
+                    width="400"
+                    height="192"
+                  />
+                </div>
                 <div className="bg-white/80 backdrop-blur-sm p-8 rounded-2xl shadow-2xl border border-amber-200 hover:shadow-3xl transition-shadow duration-300">
                   <h3 className="text-2xl font-bold text-gray-900 mb-6">Quick Service Request</h3>
                   <div className="space-y-4">
