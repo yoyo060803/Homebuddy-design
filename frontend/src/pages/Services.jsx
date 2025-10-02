@@ -10,8 +10,70 @@ import SEO from '../components/SEO';
 export default function Services() {
   const navigate = useNavigate();
 
+  const servicesStructuredData = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "name": "Home Services",
+    "description": "Professional home services offered by HomeBuddy Services",
+    "itemListElement": [
+      {
+        "@type": "Service",
+        "name": "House Cleaning Service",
+        "description": "Professional residential cleaning services with pricing based on home size and rooms",
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "HomeBuddy Services"
+        },
+        "areaServed": "Vancouver, BC",
+        "offers": {
+          "@type": "Offer",
+          "price": "20",
+          "priceCurrency": "CAD",
+          "description": "Starting price for bedroom cleaning"
+        }
+      },
+      {
+        "@type": "Service",
+        "name": "Lawn Care Service",
+        "description": "Professional lawn maintenance and landscaping services",
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "HomeBuddy Services"
+        },
+        "areaServed": "Vancouver, BC",
+        "offers": {
+          "@type": "Offer",
+          "price": "40",
+          "priceCurrency": "CAD"
+        }
+      },
+      {
+        "@type": "Service",
+        "name": "Moving & Packing Service",
+        "description": "Professional moving assistance and packing services",
+        "provider": {
+          "@type": "LocalBusiness",
+          "name": "HomeBuddy Services"
+        },
+        "areaServed": "Vancouver, BC",
+        "offers": {
+          "@type": "Offer",
+          "price": "60",
+          "priceCurrency": "CAD"
+        }
+      }
+    ]
+  };
+
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO 
+        title="Professional Home Services Vancouver BC - Cleaning, Lawn Care, Moving | HomeBuddy"
+        description="Comprehensive home services in Vancouver BC. House cleaning from $20, professional lawn care from $40, moving assistance from $60. Trained professionals, same-day booking available."
+        keywords="home services Vancouver BC, house cleaning services Vancouver, lawn care services Vancouver, moving services Vancouver, handyman Vancouver BC, professional home maintenance, residential cleaning Vancouver"
+        url="https://myhomebuddy.ca/services"
+        structuredData={servicesStructuredData}
+      />
       {/* Hero Section */}
       <section className="bg-gradient-to-br from-emerald-600 to-blue-600 text-white py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
