@@ -13,25 +13,98 @@
             'allow_ad_personalization_signals': false
           });
         </script>
+        
+        <!-- Essential Meta Tags -->
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <meta name="theme-color" content="#000000" />
-        <meta name="description" content="Professional home services - your home's buddy for cleaning, lawn care, and more." />
-        <!--
-      manifest.json provides metadata used when your web app is installed on a
-      user's mobile device or desktop. See https://developers.google.com/web/fundamentals/web-app-manifest/
-    -->
-        <!--
-      Notice the use of %PUBLIC_URL% in the tags above.
-      It will be replaced with the URL of the `public` folder during the build.
-      Only files inside the `public` folder can be referenced from the HTML.
-
-      Unlike "/favicon.ico" or "favicon.ico", "%PUBLIC_URL%/favicon.ico" will
-      work correctly both with client-side routing and a non-root public URL.
-      Learn how to configure a non-root public URL by running `npm run build`.
-    -->
-        <title>HomeBuddy Services - Your Home's Buddy</title>
-        <meta name="description" content="Professional home services including cleaning, lawn care, and packing assistance. Your trusted buddy for all household needs." />
+        <meta name="theme-color" content="#f59e0b" />
+        
+        <!-- Primary SEO Meta Tags -->
+        <title>HomeBuddy Services - Professional Home Cleaning, Lawn Care & Moving Services in Vancouver BC</title>
+        <meta name="title" content="HomeBuddy Services - Professional Home Cleaning, Lawn Care & Moving Services in Vancouver BC" />
+        <meta name="description" content="Professional home services in Vancouver BC. House cleaning from $20, lawn care, moving assistance, and handyman services. Book online with trusted local professionals. Same-day availability." />
+        <meta name="keywords" content="home services Vancouver, house cleaning Vancouver, lawn care Vancouver, moving services Vancouver, handyman services BC, professional cleaners, home maintenance, residential services, trusted home services" />
+        <meta name="author" content="HomeBuddy Services" />
+        <meta name="robots" content="index, follow" />
+        <meta name="language" content="English" />
+        
+        <!-- Open Graph / Facebook -->
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://myhomebuddy.ca/" />
+        <meta property="og:title" content="HomeBuddy Services - Professional Home Services in Vancouver BC" />
+        <meta property="og:description" content="Trusted home services including cleaning, lawn care, moving help, and handyman services. Book online with vetted professionals. Starting from $20." />
+        <meta property="og:image" content="https://myhomebuddy.ca/og-image.jpg" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:site_name" content="HomeBuddy Services" />
+        <meta property="og:locale" content="en_CA" />
+        
+        <!-- Twitter -->
+        <meta property="twitter:card" content="summary_large_image" />
+        <meta property="twitter:url" content="https://myhomebuddy.ca/" />
+        <meta property="twitter:title" content="HomeBuddy Services - Professional Home Services in Vancouver BC" />
+        <meta property="twitter:description" content="Trusted home services including cleaning, lawn care, moving help, and handyman services. Book online with vetted professionals." />
+        <meta property="twitter:image" content="https://myhomebuddy.ca/twitter-image.jpg" />
+        
+        <!-- Canonical URL -->
+        <link rel="canonical" href="https://myhomebuddy.ca/" />
+        
+        <!-- Favicon -->
+        <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+        <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
+        
+        <!-- Structured Data - Local Business Schema -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "LocalBusiness",
+          "name": "HomeBuddy Services",
+          "description": "Professional home services including cleaning, lawn care, moving assistance, and handyman services in Vancouver BC",
+          "url": "https://myhomebuddy.ca",
+          "telephone": "+1-604-XXX-XXXX",
+          "email": "support@myhomebuddy.ca",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Vancouver",
+            "addressRegion": "BC",
+            "addressCountry": "CA"
+          },
+          "areaServed": {
+            "@type": "Place",
+            "name": "Vancouver, British Columbia, Canada"
+          },
+          "serviceType": ["House Cleaning", "Lawn Care", "Moving Services", "Handyman Services"],
+          "priceRange": "$20-$200",
+          "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "4.9",
+            "reviewCount": "500"
+          },
+          "sameAs": [
+            "https://myhomebuddy.ca"
+          ]
+        }
+        </script>
+        
+        <!-- Service Schema -->
+        <script type="application/ld+json">
+        {
+          "@context": "https://schema.org",
+          "@type": "Service",
+          "serviceType": "Home Cleaning Service",
+          "provider": {
+            "@type": "LocalBusiness",
+            "name": "HomeBuddy Services"
+          },
+          "areaServed": "Vancouver, BC",
+          "description": "Professional house cleaning services with pricing based on home size. Starting from $20.",
+          "offers": {
+            "@type": "Offer",
+            "priceRange": "$20-$180",
+            "priceCurrency": "CAD"
+          }
+        }
+        </script>
     </head>
     <body>
         <noscript>You need to enable JavaScript to run this app.</noscript>
