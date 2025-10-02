@@ -95,6 +95,41 @@ export default function Services() {
         </div>
       </section>
 
+      {/* Hero Images Section */}
+      <section className="py-12 bg-white">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
+            <div className="rounded-lg overflow-hidden shadow-lg">
+              <img 
+                src="https://images.unsplash.com/photo-1647381518264-97ff1835026f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxob21lJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzU5NDQ4ODA0fDA&ixlib=rb-4.1.0&q=85"
+                alt="Professional house cleaning service by HomeBuddy in Vancouver BC"
+                className="w-full h-48 object-cover"
+                width="400"
+                height="192"
+              />
+            </div>
+            <div className="rounded-lg overflow-hidden shadow-lg">
+              <img 
+                src="https://images.unsplash.com/photo-1689728318937-17d24bc0a65c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxsYXduJTIwY2FyZXxlbnwwfHx8fDE3NTk0NDg4MDl8MA&ixlib=rb-4.1.0&q=85"
+                alt="Professional lawn care and mowing service by HomeBuddy in Vancouver BC"
+                className="w-full h-48 object-cover"
+                width="400"
+                height="192"
+              />
+            </div>
+            <div className="rounded-lg overflow-hidden shadow-lg">
+              <img 
+                src="https://images.pexels.com/photos/48889/cleaning-washing-cleanup-the-ilo-48889.jpeg"
+                alt="Professional home services equipment and tools by HomeBuddy Services"
+                className="w-full h-48 object-cover"
+                width="400"
+                height="192"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Services Grid */}
       <section className="py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
