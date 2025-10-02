@@ -4,7 +4,7 @@ import { Helmet } from 'react-helmet-async';
 const SEO = ({ 
   title = "HomeBuddy Services - Professional Home Services in Vancouver BC",
   description = "Professional home services in Vancouver BC. House cleaning from $20, lawn care, moving assistance, and handyman services. Book online with trusted local professionals.",
-  keywords = "home services Vancouver, house cleaning Vancouver, lawn care Vancouver, moving services Vancouver, handyman services BC",
+  keywords = "homebuddy, homebuddy services, home buddy vancouver, home buddy services, home services Vancouver, house cleaning Vancouver, lawn care Vancouver, moving services Vancouver, handyman services BC",
   image = "https://myhomebuddy.ca/og-image.jpg",
   url = "https://myhomebuddy.ca",
   type = "website",
