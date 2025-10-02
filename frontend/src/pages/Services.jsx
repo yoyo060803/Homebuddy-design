@@ -20,6 +20,7 @@ export default function Services() {
         "@type": "Service",
         "name": "House Cleaning Service",
         "description": "Professional residential cleaning services with pricing based on home size and rooms",
+        "image": "https://images.unsplash.com/photo-1647381518264-97ff1835026f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxob21lJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzU5NDQ4ODA0fDA&ixlib=rb-4.1.0&q=85",
         "provider": {
           "@type": "LocalBusiness",
           "name": "HomeBuddy Services"
