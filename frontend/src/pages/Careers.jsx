@@ -109,19 +109,19 @@ const Careers = () => {
           </div>
 
           {/* Application Section */}
-          <div className="bg-gradient-to-r from-amber-500 to-orange-500 rounded-lg shadow-lg text-white p-8 text-center">
+          <div className="bg-gradient-to-r from-amber-50 to-yellow-50 rounded-lg shadow-lg p-8 text-center border-2 border-amber-200">
             <div className="max-w-2xl mx-auto">
-              <h2 className="text-3xl font-bold mb-6">Ready to Join Our Team?</h2>
-              <p className="text-xl mb-8 text-amber-100">
+              <h2 className="text-3xl font-bold mb-6 text-gray-900">Ready to Join Our Team?</h2>
+              <p className="text-xl mb-8 text-gray-800">
                 We'd love to hear from you! Send us your application today.
               </p>
               
-              <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 mb-6">
+              <div className="bg-white rounded-lg p-6 mb-6 border border-amber-200">
                 <div className="flex items-center justify-center mb-4">
-                  <Mail className="w-8 h-8 text-amber-100" />
+                  <Mail className="w-8 h-8 text-amber-600" />
                 </div>
-                <h3 className="text-xl font-semibold mb-3">Apply Today</h3>
-                <p className="text-amber-100 mb-4">
+                <h3 className="text-xl font-semibold mb-3 text-gray-900">Apply Today</h3>
+                <p className="text-gray-700 mb-4">
                   If you want to be a part of our team, you can apply directly at:
                 </p>
                 <a 
