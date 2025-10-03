@@ -75,6 +75,33 @@ export default function Home() {
       />
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-yellow-100 via-amber-50 to-orange-100 py-20 lg:py-32">
+        {/* Hero Image */}
+        <div className="absolute inset-0 overflow-hidden">
+          <picture>
+            <source 
+              srcSet="https://customer-assets.emergentagent.com/job_seo-makeover/artifacts/kq101ftk_homebuddy_hero_1600x900.webp 1600w, https://customer-assets.emergentagent.com/job_seo-makeover/artifacts/wrnbxtj9_homebuddy_fallback_800x450.webp 800w"
+              sizes="100vw"
+              type="image/webp"
+            />
+            <img 
+              src="https://customer-assets.emergentagent.com/job_seo-makeover/artifacts/y7c8k4xx_homebuddy_hero_1600x900.jpg"
+              alt="HomeBuddy pro cleaning a floor machine style"
+              width="1600"
+              height="900"
+              className="w-full h-full object-cover opacity-20"
+              loading="eager"
+            />
+          </picture>
+          <noscript>
+            <img 
+              src="https://customer-assets.emergentagent.com/job_seo-makeover/artifacts/y7c8k4xx_homebuddy_hero_1600x900.jpg"
+              alt="HomeBuddy pro cleaning a floor machine style"
+              width="1600"
+              height="900"
+              className="w-full h-full object-cover opacity-20"
+            />
+          </noscript>
+        </div>
         <div className="absolute inset-0 bg-gradient-to-r from-yellow-200/20 to-amber-200/20"></div>
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
