@@ -396,20 +396,20 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-amber-600 to-yellow-600">
+      <section className="py-20 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto space-y-6">
-            <h2 className="text-3xl lg:text-4xl font-bold text-white">
+            <h2 className="text-3xl lg:text-4xl font-bold text-white drop-shadow-lg">
               Ready to Experience Professional Home Services?
             </h2>
-            <p className="text-xl text-amber-100">
+            <p className="text-xl text-gray-100 drop-shadow">
               Book your service today and discover why thousands of homeowners trust HomeBuddy Services.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
                 size="lg"
                 onClick={() => navigate('/booking')}
-                className="bg-white text-amber-700 hover:bg-gray-100 px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
+                className="bg-amber-500 text-white hover:bg-amber-600 px-8 py-4 text-lg font-semibold shadow-lg hover:shadow-xl transform hover:scale-105 transition-all"
               >
                 Book Service Now
               </Button>
@@ -417,7 +417,7 @@ export default function Home() {
                 size="lg"
                 variant="outline"
                 onClick={() => navigate('/contact')}
-                className="border-white text-white hover:bg-white hover:text-amber-700 px-8 py-4 text-lg font-semibold"
+                className="border-2 border-amber-500 text-amber-500 bg-white hover:bg-amber-500 hover:text-white px-8 py-4 text-lg font-semibold"
               >
                 Contact Us
               </Button>
