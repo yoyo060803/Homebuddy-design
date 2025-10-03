@@ -171,6 +171,13 @@ async def create_booking(booking: BookingRequest, background_tasks: BackgroundTa
         # Generate booking ID
         booking_id = str(uuid.uuid4())
         
+        # If coupon code is provided, increment its usage count
+        if booking.coupon_code:
+            await db.coupons.update_one(
+                {"code": booking.coupon_code.upper()},
+                {"$inc": {"times_used": 1}}
+            )
+        
         # Prepare booking data for database
         booking_data = {
             **booking.dict(),
