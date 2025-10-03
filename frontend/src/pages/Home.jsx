@@ -396,13 +396,13 @@ export default function Home() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900">
+      <section className="py-20 bg-gradient-to-r from-amber-50 via-yellow-50 to-amber-50">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="max-w-3xl mx-auto space-y-6">
-            <h2 className="text-3xl lg:text-4xl font-bold text-white drop-shadow-lg">
+            <h2 className="text-3xl lg:text-4xl font-bold text-gray-900">
               Ready to Experience Professional Home Services?
             </h2>
-            <p className="text-xl text-gray-100 drop-shadow">
+            <p className="text-xl text-gray-800">
               Book your service today and discover why thousands of homeowners trust HomeBuddy Services.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
