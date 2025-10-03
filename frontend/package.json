@@ -62,14 +62,23 @@
   },
   "reactSnap": {
     "inlineCss": true,
+    "minifyHtml": {
+      "collapseWhitespace": true,
+      "removeComments": true
+    },
+    "skipThirdPartyRequests": true,
     "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
     "puppeteerExecutablePath": "/usr/bin/chromium",
-    "skipThirdPartyRequests": true,
     "include": [
       "/",
       "/about",
       "/services",
-      "/booking"
+      "/booking",
+      "/services/cleaning",
+      "/services/lawn",
+      "/services/packing",
+      "/contact",
+      "/reviews"
     ]
   },
   "browserslist": {
