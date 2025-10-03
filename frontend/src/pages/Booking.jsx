@@ -399,7 +399,10 @@ export default function Booking() {
         selected_sizes: selectedSizes,
         duration: calculateDuration(),
         estimated_cost: calculatePrice(),
-        notes: formData.notes || ""
+        notes: formData.notes || "",
+        coupon_code: couponValid ? couponCode : null,
+        discount_amount: getDiscountAmount(),
+        final_cost: getFinalPrice()
       };
 
       console.log('Submitting booking data:', bookingData);
