@@ -33,6 +33,10 @@ export default function Booking() {
     notes: ''
   });
   const [termsAccepted, setTermsAccepted] = useState(false);
+  const [couponCode, setCouponCode] = useState('');
+  const [couponValid, setCouponValid] = useState(null);
+  const [couponData, setCouponData] = useState(null);
+  const [validatingCoupon, setValidatingCoupon] = useState(false);
 
   const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
 
