@@ -113,6 +113,38 @@ class BookingManagementResponse(BaseModel):
     new_status: str
     message: str
 
+# Coupon Models
+class CouponCreate(BaseModel):
+    code: str
+    discount_percentage: float
+    usage_limit: int
+    active: bool = True
+
+class CouponUpdate(BaseModel):
+    discount_percentage: Optional[float] = None
+    usage_limit: Optional[int] = None
+    active: Optional[bool] = None
+
+class CouponResponse(BaseModel):
+    id: str
+    code: str
+    discount_percentage: float
+    usage_limit: int
+    times_used: int
+    active: bool
+    created_at: str
+
+class CouponValidation(BaseModel):
+    code: str
+    total_amount: float
+
+class CouponValidationResponse(BaseModel):
+    valid: bool
+    message: str
+    discount_percentage: Optional[float] = None
+    discount_amount: Optional[float] = None
+    final_amount: Optional[float] = None
+
 # Add your routes to the router instead of directly to app
 @api_router.get("/")
 async def root():
