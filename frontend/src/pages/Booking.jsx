@@ -446,6 +446,12 @@ export default function Booking() {
         }
         
         toast.success("Booking confirmed! We'll send you a confirmation email shortly. (Mock mode - no actual emails sent)");
+        
+        // Redirect to thank you page
+        navigate('/thank-you', { 
+          state: { bookingData: bookingData } 
+        });
+        return;
       }
       
       // Reset form
