@@ -89,7 +89,7 @@ export default function Services() {
             <Button 
               size="lg"
               onClick={() => navigate('/booking')}
-              className="bg-white text-emerald-600 hover:bg-gray-100 px-8 py-4 text-lg font-semibold"
+              className="bg-amber-600 text-white hover:bg-amber-700 px-8 py-4 text-lg font-semibold"
             >
               Book Service Now
             </Button>
