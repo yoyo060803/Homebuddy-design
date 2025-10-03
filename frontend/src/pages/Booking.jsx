@@ -221,6 +221,72 @@ export default function Booking() {
     return selectedDuration || 1;
   };
 
+  const validateCoupon = async () => {
+    if (!couponCode.trim()) {
+      toast.error('Please enter a coupon code');
+      return;
+    }
+
+    const price = calculatePrice();
+    if (price === 0) {
+      toast.error('Please select a service first');
+      return;
+    }
+
+    setValidatingCoupon(true);
+    
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/coupons/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          code: couponCode,
+          total_amount: price
+        })
+      });
+
+      const data = await response.json();
+      
+      if (data.valid) {
+        setCouponValid(true);
+        setCouponData(data);
+        toast.success(data.message);
+      } else {
+        setCouponValid(false);
+        setCouponData(null);
+        toast.error(data.message);
+      }
+    } catch (error) {
+      console.error('Error validating coupon:', error);
+      toast.error('Failed to validate coupon');
+      setCouponValid(false);
+      setCouponData(null);
+    } finally {
+      setValidatingCoupon(false);
+    }
+  };
+
+  const removeCoupon = () => {
+    setCouponCode('');
+    setCouponValid(null);
+    setCouponData(null);
+  };
+
+  const getFinalPrice = () => {
+    const basePrice = calculatePrice();
+    if (couponValid && couponData) {
+      return couponData.final_amount;
+    }
+    return basePrice;
+  };
+
+  const getDiscountAmount = () => {
+    if (couponValid && couponData) {
+      return couponData.discount_amount;
+    }
+    return 0;
+  };
+
   useEffect(() => {
     fetchServices();
     
