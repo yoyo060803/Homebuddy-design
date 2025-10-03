@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://myhomebuddy.ca/</loc>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1686178827149-6d55c72d81df?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxob21lJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzU5NDQ4ODA0fDA&ixlib=rb-4.1.0&q=85</image:loc>
+      <image:title>Professional HomeBuddy Cleaning Service</image:title>
+      <image:caption>Professional cleaning service in Vancouver BC by HomeBuddy Services</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://myhomebuddy.ca/homebuddy-logo.png</image:loc>
+      <image:title>HomeBuddy Services Logo</image:title>
+      <image:caption>HomeBuddy Services - Your Home's Buddy logo</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://myhomebuddy.ca/services</loc>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1647381518264-97ff1835026f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwyfHxob21lJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzU5NDQ4ODA0fDA&ixlib=rb-4.1.0&q=85</image:loc>
+      <image:title>House Cleaning Services Vancouver</image:title>
+      <image:caption>Professional house cleaning service by HomeBuddy in Vancouver BC</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1689728318937-17d24bc0a65c?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDN8MHwxfHNlYXJjaHwyfHxsYXduJTIwY2FyZXxlbnwwfHx8fDE3NTk0NDg4MDl8MA&ixlib=rb-4.1.0&q=85</image:loc>
+      <image:title>Lawn Care Services Vancouver</image:title>
+      <image:caption>Professional lawn care and mowing service by HomeBuddy in Vancouver BC</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://images.pexels.com/photos/48889/cleaning-washing-cleanup-the-ilo-48889.jpeg</image:loc>
+      <image:title>Professional Home Services Equipment</image:title>
+      <image:caption>Professional home services equipment and tools by HomeBuddy Services</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://myhomebuddy.ca/booking</loc>
+    <image:image>
+      <image:loc>https://images.unsplash.com/photo-1686178827149-6d55c72d81df?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2Njd8MHwxfHNlYXJjaHwxfHxob21lJTIwY2xlYW5pbmd8ZW58MHx8fHwxNzU5NDQ4ODA0fDA&ixlib=rb-4.1.0&q=85</image:loc>
+      <image:title>Book HomeBuddy Services Online</image:title>
+      <image:caption>Book professional home cleaning and services online with HomeBuddy in Vancouver BC</image:caption>
+    </image:image>
+  </url>
+</urlset>

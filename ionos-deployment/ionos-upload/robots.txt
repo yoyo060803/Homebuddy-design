@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Block admin pages from search engines
+Disallow: /admin
+
+# Sitemap locations
+Sitemap: https://myhomebuddy.ca/sitemap.xml
+Sitemap: https://myhomebuddy.ca/image-sitemap.xml
+
+# Allow common crawl paths
+Allow: /services
+Allow: /booking
+Allow: /about
+Allow: /contact
+Allow: /quote
+Allow: /reviews
+Allow: /careers
+Allow: /privacy
+Allow: /terms
