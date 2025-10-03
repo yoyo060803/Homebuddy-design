@@ -77,13 +77,13 @@ export default function Services() {
         structuredData={servicesStructuredData}
       />
       {/* Hero Section */}
-      <section className="bg-gradient-to-br from-emerald-600 to-blue-600 text-white py-20">
+      <section className="bg-gradient-to-br from-amber-50 to-yellow-50 py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl lg:text-5xl font-bold mb-6">
+            <h1 className="text-4xl lg:text-5xl font-bold mb-6 text-gray-900">
               Professional Home Services
             </h1>
-            <p className="text-xl lg:text-2xl text-emerald-100 mb-8">
+            <p className="text-xl lg:text-2xl text-gray-800 mb-8">
               Comprehensive solutions for all your household needs. Quality service you can depend on.
             </p>
             <Button 
