@@ -5,16 +5,16 @@ const Careers = () => {
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header Section */}
-      <div className="bg-gradient-to-br from-amber-400 to-orange-500 text-white py-20">
+      <div className="bg-gradient-to-br from-amber-50 to-yellow-50 py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-4xl md:text-6xl font-bold mb-6">
+            <h1 className="text-4xl md:text-6xl font-bold mb-6 text-gray-900">
               Join Our Team
             </h1>
-            <p className="text-xl md:text-2xl mb-8 text-amber-100">
+            <p className="text-xl md:text-2xl mb-8 text-gray-800">
               Be part of HomeBuddy Services - Your Home's Buddy
             </p>
-            <p className="text-lg text-amber-100">
+            <p className="text-lg text-gray-800">
               We're always looking for passionate, reliable professionals to join our growing team
             </p>
           </div>
