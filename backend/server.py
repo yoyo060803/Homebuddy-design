@@ -49,6 +49,9 @@ class BookingRequest(BaseModel):
     duration: Optional[float] = 1.0
     estimated_cost: float
     notes: Optional[str] = ""
+    coupon_code: Optional[str] = None
+    discount_amount: Optional[float] = 0.0
+    final_cost: Optional[float] = None
 
 class BookingResponse(BaseModel):
     booking_id: str
