@@ -68,6 +68,7 @@
     },
     "skipThirdPartyRequests": true,
     "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
+    "puppeteerExecutablePath": "/usr/bin/chromium",
     "include": [
       "/",
       "/about",
