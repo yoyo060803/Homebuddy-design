@@ -941,12 +941,84 @@ export default function Booking() {
                       <span>{selectedTime}</span>
                     </div>
                     
-                    {/* Show estimated cost */}
+                    {/* Coupon Code Section */}
                     {calculatePrice() > 0 && (
                       <div className="border-t pt-3 mt-3">
-                        <div className="flex justify-between items-center">
-                          <span className="font-medium text-emerald-800">Estimated Cost:</span>
-                          <span className="text-xl font-bold text-emerald-600">${calculatePrice()}</span>
+                        <Label className="text-sm font-medium text-gray-700 mb-2 block">
+                          Have a Coupon Code?
+                        </Label>
+                        
+                        <div className="flex gap-2">
+                          <Input
+                            type="text"
+                            placeholder="Enter coupon code"
+                            value={couponCode}
+                            onChange={(e) => {
+                              setCouponCode(e.target.value.toUpperCase());
+                              if (couponValid !== null) {
+                                setCouponValid(null);
+                                setCouponData(null);
+                              }
+                            }}
+                            className={`flex-1 uppercase ${
+                              couponValid === true ? 'border-green-500' : 
+                              couponValid === false ? 'border-red-500' : ''
+                            }`}
+                            disabled={validatingCoupon}
+                          />
+                          <Button
+                            type="button"
+                            onClick={validateCoupon}
+                            disabled={validatingCoupon || !couponCode.trim()}
+                            className="bg-amber-600 hover:bg-amber-700"
+                          >
+                            {validatingCoupon ? 'Checking...' : 'Apply'}
+                          </Button>
+                        </div>
+
+                        {couponValid === true && couponData && (
+                          <div className="mt-2 p-2 bg-green-50 border border-green-200 rounded flex items-center justify-between">
+                            <span className="text-sm text-green-700 font-medium">
+                              ✓ {couponData.discount_percentage}% discount applied
+                            </span>
+                            <button
+                              type="button"
+                              onClick={removeCoupon}
+                              className="text-xs text-red-600 hover:text-red-700 font-medium"
+                            >
+                              Remove
+                            </button>
+                          </div>
+                        )}
+
+                        {couponValid === false && (
+                          <p className="mt-2 text-sm text-red-600">
+                            ✗ Invalid or expired coupon code
+                          </p>
+                        )}
+                      </div>
+                    )}
+
+                    {/* Price Summary */}
+                    {calculatePrice() > 0 && (
+                      <div className="border-t pt-3 mt-3 space-y-2">
+                        <div className="flex justify-between items-center text-sm">
+                          <span className="text-gray-600">Subtotal:</span>
+                          <span className="font-medium">${calculatePrice().toFixed(2)}</span>
+                        </div>
+                        
+                        {couponValid && couponData && (
+                          <div className="flex justify-between items-center text-sm text-green-600">
+                            <span>Discount ({couponData.discount_percentage}%):</span>
+                            <span className="font-medium">-${getDiscountAmount().toFixed(2)}</span>
+                          </div>
+                        )}
+                        
+                        <div className="flex justify-between items-center pt-2 border-t">
+                          <span className="font-bold text-emerald-800">Total:</span>
+                          <span className="text-2xl font-bold text-emerald-600">
+                            ${getFinalPrice().toFixed(2)}
+                          </span>
                         </div>
                       </div>
                     )}
