@@ -133,7 +133,7 @@ const Careers = () => {
                 </a>
               </div>
               
-              <div className="text-sm text-amber-100">
+              <div className="text-sm text-gray-700">
                 <p className="mb-2">
                   <strong>Please include in your email:</strong>
                 </p>
