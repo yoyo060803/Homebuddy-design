@@ -36,6 +36,11 @@ function App() {
               <Route path="/terms" element={<Terms />} />
               <Route path="/about" element={<About />} />
               <Route path="/careers" element={<Careers />} />
+              
+              {/* Redirects for old service routes */}
+              <Route path="/services/cleaning" element={<Navigate to="/services" replace />} />
+              <Route path="/services/lawn" element={<Navigate to="/services" replace />} />
+              <Route path="/services/packing" element={<Navigate to="/services" replace />} />
             </Routes>
           </main>
           <Footer />
