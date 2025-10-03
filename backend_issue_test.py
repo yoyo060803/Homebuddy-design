@@ -21,7 +21,7 @@ import sys
 from datetime import datetime, timedelta
 
 # Backend URL from frontend/.env
-BACKEND_URL = "https://service-pricing-fix.preview.emergentagent.com/api"
+BACKEND_URL = "https://seo-makeover.preview.emergentagent.com/api"
 
 def print_test_header(test_name):
     print(f"\n{'='*80}")

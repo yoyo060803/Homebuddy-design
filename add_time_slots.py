@@ -8,7 +8,7 @@ import requests
 import json
 
 # Your domain (change this to myhomebuddy.ca when live)
-BACKEND_URL = "https://service-pricing-fix.preview.emergentagent.com/api"
+BACKEND_URL = "https://seo-makeover.preview.emergentagent.com/api"
 
 def add_time_slot(time_slot):
     """Add a time slot via the API"""
