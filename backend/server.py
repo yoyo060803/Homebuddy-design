@@ -698,6 +698,131 @@ async def admin_manage_booking(request: BookingManagementRequest, background_tas
             message=f"Error managing booking: {str(e)}"
         )
 
+# ==================== COUPON ENDPOINTS ====================
+
+@api_router.post("/coupons", response_model=CouponResponse)
+async def create_coupon(coupon: CouponCreate):
+    """
+    Create a new coupon code (Admin only)
+    """
+    try:
+        # Check if coupon code already exists
+        existing = await db.coupons.find_one({"code": coupon.code.upper()})
+        if existing:
+            raise Exception("Coupon code already exists")
+        
+        coupon_id = str(uuid.uuid4())
+        coupon_data = {
+            **coupon.dict(),
+            "id": coupon_id,
+            "code": coupon.code.upper(),
+            "times_used": 0,
+            "created_at": datetime.utcnow().isoformat()
+        }
+        
+        await db.coupons.insert_one(coupon_data)
+        
+        return CouponResponse(**coupon_data)
+    except Exception as e:
+        logging.error(f"Error creating coupon: {str(e)}")
+        raise
+
+@api_router.get("/coupons", response_model=List[CouponResponse])
+async def get_all_coupons():
+    """
+    Get all coupons (Admin only)
+    """
+    try:
+        coupons = await db.coupons.find().to_list(length=None)
+        return [CouponResponse(**{**c, "id": c.get("id", str(c.get("_id")))}) for c in coupons]
+    except Exception as e:
+        logging.error(f"Error getting coupons: {str(e)}")
+        return []
+
+@api_router.put("/coupons/{coupon_id}")
+async def update_coupon(coupon_id: str, update: CouponUpdate):
+    """
+    Update a coupon (Admin only)
+    """
+    try:
+        update_data = {k: v for k, v in update.dict().items() if v is not None}
+        
+        result = await db.coupons.update_one(
+            {"id": coupon_id},
+            {"$set": update_data}
+        )
+        
+        if result.modified_count == 0:
+            raise Exception("Coupon not found or no changes made")
+        
+        return {"success": True, "message": "Coupon updated successfully"}
+    except Exception as e:
+        logging.error(f"Error updating coupon: {str(e)}")
+        raise
+
+@api_router.delete("/coupons/{coupon_id}")
+async def delete_coupon(coupon_id: str):
+    """
+    Delete a coupon (Admin only)
+    """
+    try:
+        result = await db.coupons.delete_one({"id": coupon_id})
+        
+        if result.deleted_count == 0:
+            raise Exception("Coupon not found")
+        
+        return {"success": True, "message": "Coupon deleted successfully"}
+    except Exception as e:
+        logging.error(f"Error deleting coupon: {str(e)}")
+        raise
+
+@api_router.post("/coupons/validate", response_model=CouponValidationResponse)
+async def validate_coupon(validation: CouponValidation):
+    """
+    Validate a coupon code and calculate discount
+    """
+    try:
+        coupon = await db.coupons.find_one({"code": validation.code.upper()})
+        
+        if not coupon:
+            return CouponValidationResponse(
+                valid=False,
+                message="Invalid coupon code"
+            )
+        
+        if not coupon.get("active", True):
+            return CouponValidationResponse(
+                valid=False,
+                message="This coupon is no longer active"
+            )
+        
+        times_used = coupon.get("times_used", 0)
+        usage_limit = coupon.get("usage_limit", 0)
+        
+        if times_used >= usage_limit:
+            return CouponValidationResponse(
+                valid=False,
+                message="This coupon has reached its usage limit"
+            )
+        
+        discount_percentage = coupon.get("discount_percentage", 0)
+        discount_amount = (validation.total_amount * discount_percentage) / 100
+        final_amount = validation.total_amount - discount_amount
+        
+        return CouponValidationResponse(
+            valid=True,
+            message=f"{discount_percentage}% discount applied!",
+            discount_percentage=discount_percentage,
+            discount_amount=round(discount_amount, 2),
+            final_amount=round(final_amount, 2)
+        )
+    except Exception as e:
+        logging.error(f"Error validating coupon: {str(e)}")
+        return CouponValidationResponse(
+            valid=False,
+            message="Error validating coupon"
+        )
+
 # Include the router in the main app
 app.include_router(api_router)
 
