@@ -423,6 +423,12 @@ export default function Booking() {
         if (response.ok) {
           const result = await response.json();
           toast.success(`Booking request submitted successfully! Booking ID: ${result.booking_id}. We will review and confirm your booking shortly.`);
+          
+          // Redirect to thank you page
+          navigate('/thank-you', { 
+            state: { bookingData: bookingData } 
+          });
+          return;
         } else {
           throw new Error('Backend booking failed');
         }
