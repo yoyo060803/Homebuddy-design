@@ -221,7 +221,7 @@ const AdminAvailability = () => {
     try {
       console.log('🔄 Updating service:', serviceId, 'with data:', updateData);
       
-      const response = await fetch(`${BACKEND_URL}/api/admin/services`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
