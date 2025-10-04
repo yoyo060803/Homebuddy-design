@@ -254,7 +254,7 @@ const AdminAvailability = () => {
   const createNewService = async (serviceData) => {
     setServiceLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin/services`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
