@@ -20,6 +20,9 @@ SetEnv SENDGRID_API_KEY "SG.oOJYqooHSUWtrjXVCzXAQg.E9yG2PBRWvdXTEcRWtgHbzOSx03xA
 # admin/blocked-slots -> admin-blocked-slots.php
 RewriteRule ^admin/blocked-slots/?(.*)$ admin-blocked-slots.php?date=$1 [L,QSA]
 
+# admin/block-slot -> admin-block-slot.php
+RewriteRule ^admin/block-slot/?$ admin-block-slot.php [L,QSA]
+
 # admin/services -> admin-services.php  
 RewriteRule ^admin/services/?$ admin-services.php [L,QSA]
 
