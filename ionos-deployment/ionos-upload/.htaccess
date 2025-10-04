@@ -1,7 +1,16 @@
 # React Router Support for IONOS
 RewriteEngine On
 
-# Handle client-side routing for React Router
+# Do NOT rewrite API routes - let backend handle them
+RewriteCond %{REQUEST_URI} ^/admin/ [NC,OR]
+RewriteCond %{REQUEST_URI} ^/available-slots [NC,OR]
+RewriteCond %{REQUEST_URI} ^/bookings [NC,OR]
+RewriteCond %{REQUEST_URI} ^/coupons [NC,OR]
+RewriteCond %{REQUEST_URI} ^/contact-form\.php [NC,OR]
+RewriteCond %{REQUEST_URI} ^/quote-request\.php [NC]
+RewriteRule ^ - [L]
+
+# Handle client-side routing for React Router (only for non-API routes)
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteRule . /index.html [L]
