@@ -260,11 +260,11 @@ frontend:
 
   - task: "Frontend Domain Fix and Clean Build Verification"
     implemented: true
-    working: true
+    working: false
     file: "/app/frontend/.env"
     stuck_count: 0
     priority: "critical"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         - working: "pending"
           agent: "main"
@@ -278,6 +278,9 @@ frontend:
         - working: true
           agent: "main"
           comment: "✅ FINAL URL FIX COMPLETE: Fixed last remaining emergentagent.com URLs in Footer.jsx and About.jsx (logo images). Replaced with https://myhomebuddy.ca/homebuddy-logo.png. Verified zero emergentagent URLs remain in entire codebase. Successfully rebuilt with react-snap pre-rendering (14 routes crawled). Deployed to ionos-deployment/ionos-upload/. All image URLs now use myhomebuddy.ca domain. Ready for comprehensive frontend testing."
+        - working: false
+          agent: "testing"
+          comment: "❌ CRITICAL BACKEND API ISSUE FOUND: Comprehensive testing reveals the visual URL fix was successful (✅ No emergentagent.com URLs visible, ✅ Footer/navigation logos use correct myhomebuddy.ca URLs, ✅ 15 references to myhomebuddy.ca found, ✅ All 7 pages load successfully, ✅ React-snap pre-rendering working with static HTML content), BUT booking form still makes API calls to old domain: 'https://servicehub-63.preview.emergentagent.com/api/admin-services.php'. This breaks booking functionality. The frontend build needs to be updated to use correct backend API endpoints. Visual elements are fixed but backend integration is still pointing to old domain."
 
   - task: "React-Snap Pre-rendering Implementation"
     implemented: true
