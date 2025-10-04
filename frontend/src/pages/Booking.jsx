@@ -47,8 +47,10 @@ export default function Booking() {
     }
     
     try {
-      console.log('🔄 Booking form fetching services from:', `${BACKEND_URL}/admin/services`);
-      const response = await fetch(`${BACKEND_URL}/admin/services?t=${Date.now()}`); // Cache busting
+      // Call the actual PHP file directly (bypasses .htaccess routing)
+      const apiUrl = `${BACKEND_URL}/api/admin-services.php`;
+      console.log('🔄 Booking form fetching services from:', apiUrl);
+      const response = await fetch(`${apiUrl}?t=${Date.now()}`); // Cache busting
       
       // Check HTTP status
       if (!response.ok) {
