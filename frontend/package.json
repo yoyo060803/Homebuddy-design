@@ -68,7 +68,8 @@
       "removeComments": true
     },
     "skipThirdPartyRequests": true,
-    "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
+    "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage", "--single-process"],
+    "puppeteerExecutablePath": "/usr/bin/chromium",
     "include": [
       "/",
       "/about",
@@ -76,8 +77,7 @@
       "/booking",
       "/contact",
       "/reviews",
-      "/careers",
-      "/admin/coupons"
+      "/careers"
     ]
   },
   "browserslist": {
