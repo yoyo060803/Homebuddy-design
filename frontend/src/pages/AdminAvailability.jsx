@@ -196,8 +196,8 @@ const AdminAvailability = () => {
   // Service Management Functions
   const fetchServices = async () => {
     try {
-      console.log('🔄 Fetching services from:', `${BACKEND_URL}/api/admin/services`);
-      const response = await fetch(`${BACKEND_URL}/api/admin/services`);
+      console.log('🔄 Fetching services from:', `${BACKEND_URL}/api/admin-services.php`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`);
       const data = await response.json();
       
       console.log('📊 Services API response:', data);
