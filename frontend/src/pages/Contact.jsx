@@ -40,7 +40,7 @@ export default function Contact() {
     try {
       const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
       
-      const response = await fetch(`${BACKEND_URL}/api/contact-form.php`, {
+      const response = await fetch(`${BACKEND_URL}/contact-form.php`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

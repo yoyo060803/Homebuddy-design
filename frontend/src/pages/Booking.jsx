@@ -236,7 +236,7 @@ export default function Booking() {
     setValidatingCoupon(true);
     
     try {
-      const response = await fetch(`${BACKEND_URL}/api/coupons/validate`, {
+      const response = await fetch(`${BACKEND_URL}/coupons/validate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -412,7 +412,7 @@ export default function Booking() {
       
       if (BACKEND_URL) {
         // Try to send to backend
-        const response = await fetch(`${BACKEND_URL}/api/bookings.php`, {
+        const response = await fetch(`${BACKEND_URL}/bookings`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',

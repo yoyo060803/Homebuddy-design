@@ -58,7 +58,7 @@ export default function Quote() {
     try {
       const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
       
-      const response = await fetch(`${BACKEND_URL}/api/quote-request.php`, {
+      const response = await fetch(`${BACKEND_URL}/quote-request.php`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
