@@ -57,8 +57,8 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build",
-    "build:prerender": "craco build && react-snap",
+    "build": "craco build && react-snap",
+    "build:noprerender": "craco build",
     "test": "craco test"
   },
   "reactSnap": {
@@ -69,13 +69,16 @@
     },
     "skipThirdPartyRequests": true,
     "puppeteerArgs": ["--no-sandbox", "--disable-setuid-sandbox", "--disable-dev-shm-usage"],
+    "puppeteerExecutablePath": "/usr/bin/chromium",
     "include": [
       "/",
       "/about",
       "/services",
       "/booking",
       "/contact",
-      "/reviews"
+      "/reviews",
+      "/careers",
+      "/admin/coupons"
     ]
   },
   "browserslist": {
