@@ -85,7 +85,7 @@ export const Navigation = () => {
                   <div className="flex flex-col items-center space-y-2">
                     <div className="flex items-center justify-center w-16 h-16 rounded-full overflow-hidden shadow-md">
                       <img 
-                        src="/homebuddy-logo.png" 
+                        src="https://myhomebuddy.ca/homebuddy-logo.png" 
                         alt="HomeBuddy Services - Professional Home Services" 
                         className="w-16 h-16 object-cover"
                       />
