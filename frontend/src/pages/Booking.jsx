@@ -457,8 +457,8 @@ export default function Booking() {
       const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
       
       if (BACKEND_URL) {
-        // Try to send to backend
-        const response = await fetch(`${BACKEND_URL}/bookings`, {
+        // Try to send to backend - call actual PHP file directly
+        const response = await fetch(`${BACKEND_URL}/api/bookings.php`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
