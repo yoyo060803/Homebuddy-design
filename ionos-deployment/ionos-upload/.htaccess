@@ -1,24 +1,13 @@
 # React Router Support for IONOS
 RewriteEngine On
 
-# Rewrite API routes to /api/ folder (internal rewrite, not redirect)
-# /admin/services -> /api/admin/services
-RewriteRule ^admin/(.*)$ /api/admin/$1 [L,QSA]
-
-# /available-slots -> /api/available-slots
-RewriteRule ^available-slots(.*)$ /api/available-slots$1 [L,QSA]
-
-# /bookings -> /api/bookings
-RewriteRule ^bookings(.*)$ /api/bookings$1 [L,QSA]
-
-# /coupons -> /api/coupons
-RewriteRule ^coupons(.*)$ /api/coupons$1 [L,QSA]
-
-# /contact-form.php -> /api/contact-form.php
-RewriteRule ^contact-form\.php$ /api/contact-form.php [L,QSA]
-
-# /quote-request.php -> /api/quote-request.php
-RewriteRule ^quote-request\.php$ /api/quote-request.php [L,QSA]
+# Proxy all requests to /api/ folder - let the API .htaccess handle routing
+# This just forwards to the /api/ directory
+RewriteCond %{REQUEST_URI} ^/admin [NC,OR]
+RewriteCond %{REQUEST_URI} ^/available-slots [NC,OR]
+RewriteCond %{REQUEST_URI} ^/bookings [NC,OR]
+RewriteCond %{REQUEST_URI} ^/coupons [NC]
+RewriteRule ^(.*)$ /api/$1 [L,QSA]
 
 # Handle client-side routing for React Router (only for non-API routes)
 RewriteCond %{REQUEST_FILENAME} !-f
