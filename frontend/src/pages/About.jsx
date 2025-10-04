@@ -46,8 +46,8 @@ const About = () => {
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="flex items-center justify-center w-16 h-16 rounded-full bg-amber-100">
               <img 
-                src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/84hzv07p_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM%20copy.png" 
-                alt="HomeBuddy Services" 
+                src="https://myhomebuddy.ca/homebuddy-logo.png" 
+                alt="HomeBuddy Services Logo" 
                 className="w-16 h-16 object-cover rounded-full"
               />
             </div>
