@@ -70,7 +70,8 @@ try {
         
         // POST /api/coupons - Create coupon
         case 'POST':
-            if (strpos($request_uri, '/api/coupons/validate') !== false) {
+            // Check for validation request (either path or query parameter)
+            if (strpos($request_uri, '/api/coupons/validate') !== false || isset($_GET['action']) && $_GET['action'] === 'validate') {
                 // Validate coupon
                 $input = getJsonInput();
                 $code = strtoupper($input['code'] ?? '');
