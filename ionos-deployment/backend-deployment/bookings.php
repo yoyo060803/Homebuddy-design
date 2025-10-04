@@ -25,11 +25,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         
         $booking_id = uniqid('booking_', true);
         
+        // If coupon code provided, increment usage
+        $coupon_code = $input['coupon_code'] ?? null;
+        if ($coupon_code) {
+            $couponStmt = $pdo->prepare("UPDATE coupons SET times_used = times_used + 1 WHERE code = ?");
+            $couponStmt->execute([strtoupper($coupon_code)]);
+        }
+        
         $stmt = $pdo->prepare("
             INSERT INTO bookings (booking_id, service, customer_name, customer_email, 
                                 customer_phone, service_address, service_date, service_time,
-                                selected_areas, selected_sizes, duration, estimated_cost, notes, status)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                selected_areas, selected_sizes, duration, estimated_cost, notes, status,
+                                coupon_code, discount_amount, final_cost)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         ");
         
         $stmt->execute([
@@ -46,7 +54,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             $input['duration'] ?? 1.0,
             $input['estimated_cost'] ?? 0,
             $input['notes'] ?? '',
-            'pending'
+            'pending',
+            $coupon_code,
+            $input['discount_amount'] ?? 0,
+            $input['final_cost'] ?? $input['estimated_cost']
         ]);
         
         // Smart time slot blocking for multi-hour bookings
