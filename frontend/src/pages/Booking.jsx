@@ -49,8 +49,31 @@ export default function Booking() {
     try {
       console.log('🔄 Booking form fetching services from:', `${BACKEND_URL}/admin/services`);
       const response = await fetch(`${BACKEND_URL}/admin/services?t=${Date.now()}`); // Cache busting
-      const data = await response.json();
       
+      // Check HTTP status
+      if (!response.ok) {
+        console.error('❌ Booking form services fetch HTTP error:', response.status, response.statusText);
+        console.log('⚠️ Falling back to mock data due to HTTP error');
+        setServices(mockData.services);
+        setServicesLoaded(true);
+        return;
+      }
+
+      // Check content type
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        const text = await response.text();
+        console.error('❌ Booking form services fetch error: Received non-JSON response');
+        console.error('Content-Type:', contentType);
+        console.error('Response preview:', text.substring(0, 200));
+        console.log('⚠️ Falling back to mock data due to non-JSON response');
+        setServices(mockData.services);
+        setServicesLoaded(true);
+        return;
+      }
+
+      // Parse JSON
+      const data = await response.json();
       console.log('📊 Booking form services response:', data);
       
       if (data.success && data.services.length > 0) {
@@ -72,6 +95,7 @@ export default function Booking() {
       }
     } catch (error) {
       console.error('❌ Booking form services fetch error:', error);
+      console.log('⚠️ Falling back to mock data due to fetch error');
       setServices(mockData.services);
       setServicesLoaded(true);
     }
