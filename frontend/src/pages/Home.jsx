@@ -79,12 +79,12 @@ export default function Home() {
         <div className="absolute inset-0 overflow-hidden">
           <picture>
             <source 
-              srcSet="https://customer-assets.emergentagent.com/job_seo-makeover/artifacts/kq101ftk_homebuddy_hero_1600x900.webp 1600w, https://customer-assets.emergentagent.com/job_seo-makeover/artifacts/wrnbxtj9_homebuddy_fallback_800x450.webp 800w"
+              srcSet="/homebuddy_hero_1600x900.webp 1600w, /homebuddy_fallback_800x450.webp 800w"
               sizes="100vw"
               type="image/webp"
             />
             <img 
-              src="https://customer-assets.emergentagent.com/job_seo-makeover/artifacts/y7c8k4xx_homebuddy_hero_1600x900.jpg"
+              src="/homebuddy_hero_1600x900.jpg"
               alt="HomeBuddy pro cleaning a floor machine style"
               width="1600"
               height="900"
@@ -94,7 +94,7 @@ export default function Home() {
           </picture>
           <noscript>
             <img 
-              src="https://customer-assets.emergentagent.com/job_seo-makeover/artifacts/y7c8k4xx_homebuddy_hero_1600x900.jpg"
+              src="/homebuddy_hero_1600x900.jpg"
               alt="HomeBuddy pro cleaning a floor machine style"
               width="1600"
               height="900"
