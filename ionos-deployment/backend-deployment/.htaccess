@@ -32,6 +32,15 @@ RewriteRule ^admin/time-management/?$ admin-time-management.php [L,QSA]
 # bookings -> bookings.php
 RewriteRule ^bookings/?$ bookings.php [L,QSA]
 
+# coupons/validate -> coupons.php (validate endpoint)
+RewriteRule ^coupons/validate/?$ coupons.php [L,QSA]
+
+# coupons/{id} -> coupons.php (update/delete by ID)
+RewriteRule ^coupons/([a-f0-9-]+)/?$ coupons.php [L,QSA]
+
+# coupons -> coupons.php (list/create)
+RewriteRule ^coupons/?$ coupons.php [L,QSA]
+
 # available-slots -> available-slots.php
 RewriteRule ^available-slots/?$ available-slots.php [L,QSA]
 
