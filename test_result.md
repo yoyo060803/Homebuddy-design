@@ -353,8 +353,7 @@ metadata:
 
 test_plan:
   current_focus:
-    - "Frontend Domain Fix and Clean Build Verification"
-    - "House Cleaning Pricing Structure Verification"
+    - "Booking Form Backend API Endpoint Fix"
   stuck_tasks:
     - "PHP Backend SendGrid Email Integration"
   test_all: false
