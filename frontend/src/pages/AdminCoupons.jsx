@@ -26,7 +26,7 @@ export default function AdminCoupons() {
 
   const fetchCoupons = async () => {
     try {
-      const response = await fetch(`${BACKEND_URL}/coupons`);
+      const response = await fetch(`${BACKEND_URL}/api/coupons.php`);
       const data = await response.json();
       setCoupons(data);
     } catch (error) {
@@ -48,7 +48,7 @@ export default function AdminCoupons() {
     try {
       if (editingCoupon) {
         // Update existing coupon
-        const response = await fetch(`${BACKEND_URL}/coupons/${editingCoupon.id}`, {
+        const response = await fetch(`${BACKEND_URL}/api/coupons.php?id=${editingCoupon.id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -67,7 +67,7 @@ export default function AdminCoupons() {
         }
       } else {
         // Create new coupon
-        const response = await fetch(`${BACKEND_URL}/coupons`, {
+        const response = await fetch(`${BACKEND_URL}/api/coupons.php`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
@@ -110,7 +110,7 @@ export default function AdminCoupons() {
     }
 
     try {
-      const response = await fetch(`${BACKEND_URL}/coupons/${couponId}`, {
+      const response = await fetch(`${BACKEND_URL}/api/coupons.php?id=${couponId}`, {
         method: 'DELETE'
       });
 
