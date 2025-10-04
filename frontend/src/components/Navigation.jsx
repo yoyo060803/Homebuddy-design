@@ -26,7 +26,7 @@ export const Navigation = () => {
               {/* Professional lawn mower icon - circular design */}
               <div className="flex items-center justify-center w-12 h-12 rounded-full overflow-hidden shadow-sm">
                 <img 
-                  src="/homebuddy-logo.png" 
+                  src="https://myhomebuddy.ca/homebuddy-logo.png" 
                   alt="HomeBuddy Services - Professional Home Services" 
                   className="w-12 h-12 object-cover"
                 />
