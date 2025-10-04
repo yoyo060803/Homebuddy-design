@@ -12,8 +12,8 @@ export const Footer = () => {
             <div className="flex items-center space-x-3">
               <div className="flex items-center justify-center w-12 h-12 rounded-full overflow-hidden shadow-sm">
                 <img 
-                  src="https://customer-assets.emergentagent.com/job_cleancut-1/artifacts/84hzv07p_Screenshot%202025-09-22%20at%203.04.16%E2%80%AFPM%20copy.png" 
-                  alt="Lawn Mower Service" 
+                  src="https://myhomebuddy.ca/homebuddy-logo.png" 
+                  alt="HomeBuddy Services Logo" 
                   className="w-12 h-12 object-cover"
                 />
               </div>
