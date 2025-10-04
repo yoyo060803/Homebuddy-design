@@ -365,14 +365,33 @@ export default function Booking() {
         const response = await fetch(url);
         console.log('📡 API Response status:', response.status, response.statusText);
         
-        if (response.ok) {
-          const data = await response.json();
-          console.log('✅ API Response data:', data);
-          
-          if (data.success && data.available_slots) {
-            console.log('🎯 Using API slots:', data.available_slots.length, 'slots');
-            return data.available_slots;
-          }
+        // Check HTTP status
+        if (!response.ok) {
+          console.error('❌ Available slots HTTP error:', response.status, response.statusText);
+          console.log('⚠️ Falling back to mock slots due to HTTP error');
+          const mockSlots = mockData.availableSlots[dateStr] || [];
+          return mockSlots;
+        }
+
+        // Check content type
+        const contentType = response.headers.get('content-type');
+        if (!contentType || !contentType.includes('application/json')) {
+          const text = await response.text();
+          console.error('❌ Available slots: Received non-JSON response');
+          console.error('Content-Type:', contentType);
+          console.error('Response preview:', text.substring(0, 200));
+          console.log('⚠️ Falling back to mock slots due to non-JSON response');
+          const mockSlots = mockData.availableSlots[dateStr] || [];
+          return mockSlots;
+        }
+
+        // Parse JSON
+        const data = await response.json();
+        console.log('✅ API Response data:', data);
+        
+        if (data.success && data.available_slots) {
+          console.log('🎯 Using API slots:', data.available_slots.length, 'slots');
+          return data.available_slots;
         }
       } else {
         console.log('⚠️ No BACKEND_URL found, using mock data');
