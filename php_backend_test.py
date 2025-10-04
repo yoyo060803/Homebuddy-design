@@ -11,7 +11,7 @@ from datetime import datetime
 
 # PHP Backend URL - Based on the review request, this should be the actual deployment URL
 # Since we're testing the ionos-deployment PHP backend, we need to find the correct URL
-PHP_BACKEND_URL = "https://seo-makeover.preview.emergentagent.com"  # This might need adjustment
+PHP_BACKEND_URL = "https://servicehub-63.preview.emergentagent.com"  # This might need adjustment
 
 def print_test_header(test_name):
     print(f"\n{'='*60}")
