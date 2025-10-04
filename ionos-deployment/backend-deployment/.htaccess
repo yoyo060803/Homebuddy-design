@@ -16,20 +16,11 @@ SetEnv DB_PASS "Iam@best06"
 SetEnv DB_NAME "dbs14799011"
 SetEnv SENDGRID_API_KEY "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"
 
-# API Routing - Maps requests to actual PHP files
-# Assuming files are in /api/admin/ subfolder on your server
-
-# If files are in /admin/ subfolder (e.g., /api/admin/services.php)
-# admin/services -> admin/services.php
-RewriteCond %{REQUEST_FILENAME} !-f
-RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^admin/(.*)$ admin/$1.php [L,QSA]
-
-# If files are flat (e.g., /api/admin-services.php)
+# API Routing - Files are flat in /api/ folder (Option B)
 # admin/services -> admin-services.php
+RewriteRule ^admin/services/?$ admin-services.php [L,QSA]
 RewriteRule ^admin/blocked-slots/?(.*)$ admin-blocked-slots.php?date=$1 [L,QSA]
 RewriteRule ^admin/block-slot/?$ admin-block-slot.php [L,QSA]
-RewriteRule ^admin/services/?$ admin-services.php [L,QSA]
 RewriteRule ^admin/booking-management/?$ admin-booking-management.php [L,QSA]
 RewriteRule ^admin/time-management/?$ admin-time-management.php [L,QSA]
 
