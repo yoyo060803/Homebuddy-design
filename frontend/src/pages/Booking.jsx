@@ -262,7 +262,8 @@ export default function Booking() {
     setValidatingCoupon(true);
     
     try {
-      const response = await fetch(`${BACKEND_URL}/coupons/validate`, {
+      // Call actual PHP file directly
+      const response = await fetch(`${BACKEND_URL}/api/coupons.php?action=validate`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
