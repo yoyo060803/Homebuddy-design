@@ -65,7 +65,7 @@ const AdminAvailability = () => {
   const fetchBlockedSlotsForDate = async (date) => {
     setLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/blocked-slots?date=${date}`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${date}`);
       const data = await response.json();
       
       setBlockedSlots(data.blocked_slots || []);
@@ -85,7 +85,7 @@ const AdminAvailability = () => {
 
   const fetchAllBlockedSlots = async () => {
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/blocked-slots`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php`);
       const data = await response.json();
       setAllBlockedSlots(data.blocked_slots || []);
     } catch (error) {
@@ -97,7 +97,7 @@ const AdminAvailability = () => {
   const blockTimeSlot = async (time) => {
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/block-slot`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-block-slot.php`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -128,7 +128,7 @@ const AdminAvailability = () => {
   const unblockTimeSlot = async (time) => {
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/block-slot`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-block-slot.php`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -163,7 +163,7 @@ const AdminAvailability = () => {
 
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/blocked-slots?date=${formatDate(selectedDate)}`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${formatDate(selectedDate)}`, {
         method: 'DELETE'
       });
 
@@ -196,8 +196,8 @@ const AdminAvailability = () => {
   // Service Management Functions
   const fetchServices = async () => {
     try {
-      console.log('🔄 Fetching services from:', `${BACKEND_URL}/admin/services`);
-      const response = await fetch(`${BACKEND_URL}/admin/services`);
+      console.log('🔄 Fetching services from:', `${BACKEND_URL}/api/admin-services.php`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`);
       const data = await response.json();
       
       console.log('📊 Services API response:', data);
@@ -221,7 +221,7 @@ const AdminAvailability = () => {
     try {
       console.log('🔄 Updating service:', serviceId, 'with data:', updateData);
       
-      const response = await fetch(`${BACKEND_URL}/admin/services`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -254,7 +254,7 @@ const AdminAvailability = () => {
   const createNewService = async (serviceData) => {
     setServiceLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/services`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -284,7 +284,7 @@ const AdminAvailability = () => {
     
     setServiceLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/services`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -311,7 +311,7 @@ const AdminAvailability = () => {
   const updateAreaPrice = async (serviceId, areaId, size, priceData) => {
     setServiceLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/services`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-services.php`, {
         method: 'PUT',
         headers: {
           'Content-Type': 'application/json',
@@ -405,7 +405,7 @@ const AdminAvailability = () => {
   const fetchCustomTimeSlots = async () => {
     try {
       // Use the correct FastAPI endpoint for getting blocked slots which includes all_default_slots
-      const response = await fetch(`${BACKEND_URL}/admin/blocked-slots?date=${formatDate(selectedDate)}`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${formatDate(selectedDate)}`);
       const data = await response.json();
       
       if (data && Array.isArray(data.all_default_slots)) {
@@ -435,7 +435,7 @@ const AdminAvailability = () => {
       const defaultSlots = ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'];
       
       for (const slot of defaultSlots) {
-        await fetch(`${BACKEND_URL}/admin/block-slot`, {
+        await fetch(`${BACKEND_URL}/api/admin-block-slot.php`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ date, time: slot })
@@ -457,7 +457,7 @@ const AdminAvailability = () => {
     
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/blocked-slots`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php`, {
         method: 'DELETE',
         headers: {
           'Content-Type': 'application/json',
@@ -488,7 +488,7 @@ const AdminAvailability = () => {
     setActionLoading(true);
     try {
       // Call backend API to add time slot to database
-      const response = await fetch(`${BACKEND_URL}/admin/time-management`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -523,7 +523,7 @@ const AdminAvailability = () => {
     setActionLoading(true);
     try {
       // Call backend API to remove time slot from database
-      const response = await fetch(`${BACKEND_URL}/admin/time-management`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-time-management.php`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -568,8 +568,8 @@ const AdminAvailability = () => {
     setBookingLoading(true);
     try {
       const url = status 
-        ? `${BACKEND_URL}/admin/booking-management?status=${status}`
-        : `${BACKEND_URL}/admin/booking-management`;
+        ? `${BACKEND_URL}/api/admin-booking-management.php?status=${status}`
+        : `${BACKEND_URL}/api/admin-booking-management.php`;
       
       console.log('🔄 Fetching bookings from:', url);
       const response = await fetch(url);
@@ -601,7 +601,7 @@ const AdminAvailability = () => {
   const confirmBooking = async (bookingId, notes = '') => {
     setBookingLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/booking-management`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-booking-management.php`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -634,7 +634,7 @@ const AdminAvailability = () => {
 
     setBookingLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/admin/booking-management`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-booking-management.php`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
