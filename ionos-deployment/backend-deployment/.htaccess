@@ -16,35 +16,28 @@ SetEnv DB_PASS "Iam@best06"
 SetEnv DB_NAME "dbs14799011"
 SetEnv SENDGRID_API_KEY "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"
 
-# API Routing - Frontend expects these exact patterns
-# admin/blocked-slots -> admin-blocked-slots.php
+# API Routing - Maps requests to actual PHP files
+# Assuming files are in /api/admin/ subfolder on your server
+
+# If files are in /admin/ subfolder (e.g., /api/admin/services.php)
+# admin/services -> admin/services.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^admin/(.*)$ admin/$1.php [L,QSA]
+
+# If files are flat (e.g., /api/admin-services.php)
+# admin/services -> admin-services.php
 RewriteRule ^admin/blocked-slots/?(.*)$ admin-blocked-slots.php?date=$1 [L,QSA]
-
-# admin/block-slot -> admin-block-slot.php
 RewriteRule ^admin/block-slot/?$ admin-block-slot.php [L,QSA]
-
-# admin/services -> admin-services.php  
 RewriteRule ^admin/services/?$ admin-services.php [L,QSA]
-
-# admin/booking-management -> admin-booking-management.php
 RewriteRule ^admin/booking-management/?$ admin-booking-management.php [L,QSA]
-
-# admin/time-management -> admin-time-management.php
 RewriteRule ^admin/time-management/?$ admin-time-management.php [L,QSA]
 
-# bookings -> bookings.php
+# Other endpoints
 RewriteRule ^bookings/?$ bookings.php [L,QSA]
-
-# coupons/validate -> coupons.php (validate endpoint)
 RewriteRule ^coupons/validate/?$ coupons.php [L,QSA]
-
-# coupons/{id} -> coupons.php (update/delete by ID)
 RewriteRule ^coupons/([a-f0-9-]+)/?$ coupons.php [L,QSA]
-
-# coupons -> coupons.php (list/create)
 RewriteRule ^coupons/?$ coupons.php [L,QSA]
-
-# available-slots -> available-slots.php
 RewriteRule ^available-slots/?$ available-slots.php [L,QSA]
 
 # test-db -> test-db.php
