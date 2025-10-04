@@ -361,7 +361,8 @@ export default function Booking() {
       console.log('🔗 Backend URL:', BACKEND_URL);
       
       if (BACKEND_URL) {
-        const url = `${BACKEND_URL}/available-slots?date=${dateStr}`;
+        // Call the actual PHP file directly (bypasses .htaccess routing)
+        const url = `${BACKEND_URL}/api/available-slots.php?date=${dateStr}`;
         console.log('📞 Calling API:', url);
         
         const response = await fetch(url);
