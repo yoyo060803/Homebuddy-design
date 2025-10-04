@@ -335,7 +335,7 @@ export default function Booking() {
       console.log('🔗 Backend URL:', BACKEND_URL);
       
       if (BACKEND_URL) {
-        const url = `${BACKEND_URL}/api/available-slots.php?date=${dateStr}`;
+        const url = `${BACKEND_URL}/api/available-slots/${dateStr}`;
         console.log('📞 Calling API:', url);
         
         const response = await fetch(url);
