@@ -65,7 +65,7 @@ const AdminAvailability = () => {
   const fetchBlockedSlotsForDate = async (date) => {
     setLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php&date=${date}`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${date}`);
       const data = await response.json();
       
       setBlockedSlots(data.blocked_slots || []);
@@ -163,7 +163,7 @@ const AdminAvailability = () => {
 
     setActionLoading(true);
     try {
-      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php&date=${formatDate(selectedDate)}`, {
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${formatDate(selectedDate)}`, {
         method: 'DELETE'
       });
 
@@ -405,7 +405,7 @@ const AdminAvailability = () => {
   const fetchCustomTimeSlots = async () => {
     try {
       // Use the correct FastAPI endpoint for getting blocked slots which includes all_default_slots
-      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php&date=${formatDate(selectedDate)}`);
+      const response = await fetch(`${BACKEND_URL}/api/admin-blocked-slots.php?date=${formatDate(selectedDate)}`);
       const data = await response.json();
       
       if (data && Array.isArray(data.all_default_slots)) {
@@ -568,7 +568,7 @@ const AdminAvailability = () => {
     setBookingLoading(true);
     try {
       const url = status 
-        ? `${BACKEND_URL}/api/admin-booking-management.php&status=${status}`
+        ? `${BACKEND_URL}/api/admin-booking-management.php?status=${status}`
         : `${BACKEND_URL}/api/admin-booking-management.php`;
       
       console.log('🔄 Fetching bookings from:', url);
