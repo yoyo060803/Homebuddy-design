@@ -1,9 +1,17 @@
 import React from 'react';
 import { Mail, Users, Heart, Star } from 'lucide-react';
+import SEO from '../components/SEO';
 
 const Careers = () => {
   return (
     <div className="min-h-screen bg-gray-50">
+      <SEO 
+        title="Careers - Join HomeBuddy Services Team | Vancouver BC"
+        description="Join the HomeBuddy Services team. We're looking for passionate professionals in house cleaning, lawn care, and home services. Apply now!"
+        keywords="homebuddy careers, home services jobs Vancouver, house cleaning jobs, lawn care jobs, handyman jobs BC"
+        url="https://myhomebuddy.ca/careers"
+        image="https://myhomebuddy.ca/homebuddy_og_1200x630.jpg"
+      />
       {/* Header Section */}
       <div className="bg-gradient-to-br from-amber-50 to-yellow-50 py-20">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
