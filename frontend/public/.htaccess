@@ -1,6 +1,14 @@
 # Enable rewriting
 RewriteEngine On
 
+# Force HTTPS (redirect http to https)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# Force non-www (redirect www to non-www)
+RewriteCond %{HTTP_HOST} ^www\.myhomebuddy\.ca [NC]
+RewriteRule ^(.*)$ https://myhomebuddy.ca/$1 [L,R=301]
+
 # Do NOT rewrite API routes - let backend handle them
 RewriteCond %{REQUEST_URI} ^/admin/ [NC,OR]
 RewriteCond %{REQUEST_URI} ^/available-slots [NC,OR]
