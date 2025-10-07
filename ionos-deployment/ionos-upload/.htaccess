@@ -1,43 +1,24 @@
-# React Router Support for IONOS
+# Enable rewriting
 RewriteEngine On
 
-# Proxy all requests to /api/ folder - let the API .htaccess handle routing
-# This just forwards to the /api/ directory
-RewriteCond %{REQUEST_URI} ^/admin [NC,OR]
+# Force HTTPS (redirect http to https)
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
+
+# Force non-www (redirect www to non-www)
+RewriteCond %{HTTP_HOST} ^www\.myhomebuddy\.ca [NC]
+RewriteRule ^(.*)$ https://myhomebuddy.ca/$1 [L,R=301]
+
+# Do NOT rewrite API routes - let backend handle them
+RewriteCond %{REQUEST_URI} ^/admin/ [NC,OR]
 RewriteCond %{REQUEST_URI} ^/available-slots [NC,OR]
 RewriteCond %{REQUEST_URI} ^/bookings [NC,OR]
-RewriteCond %{REQUEST_URI} ^/coupons [NC]
-RewriteRule ^(.*)$ /api/$1 [L,QSA]
+RewriteCond %{REQUEST_URI} ^/coupons [NC,OR]
+RewriteCond %{REQUEST_URI} ^/contact-form\.php [NC,OR]
+RewriteCond %{REQUEST_URI} ^/quote-request\.php [NC]
+RewriteRule ^ - [L]
 
-# Handle client-side routing for React Router (only for non-API routes)
+# SPA fallback for everything else that isn't a real file/dir
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule . /index.html [L]
-
-# Enable CORS for API calls
-Header always set Access-Control-Allow-Origin "*"
-Header always set Access-Control-Allow-Methods "GET, POST, PUT, DELETE, OPTIONS"
-Header always set Access-Control-Allow-Headers "Content-Type, Authorization"
-
-# Cache static assets
-<IfModule mod_expires.c>
-    ExpiresActive on
-    ExpiresByType text/css "access plus 1 month"
-    ExpiresByType application/javascript "access plus 1 month"
-    ExpiresByType image/png "access plus 1 month"
-    ExpiresByType image/jpg "access plus 1 month"
-    ExpiresByType image/jpeg "access plus 1 month"
-</IfModule>
-
-# Gzip compression
-<IfModule mod_deflate.c>
-    AddOutputFilterByType DEFLATE text/plain
-    AddOutputFilterByType DEFLATE text/html
-    AddOutputFilterByType DEFLATE text/xml
-    AddOutputFilterByType DEFLATE text/css
-    AddOutputFilterByType DEFLATE application/xml
-    AddOutputFilterByType DEFLATE application/xhtml+xml
-    AddOutputFilterByType DEFLATE application/rss+xml
-    AddOutputFilterByType DEFLATE application/javascript
-    AddOutputFilterByType DEFLATE application/x-javascript
-</IfModule>
+RewriteRule ^ index.html [L]
