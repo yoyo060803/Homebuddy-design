@@ -57,7 +57,7 @@
   },
   "scripts": {
     "start": "craco start",
-    "build": "craco build && react-snap",
+    "build": "craco build",
     "build:noprerender": "craco build",
     "test": "craco test"
   },
