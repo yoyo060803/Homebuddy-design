@@ -237,8 +237,8 @@ export default function Home() {
               <div className="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
                 <Star className="w-8 h-8 text-gray-900" />
               </div>
-              <h3 className="text-xl font-bold text-gray-900 mb-2">Highly Rated</h3>
-              <p className="text-gray-600">4.9/5 rating from over 500 satisfied customers</p>
+              <h3 className="text-xl font-bold text-gray-900 mb-2">High Experience</h3>
+              <p className="text-gray-600">Skilled professionals with years of expertise</p>
             </div>
             
             <div className="text-center">
