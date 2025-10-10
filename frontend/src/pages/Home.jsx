@@ -168,14 +168,23 @@ export default function Home() {
           <p className="text-xl text-gray-700 mb-8 max-w-2xl mx-auto">
             Contact us today and let us take care of your home service needs. Professional, reliable, and affordable.
           </p>
-          <Button 
-            size="lg"
-            onClick={() => navigate('/contact')}
-            className="bg-gray-900 hover:bg-gray-800 text-white px-12 py-6 text-lg"
-          >
-            <Mail className="mr-2" size={20} />
-            Send a Message
-          </Button>
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button 
+              size="lg"
+              onClick={() => navigate('/booking')}
+              className="bg-gray-900 hover:bg-gray-800 text-white px-12 py-6 text-lg"
+            >
+              Book Now
+            </Button>
+            <Button 
+              size="lg"
+              variant="outline"
+              onClick={() => navigate('/services')}
+              className="border-2 border-gray-900 text-gray-900 hover:bg-gray-100 px-12 py-6 text-lg"
+            >
+              See Our Services
+            </Button>
+          </div>
         </div>
       </section>
 
