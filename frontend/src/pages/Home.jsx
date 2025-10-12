@@ -29,21 +29,21 @@ export default function Home() {
       id: 1,
       name: 'House Cleaning',
       icon: <Sparkles className="w-12 h-12 text-amber-600" />,
-      image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400&h=300&fit=crop',
+      image: 'https://myhomebuddy.ca/service-cleaning.jpg',
       description: 'Professional cleaning for a spotless home'
     },
     {
       id: 2,
       name: 'Lawn Mowing',
       icon: <Scissors className="w-12 h-12 text-amber-600" />,
-      image: 'https://images.unsplash.com/photo-1558904541-efa843a96f01?w=400&h=300&fit=crop',
+      image: 'https://myhomebuddy.ca/service-lawn.jpg',
       description: 'Keep your lawn beautiful and well-maintained'
     },
     {
       id: 3,
       name: 'Packing & Moving',
       icon: <Package className="w-12 h-12 text-amber-600" />,
-      image: 'https://images.unsplash.com/photo-1600518464441-9154a4dea21b?w=400&h=300&fit=crop',
+      image: 'https://myhomebuddy.ca/service-moving.jpg',
       description: 'Stress-free moving and packing services'
     }
   ];
@@ -52,13 +52,13 @@ export default function Home() {
     {
       name: 'Sarah Johnson',
       role: 'Cleaning Specialist',
-      image: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=300&h=300&fit=crop',
+      image: 'https://myhomebuddy.ca/team-member-1.jpg',
       services: ['House Cleaning']
     },
     {
       name: 'Mike Chen',
       role: 'Moving Specialist',
-      image: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&h=300&fit=crop',
+      image: 'https://myhomebuddy.ca/team-member-2.jpg',
       services: ['Packing', 'Moving']
     }
   ];
