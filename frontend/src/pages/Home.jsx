@@ -109,8 +109,8 @@ export default function Home() {
             <div className="flex justify-center lg:justify-end">
               <div className="relative">
                 <img 
-                  src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&h=600&fit=crop"
-                  alt="HomeBuddy professional cleaner with cleaning supplies"
+                  src="https://myhomebuddy.ca/homebuddy-logo.png"
+                  alt="HomeBuddy Services - Professional lawn mowing and home services"
                   className="rounded-2xl shadow-2xl w-full max-w-md"
                 />
                 <div className="absolute -bottom-6 -left-6 bg-yellow-400 text-gray-900 px-6 py-4 rounded-xl shadow-lg">
