@@ -29,21 +29,21 @@ export default function Home() {
       id: 1,
       name: 'House Cleaning',
       icon: <Sparkles className="w-12 h-12 text-amber-600" />,
-      image: 'https://myhomebuddy.ca/service-cleaning.jpg',
+      image: 'https://myhomebuddy.ca/homebuddy_hero_1600x900.jpg',
       description: 'Professional cleaning for a spotless home'
     },
     {
       id: 2,
       name: 'Lawn Mowing',
       icon: <Scissors className="w-12 h-12 text-amber-600" />,
-      image: 'https://myhomebuddy.ca/service-lawn.jpg',
+      image: 'https://myhomebuddy.ca/homebuddy_og_1200x630.jpg',
       description: 'Keep your lawn beautiful and well-maintained'
     },
     {
       id: 3,
       name: 'Packing & Moving',
       icon: <Package className="w-12 h-12 text-amber-600" />,
-      image: 'https://myhomebuddy.ca/service-moving.jpg',
+      image: 'https://myhomebuddy.ca/homebuddy_fallback_800x450.jpg',
       description: 'Stress-free moving and packing services'
     }
   ];
@@ -52,13 +52,13 @@ export default function Home() {
     {
       name: 'Sarah Johnson',
       role: 'Cleaning Specialist',
-      image: 'https://myhomebuddy.ca/team-member-1.jpg',
+      image: 'https://myhomebuddy.ca/homebuddy_og_1200x630.jpg',
       services: ['House Cleaning']
     },
     {
       name: 'Mike Chen',
       role: 'Moving Specialist',
-      image: 'https://myhomebuddy.ca/team-member-2.jpg',
+      image: 'https://myhomebuddy.ca/homebuddy_hero_1600x900.jpg',
       services: ['Packing', 'Moving']
     }
   ];
