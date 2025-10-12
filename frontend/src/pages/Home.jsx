@@ -66,9 +66,9 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       <SEO 
-        title="HomeBuddy Services - Professional Home Services in Vancouver BC"
-        description="Professional home services in Vancouver BC. House cleaning from $20, lawn care, moving assistance. Book online with trusted local professionals."
-        keywords="homebuddy, homebuddy services, home services Vancouver, house cleaning Vancouver, lawn care Vancouver, moving services Vancouver"
+        title="HomeBuddy Services - Professional Home Services in Vancouver & Surrey BC"
+        description="Professional home services in Vancouver and Surrey BC. House cleaning from $20, lawn care, moving assistance. Book online with trusted local professionals."
+        keywords="homebuddy, homebuddy vancouver, homebuddy surrey, home buddy, home services vancouver, home services surrey, house cleaning vancouver, house cleaning surrey, cleaning services vancouver, cleaning services surrey, lawn care vancouver, lawn care surrey, moving services vancouver, moving services surrey"
         url="https://myhomebuddy.ca"
         image="https://myhomebuddy.ca/homebuddy_og_1200x630.jpg"
         structuredData={homeStructuredData}
