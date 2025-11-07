@@ -9,13 +9,9 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [L,R=301]
 RewriteCond %{HTTP_HOST} ^www\.myhomebuddy\.ca [NC]
 RewriteRule ^(.*)$ https://myhomebuddy.ca/$1 [L,R=301]
 
-# Do NOT rewrite API routes - let backend handle them
-RewriteCond %{REQUEST_URI} ^/admin/ [NC,OR]
-RewriteCond %{REQUEST_URI} ^/available-slots [NC,OR]
-RewriteCond %{REQUEST_URI} ^/bookings [NC,OR]
-RewriteCond %{REQUEST_URI} ^/coupons [NC,OR]
-RewriteCond %{REQUEST_URI} ^/contact-form\.php [NC,OR]
-RewriteCond %{REQUEST_URI} ^/quote-request\.php [NC]
+# Do NOT rewrite API routes - let backend handle them (only if they go to /api/)
+# Note: /admin page is a React route, so it should fall through to SPA
+RewriteCond %{REQUEST_URI} ^/api/ [NC]
 RewriteRule ^ - [L]
 
 # SPA fallback for everything else that isn't a real file/dir
